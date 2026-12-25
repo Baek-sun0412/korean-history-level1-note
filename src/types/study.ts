@@ -69,6 +69,7 @@ export interface NotebookLmLinks {
 
 export interface AppData {
   schemaVersion: 1
+  seedVersion?: number
   targetExamDate: string
   cards: StudyCard[]
   curriculum: CurriculumWeek[]

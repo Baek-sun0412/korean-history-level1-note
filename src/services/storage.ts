@@ -1,4 +1,4 @@
-import { createInitialAppData } from '../constants/sampleData'
+import { createInitialAppData, migrateSeedCards } from '../constants/sampleData'
 import type { AppData } from '../types/study'
 import { validateBackupJson } from '../utils/backup'
 
@@ -13,7 +13,12 @@ export function loadAppData(): AppData {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(initial))
       return initial
     }
-    return validateBackupJson(raw)
+    const parsed = validateBackupJson(raw)
+    const { data: migrated, changed } = migrateSeedCards(parsed)
+    if (changed) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated))
+    }
+    return migrated
   } catch {
     return createInitialAppData()
   }

@@ -152,6 +152,7 @@ export function validateBackupJson(jsonText: string): AppData {
 
   return {
     schemaVersion: 1,
+    seedVersion: typeof obj.seedVersion === 'number' ? obj.seedVersion : undefined,
     targetExamDate: isValidDateString(obj.targetExamDate)
       ? obj.targetExamDate
       : DEFAULT_EXAM_DATE,
@@ -176,6 +177,7 @@ export function mergeAppData(current: AppData, incoming: AppData): AppData {
 
   return {
     schemaVersion: 1,
+    seedVersion: Math.max(current.seedVersion ?? 1, incoming.seedVersion ?? 1),
     targetExamDate: incoming.targetExamDate || current.targetExamDate,
     cards: Array.from(cardMap.values()),
     curriculum: incoming.curriculum.length > 0 ? incoming.curriculum : current.curriculum,

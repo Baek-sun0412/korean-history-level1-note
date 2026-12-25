@@ -1,143 +1,24 @@
 import { DEFAULT_EXAM_DATE } from './eras'
+import { CONTEMPORARY_CARDS } from './cards/contemporary'
+import { GORYEO_CARDS } from './cards/goryeo'
+import { JOSEON_EARLY_CARDS } from './cards/joseonEarly'
+import { JOSEON_LATE_CARDS } from './cards/joseonLate'
+import { MODERN_TRANSITION_CARDS } from './cards/modernTransition'
+import { PREHISTORIC_CARDS, SEED_TIMESTAMP } from './cards/prehistoric'
+import { THREE_KINGDOMS_CARDS } from './cards/threeKingdoms'
 import type { AppData, CurriculumWeek, StudyCard } from '../types/study'
 
-const SAMPLE_CREATED_AT = '2026-12-25T09:00:00.000Z'
+export const CURRENT_SEED_VERSION = 2
 
 export function createSampleCards(): StudyCard[] {
   return [
-    {
-      id: 'sample-01-prehistoric',
-      title: '청동기 시대 유물과 고조선 8조법',
-      eraId: 'prehistoric',
-      type: '핵심요약',
-      externalUrl: '',
-      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
-      imageDataUrl: null,
-      imageName: null,
-      keywords: ['비파형 동검', '고인돌', '미송리식 토기', '8조법', '위만 조선'],
-      content:
-        '청동기 시대에는 벼농사 확대와 잉여 생산물 증가로 계급이 발생했다. 대표 유물로 비파형 동검, 미송리식 토기, 반달 돌칼, 거친무늬 거울, 족장의 권위를 상징하는 고인돌이 있다.\n\n고조선은 단군왕검의 건국 이후 8조법으로 사회 질서를 유지했다. 살인·상해·절도 조항을 통해 생명 존중, 노동력 중시, 사유 재산과 계급 사회의 존재를 알 수 있다. 이후 철기 문화를 본격 수용한 위만 조선이 중계 무역으로 번성했으나 한 무제의 침략으로 멸망했다.',
-      completed: true,
-      needsReview: false,
-      notebookLmUploaded: false,
-      notebookLmUploadedAt: null,
-      createdAt: SAMPLE_CREATED_AT,
-      updatedAt: SAMPLE_CREATED_AT,
-    },
-    {
-      id: 'sample-02-three-kingdoms',
-      title: '통일신라 신문왕과 발해 무왕·문왕 비교',
-      eraId: 'three-kingdoms',
-      type: '마인드맵',
-      externalUrl: '',
-      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
-      imageDataUrl: null,
-      imageName: null,
-      keywords: ['신문왕', '관료전', '녹읍 폐지', '9주 5소경', '인안', '대흥'],
-      content:
-        '통일신라 신문왕은 김흠돌의 난을 진압하며 왕권을 강화했다. 유교 교육 기관인 국학을 설립하고 관료전을 지급하는 대신 녹읍을 폐지했으며, 지방 통치를 위해 9주 5소경 체제를 정비했다.\n\n발해 무왕은 인안 연호를 사용하고 장문휴를 보내 당의 산둥반도를 선제 공격하며 대립했다. 반면 발해 문왕은 대흥 연호를 쓰며 당과 친선 관계를 맺고, 3성 6부 중앙 관제 정비와 주자감 설립으로 국가 체제를 안정시켰다.',
-      completed: true,
-      needsReview: false,
-      notebookLmUploaded: false,
-      notebookLmUploadedAt: null,
-      createdAt: SAMPLE_CREATED_AT,
-      updatedAt: SAMPLE_CREATED_AT,
-    },
-    {
-      id: 'sample-03-goryeo',
-      title: '[오답주의] 고려 광종 vs 성종 업적 구분',
-      eraId: 'goryeo',
-      type: '기출오답',
-      externalUrl: '',
-      source: '자체 샘플 요약 (기출 빈출 혼동 포인트)',
-      imageDataUrl: null,
-      imageName: null,
-      keywords: ['노비안검법', '과거제', '광덕', '시무 28조', '12목', '의창'],
-      content:
-        '오답 포인트: 광종과 성종의 제도 개혁을 선지에서 자주 섞어 출제한다.\n\n광종은 호족 세력을 약화하고 왕권을 다지기 위해 노비안검법을 시행했고, 쌍기의 건의로 과거제를 도입했으며, 광덕·준풍 같은 독자적 연호를 사용했다.\n\n성종은 최승로의 시무 28조를 받아들여 유교 정치 이념을 확립했다. 전국에 12목을 설치해 지방관을 파견했고, 국자감을 세웠으며, 흑창을 의창으로 개편해 빈민 구제를 정비했다.',
-      completed: false,
-      needsReview: true,
-      notebookLmUploaded: false,
-      notebookLmUploadedAt: null,
-      createdAt: SAMPLE_CREATED_AT,
-      updatedAt: SAMPLE_CREATED_AT,
-    },
-    {
-      id: 'sample-04-joseon-early',
-      title: '세종 대 문화 발전과 성종 경국대전 완성',
-      eraId: 'joseon-early',
-      type: '노트북LM 슬라이드',
-      externalUrl: '',
-      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
-      imageDataUrl: null,
-      imageName: null,
-      keywords: ['집현전', '훈민정음', '농사직설', '4군 6진', '경국대전', '홍문관'],
-      content:
-        '세종은 학문 연구 기관인 집현전을 통해 유교 문화를 키우고 백성을 위한 훈민정음을 창제했다. 우리 풍토에 맞는 농서인 농사직설을 편찬하고, 북방 여진족을 몰아내며 4군 6진을 개척해 영토를 확장했다.\n\n성종 대에는 세조 때부터 편찬하던 조선의 기본 법전 경국대전이 완성·반포되었고, 집현전을 계승한 홍문관을 두어 사헌부·사간원과 함께 3사 언론 체계를 갖췄다.',
-      completed: false,
-      needsReview: false,
-      notebookLmUploaded: false,
-      notebookLmUploadedAt: null,
-      createdAt: SAMPLE_CREATED_AT,
-      updatedAt: SAMPLE_CREATED_AT,
-    },
-    {
-      id: 'sample-05-joseon-late',
-      title: '[오답주의] 영조 vs 정조 탕평·제도 비교',
-      eraId: 'joseon-late',
-      type: '기출오답',
-      externalUrl: '',
-      source: '자체 샘플 요약 (기출 빈출 혼동 포인트)',
-      imageDataUrl: null,
-      imageName: null,
-      keywords: ['균역법', '속대전', '규장각', '초계문신제', '장용영', '신해통공'],
-      content:
-        '오답 포인트: 영조와 정조의 법전·군영·경제 정책을 뒤바꿔 오답 선지로 자주 낸다.\n\n영조는 완론 탕평을 추진하며 백성의 군포 부담을 1년 2필에서 1필로 줄이는 균역법을 시행했고, 속대전을 편찬했으며 신문고를 부활시켰다.\n\n정조는 준론 탕평을 바탕으로 규장각을 정책 연구 기구로 키웠고, 젊은 문신을 재교육하는 초계문신제를 실시했다. 친위 부대 장용영을 설치하고 수원 화성을 쌓았으며, 금난전권을 폐지한 신해통공으로 자유로운 상업 활동을 넓혔다.',
-      completed: false,
-      needsReview: true,
-      notebookLmUploaded: false,
-      notebookLmUploadedAt: null,
-      createdAt: SAMPLE_CREATED_AT,
-      updatedAt: SAMPLE_CREATED_AT,
-    },
-    {
-      id: 'sample-06-modern-transition',
-      title: '개항기 핵심 연표와 신간회·임시정부',
-      eraId: 'modern-transition',
-      type: '핵심요약',
-      externalUrl: '',
-      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
-      imageDataUrl: null,
-      imageName: null,
-      keywords: ['갑신정변', '동학 농민 운동', '독립협회', '대한제국', '연통제', '신간회'],
-      content:
-        '개항기 순서 배열 기본 축: 강화도 조약(1876) → 임오군란(1882) → 갑신정변(1884) → 동학 농민 운동과 갑오개혁(1894) → 독립협회 설립(1896) → 대한제국 수립(1897).\n\n일제강점기 대한민국 임시정부(1919)는 국내 연락망으로 연통제와 교통국을 운영하고 독립신문을 간행했다. 1927년에는 비타협적 민족주의 세력과 사회주의 세력이 민족 유일당 운동의 결실로 신간회를 결성해 광주 학생 항일 운동의 진상 조사단을 파견했다.',
-      completed: false,
-      needsReview: true,
-      notebookLmUploaded: false,
-      notebookLmUploadedAt: null,
-      createdAt: SAMPLE_CREATED_AT,
-      updatedAt: SAMPLE_CREATED_AT,
-    },
-    {
-      id: 'sample-07-contemporary',
-      title: '민주화 운동 개헌사와 남북 통일 합의 순서',
-      eraId: 'contemporary',
-      type: '노트북LM 슬라이드',
-      externalUrl: '',
-      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
-      imageDataUrl: null,
-      imageName: null,
-      keywords: ['4·19 혁명', '5·18 민주화 운동', '6월 민주 항쟁', '7·4 남북 공동 성명', '남북 기본 합의서', '6·15 남북 공동 선언'],
-      content:
-        '민주화 흐름: 3·15 부정선거에 맞선 4·19 혁명(1960)으로 내각 책임제 개헌이 이루어졌고, 5·18 민주화 운동(1980) 이후 6월 민주 항쟁(1987)의 결과 5년 단임 대통령 직선제(9차 개헌)가 확립됐다.\n\n남북 통일 노력 연표: 박정희 정부 시기 7·4 남북 공동 성명(자주·평화·민족 대단결, 1972) → 노태우 정부 시기 남북 기본 합의서(1991) → 김대중 정부 시기 6·15 남북 공동 선언(2000).',
-      completed: false,
-      needsReview: false,
-      notebookLmUploaded: false,
-      notebookLmUploadedAt: null,
-      createdAt: SAMPLE_CREATED_AT,
-      updatedAt: SAMPLE_CREATED_AT,
-    },
+    ...PREHISTORIC_CARDS,
+    ...THREE_KINGDOMS_CARDS,
+    ...GORYEO_CARDS,
+    ...JOSEON_EARLY_CARDS,
+    ...JOSEON_LATE_CARDS,
+    ...MODERN_TRANSITION_CARDS,
+    ...CONTEMPORARY_CARDS,
   ]
 }
 
@@ -233,6 +114,7 @@ export function createSampleCurriculum(): CurriculumWeek[] {
 export function createInitialAppData(): AppData {
   return {
     schemaVersion: 1,
+    seedVersion: CURRENT_SEED_VERSION,
     targetExamDate: DEFAULT_EXAM_DATE,
     cards: createSampleCards(),
     curriculum: createSampleCurriculum(),
@@ -252,6 +134,51 @@ export function createInitialAppData(): AppData {
         contemporary: '',
       },
     },
-    updatedAt: SAMPLE_CREATED_AT,
+    updatedAt: SEED_TIMESTAMP,
+  }
+}
+
+/**
+ * Safely merges newly added built-in seed cards into existing localStorage data
+ * without overwriting user-created cards or user study progress.
+ */
+export function migrateSeedCards(data: AppData): { data: AppData; changed: boolean } {
+  if ((data.seedVersion ?? 1) >= CURRENT_SEED_VERSION) {
+    return { data, changed: false }
+  }
+
+  const seedCards = createSampleCards()
+  const seedMap = new Map(seedCards.map((c) => [c.id, c]))
+  const existingIds = new Set(data.cards.map((c) => c.id))
+
+  const updatedExisting = data.cards.map((existing) => {
+    const seed = seedMap.get(existing.id)
+    if (!seed) return existing
+    // Only upgrade untouched v1 default sample cards; keep user progress/attachments
+    if (existing.updatedAt === SEED_TIMESTAMP) {
+      return {
+        ...seed,
+        completed: existing.completed,
+        needsReview: existing.needsReview,
+        notebookLmUploaded: existing.notebookLmUploaded,
+        notebookLmUploadedAt: existing.notebookLmUploadedAt,
+        externalUrl: existing.externalUrl || seed.externalUrl,
+        imageDataUrl: existing.imageDataUrl,
+        imageName: existing.imageName,
+      }
+    }
+    return existing
+  })
+
+  const missingSeeds = seedCards.filter((seed) => !existingIds.has(seed.id))
+
+  return {
+    data: {
+      ...data,
+      seedVersion: CURRENT_SEED_VERSION,
+      cards: [...updatedExisting, ...missingSeeds],
+      updatedAt: new Date().toISOString(),
+    },
+    changed: true,
   }
 }

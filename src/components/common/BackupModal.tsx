@@ -242,9 +242,9 @@ export function BackupModal({
           <section className="border-t border-line pt-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-bold text-ink">초기 샘플 데이터 복원</h3>
+                <h3 className="text-sm font-bold text-ink">초기 기본 자료 복원</h3>
                 <p className="text-xs text-ink-muted">
-                  7대 시대 대표 샘플 7건과 기본 7주차 커리큘럼으로 되돌립니다.
+                  7대 시대 실전형 기본 학습자료 70건과 기본 7주차 커리큘럼으로 되돌립니다.
                 </p>
               </div>
               <button
@@ -287,8 +287,8 @@ export function BackupModal({
                   출처 <ExternalLink className="h-3 w-3" />
                 </a>
               </li>
-              <li>• 초기 샘플 카드 7건: 상업 교재 복제 없는 공적 한국사 사실 기반 자체 작성 요약</li>
-              <li>• 초기 샘플에는 저작권 보호를 위해 외부 문화유산 사진을 포함하지 않았습니다.</li>
+              <li>• 기본 학습자료 70건: 상업 교재 복제 없는 공적 한국사 사실 기반 자체 실전 요약·오답 노트</li>
+              <li>• 저작권 보호를 위해 외부 문화유산 사진은 포함하지 않았습니다(필요 시 직접 업로드).</li>
             </ul>
           </section>
         </div>

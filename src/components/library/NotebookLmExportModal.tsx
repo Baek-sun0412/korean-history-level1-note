@@ -11,11 +11,13 @@ import {
   X,
 } from 'lucide-react'
 import {
+  COMIC_PROMPT_TEMPLATE,
   ERA_MAP,
   ERAS,
   NOTEBOOK_GROUPS,
   NOTEBOOK_LM_HOME_URL,
   SLIDE_PROMPT_TEMPLATE,
+  VIDEO_PROMPT_TEMPLATE,
 } from '../../constants/eras'
 import type {
   EraId,
@@ -63,7 +65,7 @@ export function NotebookLmExportModal({
   const [previewText, setPreviewText] = useState('')
   const [isManuallyEdited, setIsManuallyEdited] = useState(false)
   const [showBookmarks, setShowBookmarks] = useState(false)
-  const [promptCopied, setPromptCopied] = useState(false)
+  const [copiedPromptKind, setCopiedPromptKind] = useState<'slide' | 'comic' | 'video' | null>(null)
   const [groupDrafts, setGroupDrafts] = useState<Record<NotebookGroupId, string>>(
     notebookLmLinks.groups
   )
@@ -100,7 +102,7 @@ export function NotebookLmExportModal({
     setIsManuallyEdited(false)
     setGroupDrafts(notebookLmLinks.groups)
     setEraDrafts(notebookLmLinks.eras)
-    setPromptCopied(false)
+    setCopiedPromptKind(null)
   }, [open])
 
   // Keep preview synced unless user manually edited it
@@ -209,17 +211,25 @@ export function NotebookLmExportModal({
     }
   }
 
-  const handleCopyPrompt = async () => {
+  const handleCopyPrompt = async (kind: 'slide' | 'comic' | 'video') => {
     const eraLabel =
       selectedEraIds.length === 1
         ? ERA_MAP[selectedEraIds[0]].name
         : '조선 후기'
-    const prompt = SLIDE_PROMPT_TEMPLATE.replace('[시대명]', eraLabel)
+    const template =
+      kind === 'slide'
+        ? SLIDE_PROMPT_TEMPLATE
+        : kind === 'comic'
+          ? COMIC_PROMPT_TEMPLATE
+          : VIDEO_PROMPT_TEMPLATE
+    const label =
+      kind === 'slide' ? '슬라이드 덱' : kind === 'comic' ? '만화(코믹)' : '동영상 개요'
+    const prompt = template.replace('[시대명]', eraLabel)
     const ok = await copyTextToClipboard(prompt)
     if (ok) {
-      setPromptCopied(true)
-      setTimeout(() => setPromptCopied(false), 2000)
-      onNotify(`'${eraLabel}' 기준 보완된 슬라이드 제작 프롬프트를 복사했습니다.`, 'info')
+      setCopiedPromptKind(kind)
+      setTimeout(() => setCopiedPromptKind((prev) => (prev === kind ? null : prev)), 2000)
+      onNotify(`'${eraLabel}' 기준 ${label} 제작 프롬프트를 복사했습니다.`, 'info')
     } else {
       onNotify('프롬프트 복사에 실패했습니다.', 'error')
     }
@@ -558,7 +568,7 @@ export function NotebookLmExportModal({
             </div>
 
             <div className="flex min-h-0 flex-1 flex-col p-4 sm:p-5">
-              <div className="mb-1.5 flex items-center justify-between gap-2">
+              <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="export-markdown-preview"
                   className="text-xs font-bold text-ink-muted"
@@ -570,18 +580,30 @@ export function NotebookLmExportModal({
                     </span>
                   )}
                 </label>
-                <button
-                  type="button"
-                  onClick={handleCopyPrompt}
-                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-indigo-brand hover:bg-indigo-soft transition-colors"
-                >
-                  {promptCopied ? (
-                    <Check className="h-3.5 w-3.5" />
-                  ) : (
-                    <Sparkles className="h-3.5 w-3.5" />
-                  )}
-                  {promptCopied ? '프롬프트 복사됨' : '슬라이드 프롬프트 복사'}
-                </button>
+                <div className="flex flex-wrap items-center gap-1">
+                  {(
+                    [
+                      { kind: 'slide' as const, label: '슬라이드 프롬프트' },
+                      { kind: 'comic' as const, label: '만화(코믹)' },
+                      { kind: 'video' as const, label: '동영상 개요' },
+                    ] as const
+                  ).map((btn) => (
+                    <button
+                      key={btn.kind}
+                      id={`btn-copy-prompt-${btn.kind}`}
+                      type="button"
+                      onClick={() => handleCopyPrompt(btn.kind)}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#c9daf0] bg-indigo-soft/70 px-2 py-1 text-[11px] font-semibold text-indigo-brand hover:bg-indigo-soft transition-colors"
+                    >
+                      {copiedPromptKind === btn.kind ? (
+                        <Check className="h-3 w-3" />
+                      ) : (
+                        <Sparkles className="h-3 w-3" />
+                      )}
+                      {copiedPromptKind === btn.kind ? '복사됨' : btn.label}
+                    </button>
+                  ))}
+                </div>
               </div>
               <textarea
                 id="export-markdown-preview"
@@ -594,8 +616,8 @@ export function NotebookLmExportModal({
                 className="min-h-[240px] flex-1 resize-none rounded-xl border border-line-strong bg-surface p-3.5 font-mono text-xs leading-relaxed text-ink"
               />
               <p className="mt-2 text-[11px] leading-relaxed text-ink-subtle">
-                팁: 슬라이드 생성 시 요금제에 따라 &lsquo;길게(Long)&rsquo; 옵션이 제한될 수 있어
-                &lsquo;기본(Default)&rsquo; 길이를 권장합니다. 생성 후 연도·왕명은 기출 해설과 1회 대조하세요.
+                팁: 만화(코믹)·동영상 화풍·일부 슬라이드 옵션은 계정(만 18세 이상)·요금제별 제한이 있을 수 있습니다.
+                AI 생성 결과의 연도·왕명·한글 표기는 기출 해설과 1회 대조하세요.
               </p>
             </div>
           </div>

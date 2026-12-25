@@ -91,7 +91,7 @@ export function App() {
     setLibraryEra('all')
     setDetailCardId(null)
     setResetConfirmOpen(false)
-    notify('7대 시대 샘플 7건과 기본 7주차 커리큘럼으로 초기화했습니다.', 'info')
+    notify('7대 시대 기본 학습자료 70건과 기본 7주차 커리큘럼으로 초기화했습니다.', 'info')
   }
 
   return (
@@ -159,7 +159,7 @@ export function App() {
       </main>
 
       <footer className="border-t border-line bg-paper/70 px-4 py-4 text-center text-[11px] text-ink-subtle sm:px-6">
-        데이터는 현재 브라우저 localStorage에만 저장됩니다 · 주기적으로 상단 &lsquo;백업 · 복원&rsquo;에서 JSON 백업을 권장합니다 · 초기 샘플은 공적 한국사 사실 기반 자체 작성 요약입니다.
+        데이터는 현재 브라우저 localStorage에만 저장됩니다 · 주기적으로 상단 &lsquo;백업 · 복원&rsquo;에서 JSON 백업을 권장합니다 · 기본 자료 70건은 공적 한국사 사실 기반 자체 요약입니다.
       </footer>
 
       {/* Modals */}
@@ -221,8 +221,8 @@ export function App() {
 
       <ConfirmDialog
         open={resetConfirmOpen}
-        title="초기 샘플 데이터로 복원"
-        description="현재 저장된 모든 학습자료와 체크리스트를 지우고 7대 시대 샘플 7건과 기본 7주차 커리큘럼으로 되돌립니다. 계속하기 전에 JSON 백업을 권장합니다."
+        title="초기 기본 자료로 복원"
+        description="현재 저장된 모든 학습자료와 체크리스트를 지우고 7대 시대 기본 학습자료 70건과 기본 7주차 커리큘럼으로 되돌립니다. 계속하기 전에 JSON 백업을 권장합니다."
         confirmLabel="초기화"
         tone="danger"
         onConfirm={handleConfirmReset}
