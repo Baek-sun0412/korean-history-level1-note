@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { BackupModal } from './components/common/BackupModal'
 import { ConfirmDialog } from './components/common/ConfirmDialog'
+import { InstallAppModal } from './components/common/InstallAppModal'
 import { ToastContainer, type ToastItem, type ToastTone } from './components/common/Toast'
 import { DashboardTab } from './components/dashboard/DashboardTab'
 import { AppHeader } from './components/layout/AppHeader'
@@ -13,6 +14,11 @@ import { ReviewTab } from './components/review/ReviewTab'
 import { useStudyStore, type CardDraft } from './hooks/useStudyStore'
 import type { EraId, StudyCard, TabId } from './types/study'
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
+
 export function App() {
   const [toasts, setToasts] = useState<ToastItem[]>([])
   const [activeTab, setActiveTab] = useState<TabId>('dashboard')
@@ -20,11 +26,40 @@ export function App() {
 
   const [backupModalOpen, setBackupModalOpen] = useState(false)
   const [exportModalOpen, setExportModalOpen] = useState(false)
+  const [installModalOpen, setInstallModalOpen] = useState(false)
+  const [deferredInstallPrompt, setDeferredInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null)
+  const [isStandalone, setIsStandalone] = useState(false)
   const [cardModalOpen, setCardModalOpen] = useState(false)
   const [editingCard, setEditingCard] = useState<StudyCard | null>(null)
   const [detailCardId, setDetailCardId] = useState<string | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<StudyCard | null>(null)
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false)
+
+  useEffect(() => {
+    const checkStandalone = () => {
+      const standaloneMedia = window.matchMedia?.('(display-mode: standalone)').matches
+      const iosStandalone = (window.navigator as Navigator & { standalone?: boolean }).standalone === true
+      setIsStandalone(Boolean(standaloneMedia || iosStandalone))
+    }
+    checkStandalone()
+
+    const handleBeforeInstall = (e: Event) => {
+      e.preventDefault()
+      setDeferredInstallPrompt(e as BeforeInstallPromptEvent)
+    }
+    const handleInstalled = () => {
+      setDeferredInstallPrompt(null)
+      setIsStandalone(true)
+      setInstallModalOpen(false)
+    }
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall)
+    window.addEventListener('appinstalled', handleInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstall)
+      window.removeEventListener('appinstalled', handleInstalled)
+    }
+  }, [])
 
   const notify = useCallback((message: string, tone: ToastTone = 'info') => {
     const id = crypto.randomUUID()
@@ -33,6 +68,17 @@ export function App() {
       setToasts((prev) => prev.filter((item) => item.id !== id))
     }, 3600)
   }, [])
+
+  const handleTriggerInstall = async () => {
+    if (!deferredInstallPrompt) return
+    await deferredInstallPrompt.prompt()
+    const choice = await deferredInstallPrompt.userChoice
+    if (choice.outcome === 'accepted') {
+      notify('바탕화면에 바로가기 앱을 추가하고 있습니다.', 'success')
+      setInstallModalOpen(false)
+    }
+    setDeferredInstallPrompt(null)
+  }
 
   const handleStorageError = useCallback(
     (msg: string) => {
@@ -99,6 +145,8 @@ export function App() {
       <AppHeader
         targetExamDate={store.data.targetExamDate}
         totalCards={store.data.cards.length}
+        showInstallButton={!isStandalone}
+        onOpenInstall={() => setInstallModalOpen(true)}
         onOpenBackup={() => setBackupModalOpen(true)}
         onOpenExport={() => setExportModalOpen(true)}
       />
@@ -202,6 +250,14 @@ export function App() {
         onClose={() => setBackupModalOpen(false)}
         onRestore={store.restoreData}
         onRequestResetSamples={() => setResetConfirmOpen(true)}
+        onNotify={notify}
+      />
+
+      <InstallAppModal
+        open={installModalOpen}
+        canPromptInstall={Boolean(deferredInstallPrompt)}
+        onTriggerInstall={handleTriggerInstall}
+        onClose={() => setInstallModalOpen(false)}
         onNotify={notify}
       />
 

@@ -1,0 +1,34 @@
+{
+  "id": "/korean-history-level1-note/",
+  "name": "한능검 1급 학습 노트",
+  "short_name": "한능검1급",
+  "description": "한국사능력검정시험 심화 1급 대비 개인용 학습자료 정리, 키워드 가리기, 기출오답 플래시카드, 노트북LM 연동 웹 앱",
+  "lang": "ko",
+  "start_url": "/korean-history-level1-note/",
+  "scope": "/korean-history-level1-note/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf8f5",
+  "theme_color": "#1d4e89",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "/korean-history-level1-note/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/korean-history-level1-note/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/korean-history-level1-note/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
