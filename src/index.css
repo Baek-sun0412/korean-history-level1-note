@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --color-paper: #faf8f5;
+  --color-paper-deep: #f2eee6;
+  --color-surface: #ffffff;
+  --color-line: #e6e0d6;
+  --color-line-strong: #d5cdbf;
+
+  --color-ink: #1c222b;
+  --color-ink-muted: #586270;
+  --color-ink-subtle: #7f8896;
+
+  --color-indigo-brand: #1d4e89;
+  --color-indigo-dark: #163d6b;
+  --color-indigo-soft: #edf3fa;
+
+  --color-celadon: #1f6a52;
+  --color-celadon-soft: #e9f4f0;
+
+  --color-ochre: #a86411;
+  --color-ochre-soft: #fcf3e3;
+
+  --color-vermilion: #a63a32;
+  --color-vermilion-soft: #fbedeb;
+
+  --shadow-card: 0 1px 2px rgba(28, 34, 43, 0.04), 0 4px 14px rgba(28, 34, 43, 0.03);
+  --shadow-card-hover: 0 2px 6px rgba(28, 34, 43, 0.06), 0 10px 24px rgba(28, 34, 43, 0.06);
+  --shadow-modal: 0 20px 60px rgba(28, 34, 43, 0.18), 0 4px 16px rgba(28, 34, 43, 0.08);
+}
+
+:root {
+  color-scheme: light;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-paper);
+  background-image: radial-gradient(circle at 10% 0%, rgba(29, 78, 137, 0.035), transparent 40%),
+    radial-gradient(circle at 92% 8%, rgba(168, 100, 17, 0.03), transparent 36%);
+  color: var(--color-ink);
+  line-height: 1.55;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth focus rings for keyboard navigation */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-indigo-brand);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5cdbf;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bdb3a2;
+}
+
+/* Modal & card subtle entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.22s ease-out both;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Flashcard 3D flip utility */
+.flashcard-perspective {
+  perspective: 1200px;
+}
+.flashcard-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flashcard-flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Safe word wrapping inside study notes */
+.study-prose {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}

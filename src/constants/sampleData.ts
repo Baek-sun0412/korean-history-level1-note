@@ -1,0 +1,257 @@
+import { DEFAULT_EXAM_DATE } from './eras'
+import type { AppData, CurriculumWeek, StudyCard } from '../types/study'
+
+const SAMPLE_CREATED_AT = '2026-12-25T09:00:00.000Z'
+
+export function createSampleCards(): StudyCard[] {
+  return [
+    {
+      id: 'sample-01-prehistoric',
+      title: '청동기 시대 유물과 고조선 8조법',
+      eraId: 'prehistoric',
+      type: '핵심요약',
+      externalUrl: '',
+      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
+      imageDataUrl: null,
+      imageName: null,
+      keywords: ['비파형 동검', '고인돌', '미송리식 토기', '8조법', '위만 조선'],
+      content:
+        '청동기 시대에는 벼농사 확대와 잉여 생산물 증가로 계급이 발생했다. 대표 유물로 비파형 동검, 미송리식 토기, 반달 돌칼, 거친무늬 거울, 족장의 권위를 상징하는 고인돌이 있다.\n\n고조선은 단군왕검의 건국 이후 8조법으로 사회 질서를 유지했다. 살인·상해·절도 조항을 통해 생명 존중, 노동력 중시, 사유 재산과 계급 사회의 존재를 알 수 있다. 이후 철기 문화를 본격 수용한 위만 조선이 중계 무역으로 번성했으나 한 무제의 침략으로 멸망했다.',
+      completed: true,
+      needsReview: false,
+      notebookLmUploaded: false,
+      notebookLmUploadedAt: null,
+      createdAt: SAMPLE_CREATED_AT,
+      updatedAt: SAMPLE_CREATED_AT,
+    },
+    {
+      id: 'sample-02-three-kingdoms',
+      title: '통일신라 신문왕과 발해 무왕·문왕 비교',
+      eraId: 'three-kingdoms',
+      type: '마인드맵',
+      externalUrl: '',
+      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
+      imageDataUrl: null,
+      imageName: null,
+      keywords: ['신문왕', '관료전', '녹읍 폐지', '9주 5소경', '인안', '대흥'],
+      content:
+        '통일신라 신문왕은 김흠돌의 난을 진압하며 왕권을 강화했다. 유교 교육 기관인 국학을 설립하고 관료전을 지급하는 대신 녹읍을 폐지했으며, 지방 통치를 위해 9주 5소경 체제를 정비했다.\n\n발해 무왕은 인안 연호를 사용하고 장문휴를 보내 당의 산둥반도를 선제 공격하며 대립했다. 반면 발해 문왕은 대흥 연호를 쓰며 당과 친선 관계를 맺고, 3성 6부 중앙 관제 정비와 주자감 설립으로 국가 체제를 안정시켰다.',
+      completed: true,
+      needsReview: false,
+      notebookLmUploaded: false,
+      notebookLmUploadedAt: null,
+      createdAt: SAMPLE_CREATED_AT,
+      updatedAt: SAMPLE_CREATED_AT,
+    },
+    {
+      id: 'sample-03-goryeo',
+      title: '[오답주의] 고려 광종 vs 성종 업적 구분',
+      eraId: 'goryeo',
+      type: '기출오답',
+      externalUrl: '',
+      source: '자체 샘플 요약 (기출 빈출 혼동 포인트)',
+      imageDataUrl: null,
+      imageName: null,
+      keywords: ['노비안검법', '과거제', '광덕', '시무 28조', '12목', '의창'],
+      content:
+        '오답 포인트: 광종과 성종의 제도 개혁을 선지에서 자주 섞어 출제한다.\n\n광종은 호족 세력을 약화하고 왕권을 다지기 위해 노비안검법을 시행했고, 쌍기의 건의로 과거제를 도입했으며, 광덕·준풍 같은 독자적 연호를 사용했다.\n\n성종은 최승로의 시무 28조를 받아들여 유교 정치 이념을 확립했다. 전국에 12목을 설치해 지방관을 파견했고, 국자감을 세웠으며, 흑창을 의창으로 개편해 빈민 구제를 정비했다.',
+      completed: false,
+      needsReview: true,
+      notebookLmUploaded: false,
+      notebookLmUploadedAt: null,
+      createdAt: SAMPLE_CREATED_AT,
+      updatedAt: SAMPLE_CREATED_AT,
+    },
+    {
+      id: 'sample-04-joseon-early',
+      title: '세종 대 문화 발전과 성종 경국대전 완성',
+      eraId: 'joseon-early',
+      type: '노트북LM 슬라이드',
+      externalUrl: '',
+      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
+      imageDataUrl: null,
+      imageName: null,
+      keywords: ['집현전', '훈민정음', '농사직설', '4군 6진', '경국대전', '홍문관'],
+      content:
+        '세종은 학문 연구 기관인 집현전을 통해 유교 문화를 키우고 백성을 위한 훈민정음을 창제했다. 우리 풍토에 맞는 농서인 농사직설을 편찬하고, 북방 여진족을 몰아내며 4군 6진을 개척해 영토를 확장했다.\n\n성종 대에는 세조 때부터 편찬하던 조선의 기본 법전 경국대전이 완성·반포되었고, 집현전을 계승한 홍문관을 두어 사헌부·사간원과 함께 3사 언론 체계를 갖췄다.',
+      completed: false,
+      needsReview: false,
+      notebookLmUploaded: false,
+      notebookLmUploadedAt: null,
+      createdAt: SAMPLE_CREATED_AT,
+      updatedAt: SAMPLE_CREATED_AT,
+    },
+    {
+      id: 'sample-05-joseon-late',
+      title: '[오답주의] 영조 vs 정조 탕평·제도 비교',
+      eraId: 'joseon-late',
+      type: '기출오답',
+      externalUrl: '',
+      source: '자체 샘플 요약 (기출 빈출 혼동 포인트)',
+      imageDataUrl: null,
+      imageName: null,
+      keywords: ['균역법', '속대전', '규장각', '초계문신제', '장용영', '신해통공'],
+      content:
+        '오답 포인트: 영조와 정조의 법전·군영·경제 정책을 뒤바꿔 오답 선지로 자주 낸다.\n\n영조는 완론 탕평을 추진하며 백성의 군포 부담을 1년 2필에서 1필로 줄이는 균역법을 시행했고, 속대전을 편찬했으며 신문고를 부활시켰다.\n\n정조는 준론 탕평을 바탕으로 규장각을 정책 연구 기구로 키웠고, 젊은 문신을 재교육하는 초계문신제를 실시했다. 친위 부대 장용영을 설치하고 수원 화성을 쌓았으며, 금난전권을 폐지한 신해통공으로 자유로운 상업 활동을 넓혔다.',
+      completed: false,
+      needsReview: true,
+      notebookLmUploaded: false,
+      notebookLmUploadedAt: null,
+      createdAt: SAMPLE_CREATED_AT,
+      updatedAt: SAMPLE_CREATED_AT,
+    },
+    {
+      id: 'sample-06-modern-transition',
+      title: '개항기 핵심 연표와 신간회·임시정부',
+      eraId: 'modern-transition',
+      type: '핵심요약',
+      externalUrl: '',
+      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
+      imageDataUrl: null,
+      imageName: null,
+      keywords: ['갑신정변', '동학 농민 운동', '독립협회', '대한제국', '연통제', '신간회'],
+      content:
+        '개항기 순서 배열 기본 축: 강화도 조약(1876) → 임오군란(1882) → 갑신정변(1884) → 동학 농민 운동과 갑오개혁(1894) → 독립협회 설립(1896) → 대한제국 수립(1897).\n\n일제강점기 대한민국 임시정부(1919)는 국내 연락망으로 연통제와 교통국을 운영하고 독립신문을 간행했다. 1927년에는 비타협적 민족주의 세력과 사회주의 세력이 민족 유일당 운동의 결실로 신간회를 결성해 광주 학생 항일 운동의 진상 조사단을 파견했다.',
+      completed: false,
+      needsReview: true,
+      notebookLmUploaded: false,
+      notebookLmUploadedAt: null,
+      createdAt: SAMPLE_CREATED_AT,
+      updatedAt: SAMPLE_CREATED_AT,
+    },
+    {
+      id: 'sample-07-contemporary',
+      title: '민주화 운동 개헌사와 남북 통일 합의 순서',
+      eraId: 'contemporary',
+      type: '노트북LM 슬라이드',
+      externalUrl: '',
+      source: '자체 샘플 요약 (공적 한국사 사실 기반)',
+      imageDataUrl: null,
+      imageName: null,
+      keywords: ['4·19 혁명', '5·18 민주화 운동', '6월 민주 항쟁', '7·4 남북 공동 성명', '남북 기본 합의서', '6·15 남북 공동 선언'],
+      content:
+        '민주화 흐름: 3·15 부정선거에 맞선 4·19 혁명(1960)으로 내각 책임제 개헌이 이루어졌고, 5·18 민주화 운동(1980) 이후 6월 민주 항쟁(1987)의 결과 5년 단임 대통령 직선제(9차 개헌)가 확립됐다.\n\n남북 통일 노력 연표: 박정희 정부 시기 7·4 남북 공동 성명(자주·평화·민족 대단결, 1972) → 노태우 정부 시기 남북 기본 합의서(1991) → 김대중 정부 시기 6·15 남북 공동 선언(2000).',
+      completed: false,
+      needsReview: false,
+      notebookLmUploaded: false,
+      notebookLmUploadedAt: null,
+      createdAt: SAMPLE_CREATED_AT,
+      updatedAt: SAMPLE_CREATED_AT,
+    },
+  ]
+}
+
+export function createSampleCurriculum(): CurriculumWeek[] {
+  return [
+    {
+      week: 1,
+      title: '1주차 · 선사 ~ 삼국·남북국',
+      periodLabel: '12/25 ~ 12/31',
+      eraIds: ['prehistoric', 'three-kingdoms'],
+      goal: '초기 국가 풍습, 삼국 전성기 왕 업적, 신문왕·발해 정리 + 단원 기출 15~20문항',
+      tasks: [
+        { id: 'w1-t1', text: '전근대사 노트북 생성 및 선사~남북국 요약 소스 업로드', done: false },
+        { id: 'w1-t2', text: '고조선 8조법·초기 국가 제천 행사·삼국 왕 업적 마인드맵 점검', done: false },
+        { id: 'w1-t3', text: '선사·고대 단원 기출 15~20문항 풀이 및 오답 카드 등록', done: false },
+      ],
+    },
+    {
+      week: 2,
+      title: '2주차 · 고려 시대',
+      periodLabel: '1/1 ~ 1/7',
+      eraIds: ['goryeo'],
+      goal: '태조~공민왕 개혁, 거란·여진·몽골 항쟁, 무신정권·불교 문화 + 단원 기출',
+      tasks: [
+        { id: 'w2-t1', text: '광종·성종·공민왕 개혁 비교 슬라이드 및 키워드 정리', done: false },
+        { id: 'w2-t2', text: '거란·여진·몽골 대외 항쟁 및 원 간섭기 사건 순서 암기', done: false },
+        { id: 'w2-t3', text: '고려 단원 기출 풀이 및 헷갈리는 선지 오답 등록', done: false },
+      ],
+    },
+    {
+      week: 3,
+      title: '3주차 · 조선 전기·후기 + 원서접수',
+      periodLabel: '1/8 ~ 1/14',
+      eraIds: ['joseon-early', 'joseon-late'],
+      goal: '통치·수취 제도(과전법·대동법·균역법), 영·정조, 실학 + 제82회 원서접수',
+      tasks: [
+        { id: 'w3-t1', text: '제82회 한능검 정기 원서접수 완료 (2027-01-12 ~ 01-19)', done: false },
+        { id: 'w3-t2', text: '조선 전기·후기 정치사(사화·붕당·탕평) 및 제도 변화 비교표 정리', done: false },
+        { id: 'w3-t3', text: '임진왜란·호란 순서 및 실학자(중농·중상) 기출 문제 풀이', done: false },
+      ],
+    },
+    {
+      week: 4,
+      title: '4주차 · 개항기 (1863~1910) 집중',
+      periodLabel: '1/15 ~ 1/21',
+      eraIds: ['modern-transition'],
+      goal: '출제 비중 약 16% 구간 — 사건 인과관계·연표 순서 배열 완벽 고정',
+      tasks: [
+        { id: 'w4-t1', text: '근현대사 노트북 생성 및 개항~대한제국 연표 소스 업로드', done: false },
+        { id: 'w4-t2', text: '강화도 조약→임오→갑신→동학→갑오→독립협회→대한제국 순서 복습', done: false },
+        { id: 'w4-t3', text: '개항기 순서 배열·국권 피탈 과정 기출 집중 풀이', done: false },
+      ],
+    },
+    {
+      week: 5,
+      title: '5주차 · 일제강점기·현대사 + 기출 시작',
+      periodLabel: '1/22 ~ 1/28',
+      eraIds: ['modern-transition', 'contemporary'],
+      goal: '10·20·30년대 통치·독립단체, 민주화·통일 정책 + 최신 기출 2회분 실전',
+      tasks: [
+        { id: 'w5-t1', text: '일제 시기별 통치 방식 및 독립운동 단체·선언문 비교 정리', done: false },
+        { id: 'w5-t2', text: '정부 수립·개헌사·남북 통일 합의 연표 카드 작성', done: false },
+        { id: 'w5-t3', text: '최신 기출 2회분(80분 시간 측정) 풀이 및 오답 분석', done: false },
+      ],
+    },
+    {
+      week: 6,
+      title: '6주차 · 실전 기출 4~5회분 + 오답 노트화',
+      periodLabel: '1/29 ~ 2/4',
+      eraIds: [],
+      goal: '하루 1.5~2시간 기준 격일 풀이 → 다음 날 5개 선지 모두 시대·사건 판별',
+      tasks: [
+        { id: 'w6-t1', text: '기출 오답 전용 노트북에 틀린 사료·선지 소스 내보내기', done: false },
+        { id: 'w6-t2', text: '최신 기출 4~5회분 풀이 및 회당 선지 5개 판별 복습', done: false },
+        { id: 'w6-t3', text: '반복 오답 카드에 복습 필요(별표) 표시 및 플래시카드 1회독', done: false },
+      ],
+    },
+    {
+      week: 7,
+      title: '7주차 · 파이널 압축 회독 (D-8 ~ D-Day)',
+      periodLabel: '2/5 ~ 2/13',
+      eraIds: [],
+      goal: '실제 기출 사진(석탑·불상·궁궐·지역사), 근현대 연표, 능동 인출 3회독',
+      tasks: [
+        { id: 'w7-t1', text: '기출 문화유산 사진(탑·불상·무덤·유네스코)·지역사 비교 점검', done: false },
+        { id: 'w7-t2', text: '앱 내 키워드 가리기 & 오답 플래시카드 모드 3회독', done: false },
+        { id: 'w7-t3', text: '수험표·규정 신분증 챙기기 (입실 마감 10:00, 시험 10:30~11:50)', done: false },
+      ],
+    },
+  ]
+}
+
+export function createInitialAppData(): AppData {
+  return {
+    schemaVersion: 1,
+    targetExamDate: DEFAULT_EXAM_DATE,
+    cards: createSampleCards(),
+    curriculum: createSampleCurriculum(),
+    notebookLmLinks: {
+      groups: {
+        premodern: '',
+        modern: '',
+        wrong: '',
+      },
+      eras: {
+        prehistoric: '',
+        'three-kingdoms': '',
+        goryeo: '',
+        'joseon-early': '',
+        'joseon-late': '',
+        'modern-transition': '',
+        contemporary: '',
+      },
+    },
+    updatedAt: SAMPLE_CREATED_AT,
+  }
+}
