@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>조선 후기 한국사 1급 정복 연대기 — 변동과 개혁, 그리고 오답의 함정</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Semantic tokens */
+      --positive: #1f6b45;
+      --positive-container: #dcebe2;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Fonts (Korean + Broadsheet pairing) */
+      --font-headline: 'Noto Serif KR', 'Bitter', serif;
+      --font-body: 'Noto Serif KR', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans KR', 'Source Sans 3', sans-serif;
+
+      /* Shape (Broadsheet square corners) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Broadsheet rules */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-primary: 3px solid var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.32;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 700; color: var(--on-surface); }
+
+    /* Masthead (Broadsheet Treatment 1) */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding: var(--space-xs) 0;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead-nav a.active-link {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* Key figures strip (Broadsheet Treatment 3: column hairlines, no fills) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .figure-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Study Progress Strip */
+    .progress-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .progress-meter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 220px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--outline-variant);
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons (Broadsheet square) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background-color: var(--surface-container-high); }
+    .btn:active { background-color: var(--outline-variant); }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+    .btn-active:hover {
+      background-color: var(--outline);
+    }
+    .btn-done {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Section Structure (Broadsheet Treatment 4) */
+    .act-section {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .section-title-block {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 70ch;
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .section-standfirst {
+      font-family: var(--font-body);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin-top: var(--space-xs);
+    }
+
+    /* Bare teal tags (Broadsheet Treatment 5 — ONLY on --background!) */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+    .tag::before {
+      content: "#";
+      margin-right: 1px;
+    }
+
+    /* Two-column editorial layout */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .editorial-split-ruled {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .editorial-split-ruled > * {
+      padding: var(--space-lg);
+    }
+    .editorial-split-ruled > :first-child {
+      padding-left: 0;
+    }
+    .editorial-split-ruled > :last-child {
+      border-left: var(--rule-column);
+      padding-right: 0;
+    }
+
+    /* Trap Callout Box (Broadsheet claret-accented panel) */
+    .trap-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-primary);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .trap-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .trap-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.95rem;
+    }
+
+    /* Tables (Broadsheet rule-based) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      background-color: transparent;
+    }
+    table.broadsheet-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.broadsheet-table tr.row-highlight td {
+      background-color: var(--primary-container);
+    }
+    .col-key {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .cell-trap-note {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Interactive Chronology Workbench */
+    .chronology-panel {
+      display: grid;
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .era-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .era-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .era-btn:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .era-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .chronology-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+    .era-meta-col {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .era-year {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Filter control row */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    /* Interactive Tax Reform Explorer */
+    .tax-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .tax-readout {
+      container-type: inline-size;
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .tax-shift-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    @container (max-width: 440px) {
+      .tax-shift-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .shift-item-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .shift-item-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* SVG diagrams */
+    .diagram-frame {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    svg.broadsheet-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node-box {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .svg-node-accent {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .svg-land {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .svg-river {
+      fill: none;
+      stroke: var(--secondary);
+      stroke-width: 2;
+    }
+    .svg-route {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+    .svg-text-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 13px;
+      fill: var(--on-surface);
+    }
+    .svg-text-sub {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-text-claret {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 12px;
+      fill: var(--primary);
+    }
+    .merchant-pin {
+      cursor: pointer;
+    }
+    .merchant-pin circle {
+      fill: var(--on-surface);
+      stroke: var(--background);
+      stroke-width: 2;
+      transition: fill var(--dur-micro) var(--ease-out);
+    }
+    .merchant-pin.active circle {
+      fill: var(--primary);
+    }
+
+    /* Culture Specimen Grid (Adaptive Card Grid, ruled instead of boxed) */
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg) var(--space-xl);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+    }
+    .specimen-item {
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .specimen-cat {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .specimen-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+    .specimen-desc {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+    .specimen-trap {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Silhak Matrix */
+    .silhak-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .scholar-list {
+      display: grid;
+      gap: 0;
+      border-top: var(--rule-ink);
+    }
+    .scholar-row {
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .scholar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .scholar-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .scholar-book {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Quiz / Trap Drill Section */
+    .quiz-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+    .quiz-option-btn.opt-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option-btn.opt-wrong {
+      background-color: var(--primary-container);
+      border-color: var(--error);
+      color: var(--on-primary-container);
+    }
+    .opt-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-left: var(--rule-primary);
+      background-color: var(--background);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.fb-correct {
+      border-left-color: var(--positive);
+    }
+    .quiz-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .chronicle-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .editorial-split,
+      .editorial-split-ruled,
+      .chronology-detail,
+      .tax-workbench,
+      .silhak-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .editorial-split-ruled > :last-child {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .tax-shift-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e89'/%3E%3Cpath d='M18 20h12c3.3 0 6 2.7 6 6v20c0-2.2-1.8-4-4-4H18V20zm28 0H34c-3.3 0-6 2.7-6 6v20c0-2.2 1.8-4 4-4h14V20z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="./site-bridge.js" data-era="05-joseon-late"></script>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD -->
+    <header aria-label="조선 후기 한국사 연대기 표제부">
+      <div class="masthead-line">
+        <span>한국사능력검정시험 1급 · 조선 후기 종합 해설판</span>
+        <nav class="masthead-nav" aria-label="본문 목차">
+          <a href="#act-1">1부·전란과 외교</a>
+          <a href="#act-2">2부·붕당과 탕평</a>
+          <a href="#act-3">3부·수취와 상업</a>
+          <a href="#act-4">4부·실학과 문화</a>
+          <a href="#act-5">5부·세도와 봉기</a>
+          <a href="#trap-drill">오답 함정 10제</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-kicker">1608 광해군 — 1863 철종 · 250년의 정치·경제·사상 변동사</div>
+        <h1>전란의 폐허에서 민란과 동학까지: 조선 후기 1급 핵심 연대기</h1>
+        <p class="lede">
+          조선 후기는 단순한 왕조의 쇠퇴기가 아니다. 양란 이후 실리 외교와 대외 수호, 붕당의 파열과 탕평의 왕권, 영정·대동·균역의 조세 개편, 모내기법과 사상(私商)이 빚어낸 화폐 경제, 그리고 실학과 서민 문화의 개화가 한데 맞물려 세도 정치를 무너뜨리는 거대한 구조 변동이었다. 기출에서 가장 빈번히 뒤바꾸는 왕·제도·인물 함정까지 한 흐름으로 짚어 본다.
+        </p>
+      </div>
+    </header>
+
+    <!-- KEY FIGURES STRIP -->
+    <section class="columns" aria-label="핵심 지표 요약">
+      <div>
+        <span class="figure-label">시기 범위</span>
+        <span class="figure-value">1608–1863</span>
+        <span class="figure-delta">광해군 즉위부터 철종 말 세도정치까지</span>
+      </div>
+      <div>
+        <span class="figure-label">3대 수취 개편</span>
+        <span class="figure-value">4두·12두·1필</span>
+        <span class="figure-delta">영정법(전세) · 대동법(공납) · 균역법(군역)</span>
+      </div>
+      <div>
+        <span class="figure-label">왕권·제도 핵심 축</span>
+        <span class="figure-value">영조 vs 정조</span>
+        <span class="figure-delta">속대전·균역법 vs 대전통편·신해통공</span>
+      </div>
+      <div>
+        <span class="figure-label">저항과 신흥 사상</span>
+        <span class="figure-value">1811·1860·1862</span>
+        <span class="figure-delta">홍경래의 난 · 최제우 동학 · 임술 농민 봉기</span>
+      </div>
+    </section>
+
+    <!-- PERSISTENT STUDY PROGRESS STRIP -->
+    <section class="progress-bar-wrap" aria-label="학습 진도 및 오답 점검 현황">
+      <div class="progress-stats">
+        <div class="progress-meter-group">
+          <div class="progress-text" id="study-progress-label">단원 학습 완료: 0 / 5부</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="study-progress-fill"></div>
+          </div>
+        </div>
+        <div class="progress-text" id="quiz-score-label">오답 함정 점검: 미응시 (0 / 10)</div>
+      </div>
+      <div class="filter-row">
+        <button type="button" class="btn" id="btn-reset-progress" onclick="handleResetProgress(this)">학습 기록 초기화</button>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MASTER CHRONOLOGY -->
+    <section class="chronology-panel" aria-label="왕대별 핵심 연표 탐색기">
+      <div class="section-header-row">
+        <div class="section-title-block">
+          <span class="section-label">연표 탐색기 · 왕대별 인과 연결</span>
+          <h3>왕을 누르면 당시의 외교·정치·경제·문화 단서와 기출 함정이 열린다</h3>
+        </div>
+      </div>
+      <div class="era-buttons" id="era-button-bar" role="tablist" aria-label="조선 후기 왕대 선택"></div>
+      <div class="chronology-detail" id="chronology-detail-view" aria-live="polite"></div>
+    </section>
+
+    <!-- ACT 1: DIPLOMACY, WARS & TERRITORY -->
+    <section class="act-section reveal-section" id="act-1">
+      <div class="section-header-row">
+        <div class="section-title-block">
+          <span class="section-label">제1부 · 17세기 대외 위기와 영토 수호</span>
+          <h2>중립의 실리에서 삼전도의 치욕으로, 그리고 북벌과 국경의 재정립</h2>
+          <p class="section-standfirst">광해군의 전후 복구와 중립외교가 인조반정으로 뒤집히면서 두 차례 호란이 닥쳤고, 이후 조선은 청·일과의 교류 속에서 독도와 백두산 경계를 지켜냈다.</p>
+        </div>
+        <button type="button" class="btn" id="done-btn-act1" onclick="toggleSectionDone('act1')">1부 학습 완료 표시</button>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">강홍립</span>
+        <span class="tag">인조반정</span>
+        <span class="tag">정묘·병자호란</span>
+        <span class="tag">북벌론</span>
+        <span class="tag">기유약조·통신사</span>
+        <span class="tag">안용복·백두산정계비</span>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            임진왜란 직후 즉위한 <strong>광해군</strong>은 민생 회복을 위해 허준의 <strong>동의보감</strong>을 편찬하고 경기도에 처음으로 <strong>대동법</strong>을 실시했으며, 일본 에도 막부와는 <strong>기유약조(1609)</strong>를 맺어 부산 초량 왜관을 중심으로 제한적 무역을 재개했다. 대륙에서 명과 후금이 충돌하자 광해군은 도원수 <strong>강홍립</strong>을 파견하며 상황에 따라 투항할 수 있도록 실리적 <strong>중립외교</strong>를 펼쳤다.
+          </p>
+          <p>
+            그러나 1623년 서인이 <strong>인조반정</strong>을 일으켜 광해군을 축출하고 친명배금 정책을 표방하자 후금(청)이 두 차례 침략했다. <strong>정묘호란(1627)</strong>에서는 정봉수·이립 의병이 항전했고 형제 관계를 맺는 선에서 물러났으나, 청이 국호를 바꾸고 군신 관계를 요구하며 재침한 <strong>병자호란(1636)</strong>에서는 남한산성에서 45일간 항전(주전론 <strong>김상헌</strong> vs 주화론 <strong>최명길</strong>) 끝에 <strong>삼전도의 굴욕</strong>을 겪었다.
+          </p>
+          <p>
+            이후 <strong>효종</strong>은 송시열·이완을 등용하고 어영청을 중심으로 <strong>북벌론</strong>을 추진했으나, 아이러니하게도 청의 요청으로 러시아군을 토벌하는 <strong>나선 정벌</strong>에 조총 부대를 파병해야 했다.
+          </p>
+        </div>
+
+        <div class="trap-box">
+          <div class="trap-kicker">제1부 기출 오답 함정 경보</div>
+          <ul class="trap-list">
+            <li><strong>경기도 대동법·동의보감 = 광해군:</strong> 영조나 정조 시기의 업적으로 바꿔 내는 오답이 잦다.</li>
+            <li><strong>나선 정벌 ≠ 효종의 북벌 실행:</strong> 효종이 청을 공격한 것이 아니라, 청의 파병 요청에 조선 조총 부대가 동원된 사건이다.</li>
+            <li><strong>통신사(일본) vs 연행사(청):</strong> 조선 통신사는 에도 막부 요청으로 1811년까지 파견된 문화 사절단이고, 연행사는 청에 파견되어 천리경·자명종·곤여만국전도 등 서양 문물을 수용한 통로다.</li>
+            <li><strong>간도 관리사 이범윤 = 대한제국(1903):</strong> 숙종 때 백두산정계비(1712)와 시기를 혼동하지 않는다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table" aria-label="조선 후기 대외 교류와 영토 수호 비교">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>시기·왕</th>
+              <th>핵심 사료 단서</th>
+              <th>역사적 의의 및 오답 주의</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-key">기유약조와 왜관</td>
+              <td>1609 (광해군)</td>
+              <td>부산 초량 왜관 중심 제한 무역</td>
+              <td>임진왜란으로 단절됐던 에도 막부와의 국교·무역 재개</td>
+            </tr>
+            <tr>
+              <td class="col-key">조선 통신사</td>
+              <td>1607–1811</td>
+              <td>에도 막부 요청 · 1811년 마지막 파견</td>
+              <td>단순 조공이 아닌 일본에 선진 문물을 전파한 문화 사절단</td>
+            </tr>
+            <tr>
+              <td class="col-key">연행사</td>
+              <td>병자호란 이후</td>
+              <td>청나라 파견 · 천리경·자명종·곤여만국전도</td>
+              <td>실학자(북학파)들이 청 문물과 서양 과학을 수용한 창구</td>
+            </tr>
+            <tr>
+              <td class="col-key">안용복의 활동</td>
+              <td>1693·1696 (숙종)</td>
+              <td>일본으로 건너가 에도 막부의 문서 확보</td>
+              <td>울릉도와 독도가 조선의 영토임을 일본으로부터 인정받음</td>
+            </tr>
+            <tr>
+              <td class="col-key">백두산정계비</td>
+              <td>1712 (숙종)</td>
+              <td>청과 건립 · “서위압록 동위토문(西爲鴨綠 東爲土門)”</td>
+              <td>토문강 해석 차이로 훗날 <strong>간도 귀속 논쟁</strong>의 근거가 됨</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ACT 2: FACTIONS & TANGPYEONG -->
+    <section class="act-section reveal-section" id="act-2">
+      <div class="section-header-row">
+        <div class="section-title-block">
+          <span class="section-label">제2부 · 붕당의 파열과 탕평 정치</span>
+          <h2>예송에서 환국으로 무너진 공존, 영조와 정조의 서로 다른 왕권 해법</h2>
+          <p class="section-standfirst">현종 때 상복 기간을 둘러싼 예송 논쟁이 숙종 때 환국 정치로 치달으며 일당 전제화가 심화되자, 18세기 영조와 정조는 각각 완론과 준론으로 탕평을 설계했다.</p>
+        </div>
+        <button type="button" class="btn" id="done-btn-act2" onclick="toggleSectionDone('act2')">2부 학습 완료 표시</button>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">예송 논쟁</span>
+        <span class="tag">환국 정치</span>
+        <span class="tag">노론·소론</span>
+        <span class="tag">영조(완론·균역법·속대전)</span>
+        <span class="tag">정조(준론·규장각·신해통공)</span>
+      </div>
+
+      <!-- SVG Factional Flow -->
+      <div class="diagram-frame">
+        <svg class="broadsheet-svg" viewBox="0 0 920 195" role="img" aria-label="붕당 정치의 변질과 탕평 정치 전개 도식">
+          <defs>
+            <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+          <!-- Stage 1 -->
+          <rect class="svg-node-box" x="10" y="20" width="195" height="150"></rect>
+          <text class="svg-text-claret" x="24" y="44">현종 · 예송 논쟁</text>
+          <text class="svg-text-title" x="24" y="68">기해예송 (1659, 효종)</text>
+          <text class="svg-text-sub" x="24" y="86">서인 1년(기년설) vs 남인 3년</text>
+          <text class="svg-text-title" x="24" y="116">갑인예송 (1674, 효종비)</text>
+          <text class="svg-text-sub" x="24" y="134">남인 1년 vs 서인 9개월(대공설)</text>
+          <text class="svg-text-sub" x="24" y="156">→ 서인·남인 상호 대립 격화</text>
+
+          <line x1="205" y1="95" x2="236" y2="95" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-ink)"></line>
+
+          <!-- Stage 2 -->
+          <rect class="svg-node-accent" x="240" y="20" width="230" height="150"></rect>
+          <text class="svg-text-claret" x="254" y="44">숙종 · 환국(일당 전제화)</text>
+          <text class="svg-text-title" x="254" y="68">경신환국 (1680)</text>
+          <text class="svg-text-sub" x="254" y="86">서인 집권 → 노론·소론 분화</text>
+          <text class="svg-text-title" x="254" y="114">기사환국 (1689)</text>
+          <text class="svg-text-sub" x="254" y="132">장희빈 원자 책봉·송시열 사사(남인)</text>
+          <text class="svg-text-title" x="254" y="156">갑술환국 (1694) 인현왕후 복위</text>
+
+          <line x1="470" y1="95" x2="501" y2="95" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-ink)"></line>
+
+          <!-- Stage 3A -->
+          <rect class="svg-node-box" x="505" y="20" width="195" height="150"></rect>
+          <text class="svg-text-claret" x="519" y="44">영조 · 완론 탕평</text>
+          <text class="svg-text-title" x="519" y="70">탕평비·서원 대폭 정리</text>
+          <text class="svg-text-sub" x="519" y="90">이조전랑 권한 축소</text>
+          <text class="svg-text-sub" x="519" y="112">균역법 · 속대전 · 신문고 부활</text>
+          <text class="svg-text-sub" x="519" y="134">동국문헌비고 · 청계천 준설</text>
+          <text class="svg-text-sub" x="519" y="156">→ 온건 파벌 중심 균형 추구</text>
+
+          <line x1="700" y1="95" x2="721" y2="95" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-ink)"></line>
+
+          <!-- Stage 3B -->
+          <rect class="svg-node-box" x="725" y="20" width="185" height="150"></rect>
+          <text class="svg-text-claret" x="739" y="44">정조 · 준론 탕평</text>
+          <text class="svg-text-title" x="739" y="70">규장각·초계문신제</text>
+          <text class="svg-text-sub" x="739" y="90">친위부대 장용영 · 수원 화성</text>
+          <text class="svg-text-sub" x="739" y="112">신해통공 (육의전 제외)</text>
+          <text class="svg-text-sub" x="739" y="134">대전통편 · 서얼 검서관 등용</text>
+          <text class="svg-text-sub" x="739" y="156">→ 시비 가림과 왕권 직접 강화</text>
+        </svg>
+        <div class="diagram-caption">오답 주의: 예송 논쟁은 숙종이 아니라 <strong>현종</strong> 때, 환국과 노론·소론 분화는 현종이 아니라 <strong>숙종</strong> 때 발생했다. 장희빈 문제로 송시열이 사사된 사건은 <strong>기사환국(1689)</strong>이다.</div>
+      </div>
+
+      <!-- Interactive Yeongjo vs Jeongjo Comparator -->
+      <div>
+        <div class="section-header-row" style="margin-bottom: var(--space-md);">
+          <h3>[오답주의 최빈출] 영조 vs 정조 정책·법전·제도 대조표</h3>
+          <div class="filter-row" role="group" aria-label="영조 정조 비교 필터">
+            <span class="filter-label">비교 영역:</span>
+            <button type="button" class="btn btn-active" id="yj-filter-all" onclick="filterYeongJeong('all')">전체 보기</button>
+            <button type="button" class="btn" id="yj-filter-politics" onclick="filterYeongJeong('politics')">탕평·관직</button>
+            <button type="button" class="btn" id="yj-filter-law" onclick="filterYeongJeong('law')">법전·서적</button>
+            <button type="button" class="btn" id="yj-filter-econ" onclick="filterYeongJeong('econ')">군사·경제·민생</button>
+            <button type="button" class="btn" id="yj-filter-trap" onclick="filterYeongJeong('trap')">함정 강조</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="broadsheet-table" id="yj-compare-table" aria-label="영조와 정조 비교표">
+            <thead>
+              <tr>
+                <th>비교 영역</th>
+                <th>영조 (1724–1776)</th>
+                <th>정조 (1776–1800)</th>
+              </tr>
+            </thead>
+            <tbody id="yj-compare-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <div class="trap-kicker">법전 3단 혼동 방지 공식</div>
+        <p>
+          <strong>속대전</strong>은 영조, <strong>대전통편</strong>은 정조, 그리고 <strong>대전회통</strong>은 19세기 흥선대원군 집권기(고종)에 편찬되었다. 기출 선지에서 ‘수원 화성(정약용 거중기)’과 ‘속대전’을 한 왕의 업적으로 묶으면 즉시 오답이다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ACT 3: TAX REFORMS & COMMERCIAL ECONOMY -->
+    <section class="act-section reveal-section" id="act-3">
+      <div class="section-header-row">
+        <div class="section-title-block">
+          <span class="section-label">제3부 · 수취 제도 개편과 상품 화폐 경제</span>
+          <h2>토지 중심 조세 전환이 열었던 1,000여 장시와 전국 사상(私商) 네트워크</h2>
+          <p class="section-standfirst">전세(영정법)·공납(대동법)·군역(균역법)의 개편은 농민 부담을 현실화하는 동시에 공인과 상평통보를 매개로 상품 화폐 경제를 폭발적으로 성장시켰다.</p>
+        </div>
+        <button type="button" class="btn" id="done-btn-act3" onclick="toggleSectionDone('act3')">3부 학습 완료 표시</button>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">영정법(4두)</span>
+        <span class="tag">대동법(12두·공인)</span>
+        <span class="tag">균역법(1필·결작)</span>
+        <span class="tag">모내기법·광작</span>
+        <span class="tag">상평통보·덕대</span>
+        <span class="tag">송상·만상·내상·경강상인</span>
+      </div>
+
+      <!-- Interactive Tax Reform Explorer -->
+      <div class="tax-workbench">
+        <div>
+          <h3 style="margin-bottom: var(--space-sm);">3대 수취 제도 개편 비교 탐색기</h3>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            제도를 선택하면 세목의 성격, 토지 소유자(지주)와 소작농의 부담 변화, 그리고 기출 오답 포인트를 즉시 대조할 수 있다.
+          </p>
+          <div class="era-buttons" style="margin-bottom: var(--space-md);" role="tablist" aria-label="수취 제도 선택">
+            <button type="button" class="era-btn active" id="tax-btn-yeongjeong" onclick="selectTaxReform('yeongjeong')">영정법 (전세)</button>
+            <button type="button" class="era-btn" id="tax-btn-daedong" onclick="selectTaxReform('daedong')">대동법 (공납)</button>
+            <button type="button" class="era-btn" id="tax-btn-gyunyeok" onclick="selectTaxReform('gyunyeok')">균역법 (군역)</button>
+          </div>
+          <table class="broadsheet-table" aria-label="3대 수취 제도 요약표">
+            <thead>
+              <tr>
+                <th>제도</th>
+                <th>대상</th>
+                <th>시기</th>
+                <th>핵심 기준</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">영정법</td>
+                <td>전세</td>
+                <td>인조</td>
+                <td>풍흉 무관 1결당 쌀 4두 고정</td>
+              </tr>
+              <tr>
+                <td class="col-key">대동법</td>
+                <td>공납</td>
+                <td>광해군→숙종</td>
+                <td>토지 결수 1결당 12두(쌀·베·동전)</td>
+              </tr>
+              <tr>
+                <td class="col-key">균역법</td>
+                <td>군역</td>
+                <td>영조</td>
+                <td>군포 2필→1필, 부족분 보충책 병행</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tax-readout" id="tax-detail-panel" aria-live="polite"></div>
+      </div>
+
+      <!-- Agriculture + Commerce + Merchant Map -->
+      <div class="editorial-split">
+        <div>
+          <h3>농업 생산력의 도약과 상업·광업의 분화</h3>
+          <p>
+            농촌에서는 <strong>모내기법(이앙법)</strong>이 전국으로 확산되면서 벼와 보리의 <strong>이모작</strong>이 가능해졌고, 적은 노동력으로 넓은 토지를 경작하는 <strong>광작</strong>이 유행하며 부농층이 성장했다. 인삼·담배·목화·쌀 같은 상품 작물 재배가 늘어나고, 대동법 시행으로 등장한 어용 상인 <strong>공인</strong>의 대량 구매가 겹치며 유통 경제가 활기를 띠었다.
+          </p>
+          <p>
+            전국 각지에 <strong>1,000여 개의 장시</strong>가 열렸으며, 보부상과 객주·여각이 유통을 이었다. 수공업에서는 상인이 자금과 원료를 대는 <strong>선대제</strong>가 성행했고, 광산에서는 전문 경영인 <strong>덕대</strong>가 혈주를 통해 노동자를 고용해 채굴했다. 숙종 때에는 금속 화폐인 <strong>상평통보</strong>가 전국적으로 유통되었다.
+          </p>
+          <div class="trap-box">
+            <div class="trap-kicker">상업사 기출 함정</div>
+            <p style="font-size: 0.94rem;">
+              정조의 <strong>신해통공(1791)</strong>은 시전 상인의 <strong>금난전권</strong>을 폐지해 사상의 자유로운 상업을 열었지만, <strong>육의전은 제외</strong>되었다는 점이 단골 함정이다. 또한 황국중앙총상회나 화폐정리사업은 조선 후기가 아니라 개항기 개념이다.
+            </p>
+          </div>
+        </div>
+
+        <div class="diagram-frame">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3>조선 후기 5대 사상(私商) 거점도</h3>
+            <span class="diagram-caption">지도 위의 거점을 눌러 활동 무대를 확인하세요</span>
+          </div>
+          <svg class="broadsheet-svg" viewBox="0 0 420 380" role="img" aria-label="조선 후기 5대 사상 거점 개략도">
+            <!-- Simplified schematic Korean peninsula silhouette -->
+            <path class="svg-land" d="M 145 30 L 220 22 L 295 45 L 270 115 L 245 145 L 285 215 L 315 285 L 280 330 L 200 345 L 155 330 L 145 260 L 165 210 L 135 160 L 115 110 L 95 75 Z"></path>
+            <!-- Han River schematic -->
+            <path class="svg-river" d="M 160 175 Q 200 178 245 190"></path>
+            <!-- Trade routes -->
+            <path class="svg-route" d="M 118 74 L 150 108 L 172 152 L 195 178"></path>
+            <path class="svg-route" d="M 195 178 L 288 300"></path>
+
+            <!-- Pins -->
+            <g class="merchant-pin active" id="pin-mansang" onclick="selectMerchant('mansang')" tabindex="0" role="button" aria-label="만상 의주 선택">
+              <circle cx="118" cy="74" r="8"></circle>
+              <text class="svg-text-title" x="132" y="72">만상 (의주)</text>
+              <text class="svg-text-sub" x="132" y="86">대청 무역</text>
+            </g>
+            <g class="merchant-pin" id="pin-yusang" onclick="selectMerchant('yusang')" tabindex="0" role="button" aria-label="유상 평양 선택">
+              <circle cx="150" cy="108" r="8"></circle>
+              <text class="svg-text-title" x="164" y="106">유상 (평양)</text>
+              <text class="svg-text-sub" x="164" y="120">관서 상권 연결</text>
+            </g>
+            <g class="merchant-pin" id="pin-songsang" onclick="selectMerchant('songsang')" tabindex="0" role="button" aria-label="송상 개성 선택">
+              <circle cx="172" cy="152" r="8"></circle>
+              <text class="svg-text-title" x="186" y="148">송상 (개성)</text>
+              <text class="svg-text-sub" x="186" y="162">인삼·전국 송방</text>
+            </g>
+            <g class="merchant-pin" id="pin-gyeonggang" onclick="selectMerchant('gyeonggang')" tabindex="0" role="button" aria-label="경강상인 한강 선택">
+              <circle cx="195" cy="178" r="8"></circle>
+              <text class="svg-text-title" x="209" y="180">경강상인 (한강)</text>
+              <text class="svg-text-sub" x="209" y="194">선박 운송·미곡/소금</text>
+            </g>
+            <g class="merchant-pin" id="pin-naesang" onclick="selectMerchant('naesang')" tabindex="0" role="button" aria-label="내상 동래 선택">
+              <circle cx="288" cy="300" r="8"></circle>
+              <text class="svg-text-title" x="195" y="298">내상 (동래)</text>
+              <text class="svg-text-sub" x="195" y="312">왜관 대일 무역</text>
+            </g>
+          </svg>
+          <div id="merchant-detail-box" style="padding: var(--space-sm) 0; border-top: var(--rule-column);" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: SILHAK & POPULAR CULTURE -->
+    <section class="act-section reveal-section" id="act-4">
+      <div class="section-header-row">
+        <div class="section-title-block">
+          <span class="section-label">제4부 · 실학의 두 물줄기와 서민 문화·동학</span>
+          <h2>토지 개혁을 외친 중농, 소비와 북학을 외친 중상 — 그리고 우리 산천과 민중의 눈뜸</h2>
+          <p class="section-standfirst">성리학의 공리공담을 넘어 현실 개혁을 모색한 실학은 중농·중상 두 갈래로 발전했고, 서민 의식 성장은 진경산수·풍속화·대동여지도와 동학으로 이어졌다.</p>
+        </div>
+        <button type="button" class="btn" id="done-btn-act4" onclick="toggleSectionDone('act4')">4부 학습 완료 표시</button>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">유형원·이익·정약용</span>
+        <span class="tag">유수원·홍대용·박지원·박제가</span>
+        <span class="tag">정선·김홍도·신윤복</span>
+        <span class="tag">동국지도·대동여지도</span>
+        <span class="tag">발해고·연려실기술</span>
+        <span class="tag">동학(1860)</span>
+      </div>
+
+      <!-- Silhak Matrix -->
+      <div class="silhak-grid">
+        <div>
+          <h3 style="margin-bottom: var(--space-xs);">중농학파 (경세치용 · 토지 제도 개혁)</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">농민의 안정과 자영농 육성을 위해 토지 소유·분배 구조 자체를 개혁하려 했다.</p>
+          <div class="scholar-list">
+            <div class="scholar-row">
+              <div class="scholar-head">
+                <span class="scholar-name">유형원</span>
+                <span class="scholar-book">반계수록 · 균전론</span>
+              </div>
+              <p style="font-size: 0.94rem;">신분에 따라 토지를 차등 분배해 자영농을 육성할 것을 주장했다.</p>
+            </div>
+            <div class="scholar-row">
+              <div class="scholar-head">
+                <span class="scholar-name">이익</span>
+                <span class="scholar-book">성호사설 · 한전론</span>
+              </div>
+              <p style="font-size: 0.94rem;">한 가정의 생계 유지 토지인 <strong>영업전</strong> 매매를 금지해 몰락을 막고자 했으며, 나라를 좀먹는 ‘6좀’을 비판했다.</p>
+            </div>
+            <div class="scholar-row">
+              <div class="scholar-head">
+                <span class="scholar-name">정약용</span>
+                <span class="scholar-book">목민심서·경세유표 · 여전론→정전론</span>
+              </div>
+              <p style="font-size: 0.94rem;">마을 단위 공동 소유·공동 경작 후 노동량에 따라 분배하는 <strong>여전론</strong>을 제시했고, 이후 정전론으로 보완했다. (수원 화성 거중기 설계)</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: var(--space-xs);">중상학파 (이용후생 · 북학파)</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">청의 선진 문물을 수용하고 상공업·유통·기술 혁신을 통해 부국강병을 꾀했다.</p>
+          <div class="scholar-list">
+            <div class="scholar-row">
+              <div class="scholar-head">
+                <span class="scholar-name">유수원</span>
+                <span class="scholar-book">우서 · 직업 평등</span>
+              </div>
+              <p style="font-size: 0.94rem;">사·농·공·상 직업의 평등과 상공업 진흥, 전문화를 강조했다.</p>
+            </div>
+            <div class="scholar-row">
+              <div class="scholar-head">
+                <span class="scholar-name">홍대용</span>
+                <span class="scholar-book">의산문답 · 지전설</span>
+              </div>
+              <p style="font-size: 0.94rem;">지구가 돈다는 <strong>지전설</strong>과 무한우주론을 주장해 중국 중심의 화이관을 비판했다.</p>
+            </div>
+            <div class="scholar-row">
+              <div class="scholar-head">
+                <span class="scholar-name">박지원</span>
+                <span class="scholar-book">열하일기 · 양반전</span>
+              </div>
+              <p style="font-size: 0.94rem;">수레와 선박의 이용, 화폐 유통의 필요성을 역설하며 양반 사회의 허례허식을 풍자했다.</p>
+            </div>
+            <div class="scholar-row">
+              <div class="scholar-head">
+                <span class="scholar-name">박제가</span>
+                <span class="scholar-book">북학의 · 소비 권장</span>
+              </div>
+              <p style="font-size: 0.94rem;">재화를 <strong>우물물</strong>에 비유하여 “퍼 써야 다시 고인다”며 생산 자극을 위한 <strong>소비 권장</strong>을 주장했다. <span class="cell-trap-note">오답 함정: 근검절약 강조로 바꾸어 출제됨!</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Culture, Maps, History & Religion Specimen Grid -->
+      <div>
+        <div class="section-header-row" style="margin-bottom: var(--space-md);">
+          <h3>[오답주의] 조선 후기 문화·회화·지도·역사서·종교 도감</h3>
+          <div class="filter-row" role="group" aria-label="문화 도감 분류 필터">
+            <span class="filter-label">분류:</span>
+            <button type="button" class="btn btn-active" id="cult-filter-all" onclick="filterCulture('all')">전체</button>
+            <button type="button" class="btn" id="cult-filter-art" onclick="filterCulture('art')">회화·서민문화</button>
+            <button type="button" class="btn" id="cult-filter-map" onclick="filterCulture('map')">지도·역사·백과</button>
+            <button type="button" class="btn" id="cult-filter-rel" onclick="filterCulture('rel')">종교·예언사상</button>
+          </div>
+        </div>
+
+        <div class="specimen-grid" id="culture-specimen-grid"></div>
+      </div>
+    </section>
+
+    <!-- ACT 5: SEDO POLITICS & PEASANT UPRISINGS -->
+    <section class="act-section reveal-section" id="act-5">
+      <div class="section-header-row">
+        <div class="section-title-block">
+          <span class="section-label">제5부 · 19세기 세도 정치와 농민의 저항</span>
+          <h2>비변사를 독점한 외척과 삼정의 문란, 다복동과 진주에서 터진 항거</h2>
+          <p class="section-standfirst">정조 사후 순조·헌종·철종 3대에 걸친 외척 세도 정치가 전정·군정·환곡을 파탄 내자, 1811년 평안도와 1862년 삼남에서 대규모 농민 봉기가 일어났다.</p>
+        </div>
+        <button type="button" class="btn" id="done-btn-act5" onclick="toggleSectionDone('act5')">5부 학습 완료 표시</button>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">세도 정치</span>
+        <span class="tag">비변사·훈련도감</span>
+        <span class="tag">삼정의 문란</span>
+        <span class="tag">홍경래의 난(1811)</span>
+        <span class="tag">임술 농민 봉기(1862)</span>
+        <span class="tag">삼정이정청</span>
+      </div>
+
+      <div class="editorial-split-ruled">
+        <div>
+          <span class="section-label">1811 · 순조 · 평안도</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">홍경래의 난</h3>
+          <p>
+            <strong>안동 김씨·풍양 조씨</strong> 등 소수 외척이 비변사와 훈련도감 등 핵심 군권을 독점하고 매관매직이 횡행하자, 세도 정치의 수탈과 <strong>평안도 지역 차별</strong>에 반발한 몰락 양반·상인·광산 노동자·농민이 봉기했다.
+          </p>
+          <p>
+            평안도 <strong>가산 다복동</strong>에서 거병하여 청천강 이북 대부분을 장악했으나, <strong>정주성</strong>에서 관군에 패배하며 진압되었다.
+          </p>
+        </div>
+        <div>
+          <span class="section-label">1862 · 철종 · 진주→전국 확산</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">진주·임술 농민 봉기와 삼정이정청</h3>
+          <p>
+            <strong>삼정의 문란</strong>(전정·군정·환곡의 극심한 부패) 속에서 경상 우병사 <strong>백낙신</strong>의 횡포에 맞서 몰락 양반 <strong>유계춘</strong> 등이 주도한 <strong>진주 농민 봉기</strong>가 불씨가 되어 전국적인 <strong>임술 농민 봉기</strong>로 번졌다.
+          </p>
+          <p>
+            진압 후 파견된 안핵사 <strong>박규수</strong>의 건의로 정부가 수취 개혁 기구인 <strong>삼정이정청</strong>을 설치했으나 근본적 개혁에는 미치지 못했다.
+          </p>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <div class="trap-kicker">제5부 결정적 오답 함정: 삼정이정청(철종) vs 사창제(흥선대원군)</div>
+        <p>
+          <strong>삼정이정청</strong>은 흥선대원군이 아니라 <strong>철종 때 임술 농민 봉기(1862) 직후</strong>에 설치되었다. 이후 1863년 집권한 흥선대원군은 삼정의 문란 중 <strong>환곡</strong>의 폐단을 고치기 위해 마을 자치 기구인 <strong>사창제</strong>를 실시했다(전정은 양전 사업, 군정은 호포제).
+        </p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TRAP DRILL -->
+    <section class="quiz-panel" id="trap-drill" aria-label="기출 오답 함정 10제 점검">
+      <div class="quiz-header-bar">
+        <div>
+          <span class="section-label">실전 점검 · 소스 오답 함정 100% 기반</span>
+          <h2 style="margin-top: var(--space-xs);">기출 오답 함정 10제 집중 훈련</h2>
+        </div>
+        <div class="filter-row">
+          <span class="progress-text" id="quiz-progress-badge">1 / 10번 문항</span>
+          <button type="button" class="btn" id="btn-retry-quiz" onclick="resetQuizOnly(this)">문항 다시 풀기</button>
+        </div>
+      </div>
+
+      <div id="quiz-stage"></div>
+    </section>
+
+    <footer class="chronicle-footer">
+      <span>출전: 자체 정리 한국사 1급 조선 후기 학습 노트 9개 단원 (광해군~세도정치·서민문화·동학) 기반 재구성</span>
+      <span>학습 진도와 오답 점검 점수는 현재 세션 작업 공간에 자동 저장됩니다.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backticks to avoid apostrophe syntax bugs)
+    // =========================================================================
+
+    const ERA_DATA = [
+      {
+        id: `gwanghae`,
+        label: `광해군 (1608–1623)`,
+        year: `1608–1623`,
+        title: `전후 복구와 실리 중립외교`,
+        summary: `임진왜란의 폐허를 복구하려 허준의 동의보감을 완성하고 경기도에 처음 대동법을 실시했다. 에도 막부와는 기유약조(1609)를 맺어 부산 초량 왜관 무역을 재개했고, 명·후금 대립 속에서 도원수 강홍립을 보내 상황에 맞게 대처하는 중립외교를 펼쳤다.`,
+        keywords: [`동의보감`, `경기도 대동법`, `기유약조(1609)`, `강홍립 중립외교`],
+        trap: `경기도 대동법 첫 시행과 동의보감 완성은 영·정조가 아니라 광해군 때다.`
+      },
+      {
+        id: `injo_hyojong`,
+        label: `인조·효종 (1623–1659)`,
+        year: `1623–1659`,
+        title: `친명배금, 양대 호란, 그리고 북벌론`,
+        summary: `서인의 인조반정(1623)으로 친명배금 정책을 펴자 정묘호란(1627, 정봉수·이립 의병, 형제 관계)과 병자호란(1636, 남한산성 45일 항전, 주전론 김상헌 vs 주화론 최명길, 삼전도의 굴욕, 군신 관계)이 일어났다. 인조 때 전세를 1결당 4두로 고정한 영정법이 시행됐고, 효종은 송시열·이완·어영청 중심으로 북벌론을 추진하다 청의 요청으로 나선 정벌에 파병했다.`,
+        keywords: [`인조반정`, `영정법(4두)`, `정묘·병자호란`, `북벌론·나선 정벌`],
+        trap: `나선 정벌은 효종이 청을 공격한 것이 아니라 청의 요청에 따라 러시아군 토벌에 동원된 사건이다.`
+      },
+      {
+        id: `hyeonjong_sukjong`,
+        label: `현종·숙종 (1659–1720)`,
+        year: `1659–1720`,
+        title: `예송 논쟁에서 환국·일당 전제화, 국경 수호까지`,
+        summary: `현종 때 두 차례 예송 논쟁(1659 기해예송 1년 서인 vs 3년 남인, 1674 갑인예송 1년 남인 vs 9개월 서인)이 벌어졌고, 숙종 때는 환국(1680 경신환국→노론·소론 분화, 1689 기사환국 장희빈·송시열 사사, 1694 갑술환국 인현왕후 복위)으로 붕당이 변질되었다. 또한 숙종 대에는 대동법이 전국에 확대되고 상평통보가 전국 유통됐으며, 안용복의 울릉도·독도 수호와 백두산정계비(1712) 건립이 이루어졌다.`,
+        keywords: [`예송(현종)`, `환국(숙종)`, `노론·소론`, `상평통보`, `안용복·백두산정계비`],
+        trap: `예송 논쟁(현종)과 환국(숙종)의 왕을 뒤바꾸어 출제하는 것이 최빈출 함정이다.`
+      },
+      {
+        id: `yeongjo`,
+        label: `영조 (1724–1776)`,
+        year: `1724–1776`,
+        title: `완론 탕평과 균역법·속대전`,
+        summary: `붕당의 폐해를 줄이기 위해 온건파 중심의 완론 탕평을 펴고 탕평비를 세웠다. 서원을 대폭 정리하고 이조전랑의 권한을 축소했다. 농민의 군포 부담을 2필에서 1필로 줄이는 균역법을 단행해 부족 재정을 지주 결작·어장/선박/소금세·선무군관포로 메웠으며, 속대전·동국문헌비고를 편찬하고 신문고 부활 및 청계천 준설을 시행했다.`,
+        keywords: [`완론 탕평`, `탕평비`, `균역법(1필·결작)`, `속대전`, `신문고 부활`],
+        trap: `속대전은 영조, 대전통편은 정조다. 균역법은 군역 개편이지 전세 개편이 아니다.`
+      },
+      {
+        id: `jeongjo`,
+        label: `정조 (1776–1800)`,
+        year: `1776–1800`,
+        title: `준론 탕평, 규장각·장용영, 신해통공`,
+        summary: `옳고 그름을 분명히 가리는 준론 탕평을 펴며 학술·정책 기구 규장각을 키우고 초계문신제와 서얼 검서관 등용을 실시했다. 친위 부대 장용영을 창설하고 정약용의 거중기를 활용해 수원 화성을 축조했으며, 법전 대전통편을 편찬했다. 경제 면에서는 1791년 신해통공으로 육의전을 제외한 시전 상인의 금난전권을 폐지했다.`,
+        keywords: [`준론 탕평`, `규장각·초계문신제`, `장용영·수원 화성`, `대전통편`, `신해통공`],
+        trap: `신해통공으로 금난전권이 폐지됐을 때 육의전은 제외되었다. 유득공의 발해고 역시 정조 시기 편찬이다.`
+      },
+      {
+        id: `sedo`,
+        label: `순조·헌종·철종 (1800–1863)`,
+        year: `1800–1863`,
+        title: `세도 정치, 농민 봉기, 대동여지도와 동학`,
+        summary: `안동 김씨·풍양 조씨 등 외척이 비변사와 훈련도감을 독점해 매관매직과 삼정의 문란(전정·군정·환곡)이 극심해졌다. 순조 때 홍경래의 난(1811, 평안도 차별, 가산 다복동→정주성 패배)이, 철종 때 진주 농민 봉기(유계춘·백낙신)에서 번진 임술 농민 봉기(1862)가 일어나 박규수 건의로 삼정이정청이 설치됐다. 철종 대에는 김정호의 대동여지도와 최제우의 동학(1860)도 등장했다.`,
+        keywords: [`세도 정치`, `삼정의 문란`, `홍경래의 난(1811)`, `임술 농민 봉기(1862)`, `삼정이정청`, `대동여지도·동학`],
+        trap: `삼정이정청은 흥선대원군이 아니라 철종 때 설치됐으며, 대동여지도 역시 철종 때 김정호가 제작했다.`
+      }
+    ];
+
+    const YEONG_JEONG_ROWS = [
+      {
+        cat: `politics`,
+        catLabel: `탕평·관직`,
+        yeongjo: `<strong>완론 탕평</strong> (온건파 중심 균형)`,
+        jeongjo: `<strong>준론 탕평</strong> (시비 명분 중시)`,
+        isTrap: false,
+        trapNote: ``
+      },
+      {
+        cat: `politics`,
+        catLabel: `왕권·기구`,
+        yeongjo: `탕평비 건립 · 서원 정리 · 이조전랑 권한 축소`,
+        jeongjo: `<strong>규장각</strong> 육성 · <strong>초계문신제</strong> · 서얼 검서관 등용`,
+        isTrap: false,
+        trapNote: ``
+      },
+      {
+        cat: `law`,
+        catLabel: `통치 법전`,
+        yeongjo: `<strong>속대전</strong> 편찬`,
+        jeongjo: `<strong>대전통편</strong> 편찬`,
+        isTrap: true,
+        trapNote: `오답 최빈출! 속대전(영조) vs 대전통편(정조) vs 대전회통(흥선대원군)`
+      },
+      {
+        cat: `law`,
+        catLabel: `서적·역사`,
+        yeongjo: `<strong>동국문헌비고</strong> 편찬`,
+        jeongjo: `유득공 <strong>발해고</strong> (남북국 시대 용어 최초 사용)`,
+        isTrap: true,
+        trapNote: `발해고는 정조 시기 유득공 저술이다.`
+      },
+      {
+        cat: `econ`,
+        catLabel: `군사·도성`,
+        yeongjo: `신문고 부활 · 청계천 준설`,
+        jeongjo: `친위 부대 <strong>장용영</strong> · <strong>수원 화성</strong>(정약용 거중기 활용)`,
+        isTrap: true,
+        trapNote: `장용영·수원 화성은 영조가 아니라 정조 업적이다.`
+      },
+      {
+        cat: `econ`,
+        catLabel: `경제·세제`,
+        yeongjo: `<strong>균역법</strong> (군포 2필→1필, 지주 결작·선무군관포)`,
+        jeongjo: `<strong>신해통공</strong> (1791, 금난전권 폐지 — <strong>육의전 제외</strong>)`,
+        isTrap: true,
+        trapNote: `균역법(영조)과 신해통공(정조·육의전 제외)을 뒤바꿔 출제한다.`
+      }
+    ];
+
+    const TAX_DATA = {
+      yeongjeong: {
+        title: `영정법 (전세 개편 · 인조)`,
+        badge: `1결당 쌀 4두 고정`,
+        desc: `임진왜란 이후 황폐해진 토지와 복잡한 연분9등법의 폐단을 줄이기 위해, 풍흉에 관계없이 전세를 1결당 쌀 4두로 고정했다.`,
+        peasant: `부담 경감 (최하율 고정)`,
+        landlord: `일정 세율 유지`,
+        state: `조세 징수 예측 가능성 확보`,
+        trap: `영정법은 전세 개편으로 인조 때 시행되었으며, 12두를 내는 대동법과 숫자를 혼동하지 않아야 한다.`
+      },
+      daedong: {
+        title: `대동법 (공납 개편 · 광해군~숙종)`,
+        badge: `토지 결수 기준 1결당 12두`,
+        desc: `집집마다 토산물을 걷던 공납에서 방납의 폐단이 극심해지자, 토지 결수에 따라 쌀·베·동전(1결당 12두)으로 납부하게 바꿨다. 광해군 때 경기도에서 처음 시행되어 숙종 때 전국으로 확대되었다.`,
+        peasant: `토지 없는 소작농 부담 감소`,
+        landlord: `토지 결수 비례로 부담 증가`,
+        state: `어용 상인 ‘공인’ 등장 → 상품 화폐 경제 촉진`,
+        trap: `대동법이 시행되면서 소작농 부담이 늘고 지주 부담이 줄었다고 반대로 설명하는 선지가 대표적 오답이다.`
+      },
+      gyunyeok: {
+        title: `균역법 (군역 개편 · 영조)`,
+        badge: `군포 2필 → 1필 감면`,
+        desc: `농민의 과중한 군포 부담(1년 2필)을 절반인 1필로 줄여 주었다. 줄어든 군역 재정은 지주에게 1결당 쌀 2두를 걷는 결작, 어장·선박·소금세, 일부 부유층의 선무군관포 등으로 메웠다.`,
+        peasant: `군포 부담 절반 감소 (2필→1필)`,
+        landlord: `결작(1결당 쌀 2두) 추가 부담`,
+        state: `어장·염전·선박세 + 선무군관포로 재정 보전`,
+        trap: `균역법은 군역(군포) 개편이지 전세 개편이 아니며, 정조가 아니라 영조 때 시행되었다.`
+      }
+    };
+
+    const MERCHANT_DATA = {
+      mansang: {
+        name: `만상 (의주)`,
+        focus: `대청 국경 무역 주도`,
+        detail: `압록강 하구 의주를 거점으로 청과의 공·사무역을 장악하며 은·비단·약재 등을 중계해 큰 부를 축적했다.`
+      },
+      yusang: {
+        name: `유상 (평양)`,
+        focus: `서북 지방 유통망 연결`,
+        detail: `평양을 거점으로 의주(만상)와 개성·한양을 잇는 서북 상권의 핵심 축으로 활동했다.`
+      },
+      songsang: {
+        name: `송상 (개성)`,
+        focus: `인삼 재배·가공 및 전국 지점 ‘송방’`,
+        detail: `고려의 수도 개성을 기반으로 전국 각지에 지점인 송방을 설치하고, 인삼 판매와 사치품 유통, 대청·대일 중계 무역을 연결했다.`
+      },
+      gyeonggang: {
+        name: `경강상인 (한강)`,
+        focus: `한강 선박 운송업(조운·미곡·소금·목재)`,
+        detail: `한강 유역을 무대로 선박을 이용해 지방의 세곡과 소금·어물·목재를 수도 한양으로 운송·판매하며 성장했다.`
+      },
+      naesang: {
+        name: `내상 (동래)`,
+        focus: `부산 왜관 대일 무역 주도`,
+        detail: `기유약조 이후 부산 초량 왜관을 중심으로 일본 상인과 인삼·생사·은 등을 거래하며 대일 무역을 이끌었다.`
+      }
+    };
+
+    const CULTURE_ITEMS = [
+      {
+        cat: `art`,
+        catLabel: `회화 · 진경산수화`,
+        title: `정선 — 인왕제색도 · 금강전도`,
+        desc: `중국 산수를 모방하던 관념산수에서 벗어나 우리 산천의 실제 모습을 생동감 있게 그려낸 진경산수화의 대가다.`,
+        trap: `오답 함정: 조선 전기 안견의 몽유도원도와 구별해야 한다.`
+      },
+      {
+        cat: `art`,
+        catLabel: `회화 · 서민 풍속화`,
+        title: `김홍도 — 씨름 · 서당`,
+        desc: `서민들의 일상적인 노동과 놀이 모습을 소탈하고 해학적인 필치로 담아낸 대표적 풍속화가다.`,
+        trap: `구별: 양반·부녀자 애정·유흥을 다룬 신윤복과 대조`
+      },
+      {
+        cat: `art`,
+        catLabel: `회화 · 도시 풍속화`,
+        title: `신윤복 — 단오풍정 · 미인도`,
+        desc: `섬세한 필선과 화려한 색채로 양반들의 풍류와 부녀자의 일상을 감각적으로 포착했다.`,
+        trap: `구별: 김홍도의 소박한 서민 생활 묘사와 비교`
+      },
+      {
+        cat: `art`,
+        catLabel: `회화·서예`,
+        title: `장승업 & 추사 김정희(세한도)`,
+        desc: `장승업은 말기 화단을 대표했고, 김정희는 독창적인 추사체와 문인화 「세한도」로 금석학·고증학 정신을 남겼다.`,
+        trap: ``
+      },
+      {
+        cat: `art`,
+        catLabel: `서민 문학·공연`,
+        title: `한글 소설 · 판소리 · 탈춤`,
+        desc: `상품 화폐 경제와 서민 의식 성장을 배경으로 서민층의 감정과 양반 사회 풍자를 담은 대중 문화가 널리 퍼졌다.`,
+        trap: ``
+      },
+      {
+        cat: `map`,
+        catLabel: `지리 · 지도`,
+        title: `정상기「동국지도」 → 김정호「대동여지도」`,
+        desc: `정상기는 100리를 1척으로 잡은 ‘백리척’ 동국지도를 제작했고, 철종 때 김정호는 목판 인쇄로 대량 보급이 가능하며 10리마다 눈금을 표시한 대동여지도를 완성했다.`,
+        trap: `오답 함정: 대동여지도는 정조 때가 아니라 철종 때 제작됐다.`
+      },
+      {
+        cat: `map`,
+        catLabel: `역사서 · 남북국`,
+        title: `유득공 — 발해고 (정조)`,
+        desc: `통일 신라와 발해를 아울러 ‘남북국 시대’라는 용어를 최초로 사용하며 발해사를 우리 역사의 주류로 편입시켰다.`,
+        trap: `오답 함정: 발해고는 정조 때 저술됐다(대동여지도 시기와 구별).`
+      },
+      {
+        cat: `map`,
+        catLabel: `역사서 · 백과사전`,
+        title: `이긍익「연려실기술」 · 안정복「동사강목」`,
+        desc: `조선 후기 실학적 고증과 백과사전식 편찬 열풍 속에서, 연려실기술(기사본말체 조선사)과 동사강목(단군~고려 정통론)이 저술됐다.`,
+        trap: ``
+      },
+      {
+        cat: `rel`,
+        catLabel: `종교 · 신유박해`,
+        title: `천주교 (서학)`,
+        desc: `초기에는 실학자들 사이에서 학문(서학)으로 수용됐으나, 조상 제사 거부 등 유교 질서와 충돌하며 신유박해(1801) 등 탄압을 받았다.`,
+        trap: ``
+      },
+      {
+        cat: `rel`,
+        catLabel: `신흥 종교 (1860)`,
+        title: `최제우 — 동학 (경주)`,
+        desc: `서학에 맞서 1860년 창시되었으며 ‘인내천’·‘시천주’ 평등 사상을 내세워 경전「동경대전」과 포교 가사「용담유사」로 민중에 퍼졌다.`,
+        trap: `창시 연도(1860)와 경전(동경대전·용담유사) 정확히 매칭`
+      },
+      {
+        cat: `rel`,
+        catLabel: `예언 사상`,
+        title: `정감록`,
+        desc: `세도 정치와 수탈에 시달리던 민중 사이에서 이씨 조선의 멸망과 정씨 왕조의 도래, 피난처(십승지)를 예언하며 퍼졌다.`,
+        trap: ``
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `영조와 정조의 치적을 연결한 설명으로 옳은 것은?`,
+        options: [
+          `영조 — 대전통편을 편찬하고 장용영을 창설했다.`,
+          `정조 — 균역법을 실시해 군포를 1필로 줄이고 속대전을 편찬했다.`,
+          `영조 — 완론 탕평을 펴고 속대전 편찬 및 청계천 준설을 단행했다.`,
+          `정조 — 신해통공으로 육의전을 포함한 모든 시전 상인의 금난전권을 폐지했다.`
+        ],
+        answer: 2,
+        explain: `영조는 완론 탕평, 균역법, 속대전, 동국문헌비고, 신문고 부활, 청계천 준설이 핵심입니다. 대전통편·장용영은 정조 업적이며, 정조의 신해통공(1791)에서는 ‘육의전’이 제외되었습니다.`
+      },
+      {
+        q: `법전 편찬 시기와 왕의 연결이 순서대로 바르게 짝지어진 것은?`,
+        options: [
+          `속대전(정조) → 대전통편(영조) → 대전회통(철종)`,
+          `속대전(영조) → 대전통편(정조) → 대전회통(흥선대원군 집권기)`,
+          `경국대전(영조) → 속대전(정조) → 대전통편(순조)`,
+          `대전통편(영조) → 속대전(정조) → 대전회통(고종 친정기)`
+        ],
+        answer: 1,
+        explain: `조선 후기 법전 정비 흐름은 속대전(영조) → 대전통편(정조) → 대전회통(흥선대원군)입니다. 기출에서 가장 자주 뒤바꾸는 함정입니다.`
+      },
+      {
+        q: `광해군 시기의 사실로 옳은 것을 모두 고르면?`,
+        options: [
+          `영정법 시행과 삼전도의 굴욕`,
+          `경기도 대동법 첫 시행과 허준의 동의보감 완성`,
+          `나선 정벌 파병과 북벌론 추진`,
+          `기해예송 논쟁과 상평통보 전국 유통`
+        ],
+        answer: 1,
+        explain: `광해군은 전후 복구로 동의보감을 완성하고 경기도에 대동법을 처음 실시했으며, 기유약조(1609)와 강홍립 중립외교를 펼쳤습니다. 영정법·삼전도는 인조, 북벌론·나선 정벌은 효종, 기해예송은 현종, 상평통보 전국 유통은 숙종 때입니다.`
+      },
+      {
+        q: `효종 때 일어난 ‘나선 정벌’에 대한 설명으로 옳은 것은?`,
+        options: [
+          `효종이 이완을 보내 청의 수도를 직접 공격한 북벌 실행이다.`,
+          `청의 요청으로 조선의 조총 부대가 동원되어 러시아군을 토벌한 사건이다.`,
+          `광해군이 강홍립에게 상황에 따라 투항하도록 지시한 전투이다.`,
+          `숙종 때 백두산정계비를 세우기 직전 청과 벌인 국경 충돌이다.`
+        ],
+        answer: 1,
+        explain: `효종은 송시열·이완 등과 북벌론을 준비했으나, 실제로는 청의 파병 요청을 받아 러시아군과 싸우는 나선 정벌에 조총 부대가 동원되었습니다.`
+      },
+      {
+        q: `붕당 정치의 변질 과정과 왕의 연결이 옳지 않은 것은?`,
+        options: [
+          `현종 — 기해예송(1659)과 갑인예송(1674)이 전개되었다.`,
+          `숙종 — 경신환국(1680) 이후 서인이 노론과 소론으로 분화되었다.`,
+          `숙종 — 장희빈의 원자 책봉 문제로 송시열이 사사된 사건은 기사환국이다.`,
+          `현종 — 인현왕후 복위와 함께 서인이 재집권한 갑술환국이 일어났다.`
+        ],
+        answer: 3,
+        explain: `예송 논쟁(기해·갑인)은 현종 때, 세 차례 환국(경신·기사·갑술)은 모두 숙종 때 일어났습니다. 갑술환국(1694) 역시 숙종 때 사건입니다.`
+      },
+      {
+        q: `대동법 시행의 사회·경제적 영향으로 옳은 것은?`,
+        options: [
+          `집집마다 부과하던 공납을 유지해 방납의 폐단이 더욱 심해졌다.`,
+          `토지가 없는 소작농의 세금 부담이 커지고 지주의 부담은 줄어들었다.`,
+          `토지 결수 기준으로 징수해 지주 부담이 커졌고 어용 상인 공인이 성장했다.`,
+          `풍흉과 무관하게 1결당 쌀 4두만 징수하여 국가 재정이 축소되었다.`
+        ],
+        answer: 2,
+        explain: `대동법은 가호별 현물 납부를 토지 결수 기준(1결당 12두)으로 바꾸어 지주 부담이 커지고 토지가 없는 소작농 부담이 줄었으며, 공인의 활동으로 상품 화폐 경제가 촉진됐습니다. 1결당 4두 고정은 영정법입니다.`
+      },
+      {
+        q: `실학자들의 주장을 바르게 연결한 것은?`,
+        options: [
+          `이익 — 신분에 따른 차등 토지 분배인 균전론을 제시했다.`,
+          `유형원 — 마을 단위 공동 경작과 분배를 강조한 여전론을 주장했다.`,
+          `박제가 — 재화를 우물물에 비유하며 생산을 자극하는 소비 권장을 주장했다.`,
+          `정약용 — 영업전의 매매를 금지하여 자영농 몰락을 막는 한전론을 펼쳤다.`
+        ],
+        answer: 2,
+        explain: `균전론은 유형원(반계수록), 한전론·6좀은 이익(성호사설), 여전론·정전론은 정약용입니다. 박제가는 북학의에서 우물 비유를 들어 근검절약이 아닌 ‘소비 권장’을 주장했습니다.`
+      },
+      {
+        q: `조선 후기 문화·지리·역사 편찬에 대한 설명으로 옳은 것은?`,
+        options: [
+          `정선은 조선 전기 안견의 몽유도원도를 본떠 관념산수화를 발전시켰다.`,
+          `김정호의 대동여지도는 정조 때 목판으로 제작되어 10리마다 눈금이 있다.`,
+          `정조 때 유득공은 발해고에서 ‘남북국 시대’라는 용어를 최초로 사용했다.`,
+          `최제우는 1860년 천주교 교리를 바탕으로 동경대전과 용담유사를 지었다.`
+        ],
+        answer: 2,
+        explain: `정선의 진경산수화는 관념산수(안견 몽유도원도)와 구별되며, 김정호의 대동여지도는 정조가 아니라 철종 때 제작되었습니다. 최제우의 동학(1860)은 서학(천주교)에 대응해 창시된 민족 종교입니다.`
+      },
+      {
+        q: `19세기 세도 정치 시기 농민 봉기와 개혁 기구에 대한 설명으로 옳은 것은?`,
+        options: [
+          `홍경래의 난(1811)은 철종 때 경상 우병사 백낙신의 횡포로 진주에서 시작됐다.`,
+          `임술 농민 봉기(1862) 직후 철종 정부는 박규수 건의로 삼정이정청을 설치했다.`,
+          `삼정이정청은 흥선대원군이 집권한 뒤 환곡 폐단을 없애려 만든 기구다.`,
+          `진주 농민 봉기(1862)는 평안도 지역 차별에 반발해 정주성에서 최후 항전을 벌였다.`
+        ],
+        answer: 1,
+        explain: `홍경래의 난(1811)은 순조 때 평안도 차별과 세도 수탈에 반발해 가산 다복동→정주성에서 전개되었고, 임술 농민 봉기(1862)는 철종 때 진주(백낙신·유계춘)에서 시작되어 삼정이정청 설치로 이어졌습니다. 흥선대원군은 집권 후 환곡 대책으로 사창제를 실시했습니다.`
+      },
+      {
+        q: `조선 후기 대외 관계와 영토 수호에 관한 설명으로 옳은 것은?`,
+        options: [
+          `조선 통신사는 청나라에 파견되어 천리경과 자명종을 들여오는 통로였다.`,
+          `안용복은 고종 때 일본에 건너가 울릉도와 독도가 조선 땅임을 인정받았다.`,
+          `숙종 때 청과 세운 백두산정계비(1712)의 문구는 훗날 간도 귀속 논쟁의 근거가 되었다.`,
+          `숙종 때 백두산정계비 건립 직후 정부는 이범윤을 간도 관리사로 파견했다.`
+        ],
+        answer: 2,
+        explain: `통신사는 일본 에도 막부 파견, 연행사는 청 파견입니다. 안용복과 백두산정계비(1712)는 모두 숙종 때이며, 간도 관리사 이범윤 파견은 대한제국(1903) 시기입니다.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let appState = {
+      selectedEraId: `gwanghae`,
+      yjFilter: `all`,
+      selectedTax: `yeongjeong`,
+      selectedMerchant: `mansang`,
+      cultureFilter: `all`,
+      completedSections: [],
+      quizIndex: 0,
+      quizAnswers: {} // { [questionIdx]: chosenOptionIdx }
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient host errors gracefully
+      }
+    }
+
+    function applyStateToUI() {
+      renderEraButtons();
+      renderEraDetail();
+      renderYeongJeongTable();
+      renderTaxPanel();
+      renderMerchantDetail();
+      renderCultureGrid();
+      renderSectionDoneButtons();
+      renderProgressSummary();
+      renderQuizStage();
+    }
+
+    // =========================================================================
+    // RENDERERS & INTERACTION HANDLERS (All hoisted function declarations)
+    // =========================================================================
+
+    function renderEraButtons() {
+      const bar = document.getElementById(`era-button-bar`);
+      if (!bar) return;
+      let html = ``;
+      for (let i = 0; i < ERA_DATA.length; i++) {
+        const era = ERA_DATA[i];
+        const activeCls = era.id === appState.selectedEraId ? ` active` : ``;
+        html += `<button type="button" class="era-btn${activeCls}" role="tab" aria-selected="${era.id === appState.selectedEraId ? `true` : `false`}" onclick="selectEra('${era.id}')">${era.label}</button>`;
+      }
+      bar.innerHTML = html;
+    }
+
+    function renderEraDetail() {
+      const container = document.getElementById(`chronology-detail-view`);
+      if (!container) return;
+      let current = ERA_DATA[0];
+      for (let i = 0; i < ERA_DATA.length; i++) {
+        if (ERA_DATA[i].id === appState.selectedEraId) {
+          current = ERA_DATA[i];
+          break;
+        }
+      }
+      let kwHtml = ``;
+      for (let i = 0; i < current.keywords.length; i++) {
+        kwHtml += `<span class="tag">${current.keywords[i]}</span>`;
+      }
+      container.innerHTML = `
+        <div class="era-meta-col">
+          <span class="era-year">${current.year}</span>
+          <h3>${current.title}</h3>
+          <div class="tag-row" style="margin-top: var(--space-xs);">${kwHtml}</div>
+        </div>
+        <div style="display: grid; gap: var(--space-md);">
+          <p>${current.summary}</p>
+          <div class="trap-box">
+            <div class="trap-kicker">이 시기 기출 오답 함정</div>
+            <p style="font-size: 0.94rem;">${current.trap}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectEra(eraId) {
+      appState.selectedEraId = eraId;
+      renderEraButtons();
+      renderEraDetail();
+      saveAppState();
+    }
+
+    function renderYeongJeongTable() {
+      const tbody = document.getElementById(`yj-compare-body`);
+      if (!tbody) return;
+      const filter = appState.yjFilter;
+      let html = ``;
+      for (let i = 0; i < YEONG_JEONG_ROWS.length; i++) {
+        const row = YEONG_JEONG_ROWS[i];
+        if (filter !== `all` && filter !== `trap` && row.cat !== filter) continue;
+        if (filter === `trap` && !row.isTrap) continue;
+
+        const highlightCls = (filter === `trap` && row.isTrap) ? ` class="row-highlight"` : ``;
+        const noteHtml = row.trapNote ? `<span class="cell-trap-note">${row.trapNote}</span>` : ``;
+        html += `
+          <tr${highlightCls}>
+            <td class="col-key">${row.catLabel}${noteHtml}</td>
+            <td>${row.yeongjo}</td>
+            <td>${row.jeongjo}</td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = html;
+
+      const filterIds = [`all`, `politics`, `law`, `econ`, `trap`];
+      for (let i = 0; i < filterIds.length; i++) {
+        const btn = document.getElementById(`yj-filter-${filterIds[i]}`);
+        if (btn) {
+          if (filterIds[i] === filter) btn.classList.add(`btn-active`);
+          else btn.classList.remove(`btn-active`);
+        }
+      }
+    }
+
+    function filterYeongJeong(filterType) {
+      appState.yjFilter = filterType;
+      renderYeongJeongTable();
+      saveAppState();
+    }
+
+    function renderTaxPanel() {
+      const panel = document.getElementById(`tax-detail-panel`);
+      if (!panel) return;
+      const key = appState.selectedTax;
+      const data = TAX_DATA[key] || TAX_DATA.yeongjeong;
+      panel.innerHTML = `
+        <div>
+          <span class="trap-kicker">${data.badge}</span>
+          <h3 style="margin-top: var(--space-xs);">${data.title}</h3>
+        </div>
+        <p style="font-size: 0.96rem;">${data.desc}</p>
+        <div class="tax-shift-grid">
+          <div>
+            <div class="shift-item-label">소작농·농민</div>
+            <div class="shift-item-val">${data.peasant}</div>
+          </div>
+          <div>
+            <div class="shift-item-label">지주 계층</div>
+            <div class="shift-item-val">${data.landlord}</div>
+          </div>
+          <div>
+            <div class="shift-item-label">국가·유통 변화</div>
+            <div class="shift-item-val">${data.state}</div>
+          </div>
+        </div>
+        <div style="border-top: var(--rule-column); padding-top: var(--space-sm);">
+          <span class="trap-kicker">기출 오답 주의: </span>
+          <span style="font-size: 0.92rem;">${data.trap}</span>
+        </div>
+      `;
+
+      const keys = [`yeongjeong`, `daedong`, `gyunyeok`];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`tax-btn-${keys[i]}`);
+        if (btn) {
+          if (keys[i] === key) btn.classList.add(`active`);
+          else btn.classList.remove(`active`);
+        }
+      }
+    }
+
+    function selectTaxReform(taxKey) {
+      appState.selectedTax = taxKey;
+      renderTaxPanel();
+      saveAppState();
+    }
+
+    function renderMerchantDetail() {
+      const box = document.getElementById(`merchant-detail-box`);
+      if (!box) return;
+      const mKey = appState.selectedMerchant;
+      const m = MERCHANT_DATA[mKey] || MERCHANT_DATA.mansang;
+      box.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+          <strong>${m.name}</strong>
+          <span class="tag">${m.focus}</span>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">${m.detail}</p>
+      `;
+
+      const keys = [`mansang`, `yusang`, `songsang`, `gyeonggang`, `naesang`];
+      for (let i = 0; i < keys.length; i++) {
+        const pin = document.getElementById(`pin-${keys[i]}`);
+        if (pin) {
+          if (keys[i] === mKey) pin.classList.add(`active`);
+          else pin.classList.remove(`active`);
+        }
+      }
+    }
+
+    function selectMerchant(merchantKey) {
+      appState.selectedMerchant = merchantKey;
+      renderMerchantDetail();
+      saveAppState();
+    }
+
+    function renderCultureGrid() {
+      const grid = document.getElementById(`culture-specimen-grid`);
+      if (!grid) return;
+      const filter = appState.cultureFilter;
+      let html = ``;
+      for (let i = 0; i < CULTURE_ITEMS.length; i++) {
+        const item = CULTURE_ITEMS[i];
+        if (filter !== `all` && item.cat !== filter) continue;
+        const trapHtml = item.trap ? `<div class="specimen-trap">${item.trap}</div>` : ``;
+        html += `
+          <article class="specimen-item">
+            <span class="specimen-cat">${item.catLabel}</span>
+            <h4 class="specimen-title">${item.title}</h4>
+            <p class="specimen-desc">${item.desc}</p>
+            ${trapHtml}
+          </article>
+        `;
+      }
+      grid.innerHTML = html;
+
+      const filterIds = [`all`, `art`, `map`, `rel`];
+      for (let i = 0; i < filterIds.length; i++) {
+        const btn = document.getElementById(`cult-filter-${filterIds[i]}`);
+        if (btn) {
+          if (filterIds[i] === filter) btn.classList.add(`btn-active`);
+          else btn.classList.remove(`btn-active`);
+        }
+      }
+    }
+
+    function filterCulture(cat) {
+      appState.cultureFilter = cat;
+      renderCultureGrid();
+      saveAppState();
+    }
+
+    function renderSectionDoneButtons() {
+      const ids = [`act1`, `act2`, `act3`, `act4`, `act5`];
+      const labels = [`1부`, `2부`, `3부`, `4부`, `5부`];
+      for (let i = 0; i < ids.length; i++) {
+        const btn = document.getElementById(`done-btn-${ids[i]}`);
+        if (!btn) continue;
+        const isDone = appState.completedSections.indexOf(ids[i]) !== -1;
+        if (isDone) {
+          btn.classList.add(`btn-done`);
+          btn.textContent = `${labels[i]} 학습 완료됨`;
+        } else {
+          btn.classList.remove(`btn-done`);
+          btn.textContent = `${labels[i]} 학습 완료 표시`;
+        }
+      }
+    }
+
+    function toggleSectionDone(sectionId) {
+      const idx = appState.completedSections.indexOf(sectionId);
+      if (idx === -1) {
+        appState.completedSections.push(sectionId);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      renderSectionDoneButtons();
+      renderProgressSummary();
+      saveAppState();
+    }
+
+    function renderProgressSummary() {
+      const studyLabel = document.getElementById(`study-progress-label`);
+      const studyFill = document.getElementById(`study-progress-fill`);
+      const quizLabel = document.getElementById(`quiz-score-label`);
+
+      const doneCount = appState.completedSections.length;
+      if (studyLabel) studyLabel.textContent = `단원 학습 완료: ${doneCount} / 5부`;
+      if (studyFill) studyFill.style.width = `${(doneCount / 5) * 100}%`;
+
+      let answered = 0;
+      let correct = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (typeof appState.quizAnswers[i] === `number`) {
+          answered++;
+          if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].answer) correct++;
+        }
+      }
+      if (quizLabel) {
+        if (answered === 0) {
+          quizLabel.textContent = `오답 함정 점검: 미응시 (0 / ${QUIZ_QUESTIONS.length})`;
+        } else {
+          quizLabel.textContent = `오답 함정 점검: ${correct} / ${answered} 정답 (총 ${QUIZ_QUESTIONS.length}문항)`;
+        }
+      }
+    }
+
+    function renderQuizStage() {
+      const stage = document.getElementById(`quiz-stage`);
+      const badge = document.getElementById(`quiz-progress-badge`);
+      if (!stage) return;
+
+      const idx = appState.quizIndex;
+      const total = QUIZ_QUESTIONS.length;
+      const qObj = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[idx];
+      const isAnswered = typeof chosen === `number`;
+
+      if (badge) {
+        badge.textContent = `${idx + 1} / ${total}번 문항`;
+      }
+
+      let optsHtml = ``;
+      for (let i = 0; i < qObj.options.length; i++) {
+        let cls = `quiz-option-btn`;
+        if (isAnswered) {
+          if (i === qObj.answer) cls += ` opt-correct`;
+          else if (i === chosen) cls += ` opt-wrong`;
+        }
+        optsHtml += `
+          <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuiz(${i})">
+            <span class="opt-num">${i + 1}</span>
+            <span>${qObj.options[i]}</span>
+          </button>
+        `;
+      }
+
+      let feedbackHtml = ``;
+      if (isAnswered) {
+        const isCorrect = chosen === qObj.answer;
+        feedbackHtml = `
+          <div class="quiz-feedback${isCorrect ? ` fb-correct` : ``}">
+            <strong style="color: ${isCorrect ? `var(--positive)` : `var(--error)`};">
+              ${isCorrect ? `정답입니다 — 함정을 정확히 피해 갔습니다.` : `오답입니다 — 정답은 ${qObj.answer + 1}번입니다.`}
+            </strong>
+            <p style="font-size: 0.94rem;">${qObj.explain}</p>
+          </div>
+        `;
+      }
+
+      let navDotsHtml = ``;
+      for (let i = 0; i < total; i++) {
+        const ans = appState.quizAnswers[i];
+        let dotStyle = ``;
+        if (i === idx) {
+          dotStyle = `btn-active`;
+        } else if (typeof ans === `number`) {
+          dotStyle = ans === QUIZ_QUESTIONS[i].answer ? `btn-done` : ``;
+        }
+        navDotsHtml += `<button type="button" class="btn ${dotStyle}" style="min-width: 44px; padding: var(--space-xs) var(--space-sm);" onclick="jumpQuiz(${i})" aria-label="${i + 1}번 문항 이동">${i + 1}</button>`;
+      }
+
+      stage.innerHTML = `
+        <div style="display: grid; gap: var(--space-md);">
+          <h3>문항 ${idx + 1}. ${qObj.q}</h3>
+          <div class="quiz-options">${optsHtml}</div>
+          ${feedbackHtml}
+          <div class="quiz-nav-row">
+            <div class="filter-row" role="navigation" aria-label="문항 번호 바로가기">
+              ${navDotsHtml}
+            </div>
+            <div class="filter-row">
+              <button type="button" class="btn" ${idx === 0 ? `disabled` : ``} onclick="jumpQuiz(${idx - 1})">이전 문항</button>
+              <button type="button" class="btn btn-primary" ${idx === total - 1 ? `disabled` : ``} onclick="jumpQuiz(${idx + 1})">다음 문항</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(optionIdx) {
+      const idx = appState.quizIndex;
+      if (typeof appState.quizAnswers[idx] === `number`) return;
+      appState.quizAnswers[idx] = optionIdx;
+      renderQuizStage();
+      renderProgressSummary();
+      saveAppState();
+    }
+
+    function jumpQuiz(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= QUIZ_QUESTIONS.length) return;
+      appState.quizIndex = targetIdx;
+      renderQuizStage();
+      saveAppState();
+    }
+
+    function resetQuizOnly(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `다시 누르면 문항 초기화`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `문항 다시 풀기`;
+      }
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderQuizStage();
+      renderProgressSummary();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `다시 누르면 전체 기록 초기화`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `학습 기록 초기화`;
+      }
+      appState = {
+        selectedEraId: `gwanghae`,
+        yjFilter: `all`,
+        selectedTax: `yeongjeong`,
+        selectedMerchant: `mansang`,
+        cultureFilter: `all`,
+        completedSections: [],
+        quizIndex: 0,
+        quizAnswers: {}
+      };
+      applyStateToUI();
+      saveAppState();
+    }
+
+    // Keyboard accessibility for SVG merchant pins
+    function setupMerchantPinKeyboard() {
+      const pins = document.querySelectorAll(`.merchant-pin`);
+      for (let i = 0; i < pins.length; i++) {
+        pins[i].addEventListener(`keydown`, function(e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            const rawId = pins[i].id.replace(`pin-`, ``);
+            selectMerchant(rawId);
+          }
+        });
+      }
+    }
+
+    // Initialization
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedEraId === `string`) appState.selectedEraId = saved.selectedEraId;
+            if (typeof saved.yjFilter === `string`) appState.yjFilter = saved.yjFilter;
+            if (typeof saved.selectedTax === `string`) appState.selectedTax = saved.selectedTax;
+            if (typeof saved.selectedMerchant === `string`) appState.selectedMerchant = saved.selectedMerchant;
+            if (typeof saved.cultureFilter === `string`) appState.cultureFilter = saved.cultureFilter;
+            if (Array.isArray(saved.completedSections)) appState.completedSections = saved.completedSections;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        // Fallback cleanly to default state
+      }
+
+      applyStateToUI();
+      setupMerchantPinKeyboard();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

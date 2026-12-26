@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hanneunggeom-note-v1'
+const CACHE_NAME = 'hanneunggeom-note-v2'
 const BASE_PATH = '/korean-history-level1-note/'
 const CORE_ASSETS = [
   `${BASE_PATH}manifest.webmanifest`,
@@ -36,16 +36,21 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
 
-  // Network-first for HTML navigations so GitHub Pages updates always show immediately
-  if (request.mode === 'navigate') {
+  // Network-first per URL for HTML navigations & briefing bridge script so updates always show immediately
+  if (
+    request.mode === 'navigate' ||
+    url.pathname === `${BASE_PATH}sites/site-bridge.js`
+  ) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone()
-          caches.open(CACHE_NAME).then((cache) => cache.put(`${BASE_PATH}`, copy)).catch(() => undefined)
+          if (response.ok) {
+            const copy = response.clone()
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => undefined)
+          }
           return response
         })
-        .catch(() => caches.match(`${BASE_PATH}`))
+        .catch(() => caches.match(request).then((hit) => hit || caches.match(`${BASE_PATH}`)))
     )
     return
   }

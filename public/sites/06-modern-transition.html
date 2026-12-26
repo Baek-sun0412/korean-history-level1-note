@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>개항기·일제강점기 한국사 1급 학습 브리핑 (1863–1945)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --tertiary-surface: #f5e6c4;
+      --error: #b42318;
+      --error-surface: #fdf2f1;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* 2. Non-Latin (Korean) font stack */
+      --font-headline: 'Noto Serif KR', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans KR', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--outline-button);
+      --trap-border: 4px solid var(--error);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --positive-surface: #edf7f2;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Dashboard / Data Explorer type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --pill-size: 0.6875rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--pill-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-pill-ko {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .dossier-meta-ko {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--button-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-success {
+      background-color: var(--positive-surface);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-armed {
+      background-color: var(--error-surface);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .figure-value {
+      font-family: 'Source Serif 4', 'Noto Serif KR', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill-gold {
+      background-color: var(--data-2);
+    }
+    .progress-fill-green {
+      background-color: var(--positive);
+    }
+
+    /* Timeline Strip */
+    .timeline-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+    }
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dot-opening { background-color: var(--data-1); }
+    .dot-empire { background-color: var(--data-2); }
+    .dot-early { background-color: var(--data-3); }
+    .dot-late { background-color: var(--data-4); }
+
+    .timeline-nodes {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      gap: var(--space-xs);
+      align-items: stretch;
+    }
+    .timeline-node {
+      min-height: 58px;
+      padding: var(--space-xs);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      position: relative;
+    }
+    .timeline-node:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .timeline-node.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 2px 0 var(--primary-container);
+    }
+    .timeline-node.is-dimmed {
+      opacity: 0.35;
+    }
+    .timeline-node-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: var(--badge-radius);
+    }
+    .bar-opening { background-color: var(--data-1); }
+    .bar-empire { background-color: var(--data-2); }
+    .bar-colonial_early { background-color: var(--data-3); }
+    .bar-colonial_late { background-color: var(--data-4); }
+    .timeline-node-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .timeline-node-yr {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      opacity: 0.85;
+    }
+    .timeline-node.is-done::after {
+      content: '✓';
+      position: absolute;
+      top: 6px;
+      right: 4px;
+      font-size: 0.625rem;
+      font-weight: 700;
+      color: var(--positive);
+    }
+    .timeline-node.is-active.is-done::after {
+      color: var(--primary-container);
+    }
+
+    /* Filter & Search Bar */
+    .filter-panel {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(220px, 1.2fr) minmax(0, 2fr);
+      gap: var(--space-md) var(--space-lg);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .search-input-wrap {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .chip-btn.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .chip-btn.is-trap-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Master-Detail Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 380px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .unit-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 820px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+    .unit-item {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .unit-item:hover {
+      background-color: var(--surface-container);
+    }
+    .unit-item.is-active {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1.5px var(--primary);
+    }
+    .unit-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .unit-item-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+    }
+    .unit-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .unit-item-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .badge-trap {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--pill-size);
+      font-weight: 700;
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+    }
+    .badge-done {
+      background-color: var(--positive-surface);
+      color: var(--positive);
+      font-size: var(--pill-size);
+      font-weight: 700;
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+    }
+    .unit-item-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .unit-item-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .kw-mini {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      background-color: var(--background);
+      border: var(--card-border);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Detail Dossier Panel */
+    .detail-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .detail-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .detail-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .detail-era-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .era-tag {
+      background-color: var(--tertiary-surface);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .detail-nav-btns {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .detail-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 1.25;
+      margin: 0;
+    }
+    .keyword-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .kw-tag {
+      min-height: 32px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .kw-tag:hover {
+      background-color: var(--tertiary-surface);
+      color: var(--tertiary);
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .dossier-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .block-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+    }
+    .block-text {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .clue-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .clue-list li {
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    .trap-callout {
+      background-color: var(--error-surface);
+      border-left: var(--trap-border);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .trap-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .trap-title {
+      font-weight: 700;
+      color: var(--error);
+      font-size: 0.9375rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Sequence Chain */
+    .sequence-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .seq-step {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .seq-step-idx {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .seq-arrow {
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+
+    /* Related Units */
+    .related-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Comparison Matrix Section */
+    .matrix-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .matrix-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      border-top: var(--section-rule);
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    .briefing-table th {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      vertical-align: top;
+    }
+    .briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .briefing-table tr.trap-row td {
+      background-color: var(--tertiary-surface);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .briefing-table th:first-child,
+    .briefing-table td:first-child {
+      font-weight: 700;
+      color: var(--secondary);
+      white-space: nowrap;
+      width: 15%;
+    }
+
+    /* Interactive Drill Section */
+    .drill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .drill-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .drill-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .drill-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+    .drill-prompt {
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .order-row.is-correct {
+      background-color: var(--positive-surface);
+      border-color: var(--positive);
+    }
+    .order-row.is-wrong {
+      background-color: var(--error-surface);
+      border-color: var(--error);
+    }
+    .order-row-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .order-slot {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-width: 1.75rem;
+    }
+    .order-btns {
+      display: inline-flex;
+      gap: var(--space-xs);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--positive-surface);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--error-surface);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .feedback-ok {
+      background-color: var(--positive-surface);
+      border-left: 4px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .feedback-err {
+      background-color: var(--error-surface);
+      border-left: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .status-toast {
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Responsive container & page breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline-nodes { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .unit-list { max-height: 360px; }
+      .drill-grid { grid-template-columns: 1fr; }
+      .filter-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .timeline-nodes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .header-actions { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e89'/%3E%3Cpath d='M18 20h12c3.3 0 6 2.7 6 6v20c0-2.2-1.8-4-4-4H18V20zm28 0H34c-3.3 0-6 2.7-6 6v20c0-2.2 1.8-4 4-4h14V20z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="./site-bridge.js" data-era="06-modern-transition"></script>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- 1. Masthead / Dossier Header -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DOSSIER · LEVEL 1</span>
+          <span class="dossier-meta">1863–1945 · 16 STUDY UNITS</span>
+          <span id="save-status" class="status-toast" aria-live="polite"></span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-sm" id="btn-export" onclick="exportProgress()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            학습 기록 CSV 저장
+          </button>
+          <button type="button" class="btn btn-sm" id="btn-reset" onclick="resetProgress(this)">
+            진도 초기화
+          </button>
+        </div>
+      </div>
+      <h1 class="title">개항기·일제강점기 한국사 1급 학습 브리핑</h1>
+      <p class="standfirst">
+        1863년 흥선대원군 내정 개혁부터 1945년 건국 준비까지 — 16개 핵심 단원의 사료 단서, 기출 오답 함정, 연표 흐름 및 혼동 비교를 통합 탐색하고 실전 감각을 점검합니다.
+      </p>
+    </header>
+
+    <!-- 2. Top-line KPI Summary Cards -->
+    <section aria-label="학습 진도 요약">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-label">
+            <span>단원 학습 완료</span>
+            <span class="figure-index">01</span>
+          </div>
+          <div class="figure-value" id="kpi-completed">0 / 16</div>
+          <div class="figure-note" id="kpi-completed-note">첫 단원을 선택해 학습을 시작하세요</div>
+          <div class="progress-track"><div class="progress-fill" id="bar-completed" style="width: 0%;"></div></div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-label">
+            <span>오답 함정 점검</span>
+            <span class="figure-index">02</span>
+          </div>
+          <div class="figure-value" id="kpi-traps">0 / 16</div>
+          <div class="figure-note" id="kpi-traps-note">기출 빈출 혼동 포인트 확인</div>
+          <div class="progress-track"><div class="progress-fill progress-fill-gold" id="bar-traps" style="width: 0%;"></div></div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-label">
+            <span>순서·함정 드릴 정답</span>
+            <span class="figure-index">03</span>
+          </div>
+          <div class="figure-value" id="kpi-drill">0 / 18</div>
+          <div class="figure-note" id="kpi-drill-note">연표 배열 6문항 · 오답 OX 12문항</div>
+          <div class="progress-track"><div class="progress-fill progress-fill-green" id="bar-drill" style="width: 0%;"></div></div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-label">
+            <span>색인 키워드 · 비교 세트</span>
+            <span class="figure-index">04</span>
+          </div>
+          <div class="figure-value">96 · 6</div>
+          <div class="figure-note">핵심 키워드 96개 · 6대 혼동 비교표</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Chronological 16-Unit Timeline Strip -->
+    <section class="timeline-card" aria-label="1863–1945 시대순 단원 연표">
+      <div class="timeline-header">
+        <h2 class="timeline-title">1863–1945 시대순 단원 타임라인 (클릭하여 단원 이동)</h2>
+        <div class="timeline-legend">
+          <span class="legend-item"><span class="legend-dot dot-opening"></span>개항·근대화 (01–06)</span>
+          <span class="legend-item"><span class="legend-dot dot-empire"></span>대한제국·국권수호 (07–10)</span>
+          <span class="legend-item"><span class="legend-dot dot-early"></span>1910–20년대 항일 (11–15)</span>
+          <span class="legend-item"><span class="legend-dot dot-late"></span>1930–40년대 투쟁 (16)</span>
+        </div>
+      </div>
+      <div class="timeline-nodes" id="timeline-nodes"></div>
+    </section>
+
+    <!-- 4. Search & Cross-Filter Bar -->
+    <section aria-label="단원 검색 및 시대 필터">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-ko">단원 탐색기</span>
+          <span class="dossier-meta">SECTION 01 · ARCHIVE &amp; TRAP EXPLORER</span>
+        </div>
+        <span class="dossier-meta-ko" id="filter-count">전체 16개 단원 표시 중</span>
+      </div>
+
+      <div class="filter-panel">
+        <div class="field-group">
+          <label class="field-label" for="search-input">키워드·인물·조약·오답 검색</label>
+          <div class="search-input-wrap">
+            <input type="text" id="search-input" class="text-input" placeholder="예: 홍범 14조, 신돌석, 미쓰야, 양세봉" oninput="handleSearchInput(this.value)">
+            <button type="button" class="btn" id="btn-clear-search" onclick="clearFilters()">초기화</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <span class="field-label">시기·유형 필터</span>
+          <div class="filter-chips" id="era-filters" role="group" aria-label="시기 및 유형 선택">
+            <button type="button" class="chip-btn is-selected" data-filter="all" onclick="setEraFilter('all')">전체 (16)</button>
+            <button type="button" class="chip-btn" data-filter="opening" onclick="setEraFilter('opening')">개항·갑오 (6)</button>
+            <button type="button" class="chip-btn" data-filter="empire" onclick="setEraFilter('empire')">대한제국·국권수호 (4)</button>
+            <button type="button" class="chip-btn" data-filter="colonial_early" onclick="setEraFilter('colonial_early')">1910–20년대 (5)</button>
+            <button type="button" class="chip-btn" data-filter="colonial_late" onclick="setEraFilter('colonial_late')">1930–40년대·오답주의 (1)</button>
+            <button type="button" class="chip-btn" data-filter="uncompleted" onclick="setEraFilter('uncompleted')">미완료 단원만</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Master-Detail Study Explorer -->
+    <section class="workspace-grid" aria-label="단원 목록 및 상세 학습 브리핑">
+      <div class="unit-list" id="unit-list" role="listbox" aria-label="학습 단원 목록"></div>
+      <article class="detail-panel" id="detail-panel" aria-live="polite"></article>
+    </section>
+
+    <!-- 6. Side-by-Side Confusion Comparison Matrix -->
+    <section aria-label="기출 빈출 혼동 비교 매트릭스">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-ko">핵심 비교표</span>
+          <span class="dossier-meta">SECTION 02 · COMPARATIVE MATRIX</span>
+        </div>
+        <span class="dossier-meta-ko">1급 시험에서 가장 자주 섞여 나오는 6대 핵심 비교 세트</span>
+      </div>
+
+      <div class="matrix-card">
+        <div class="matrix-controls" id="matrix-tabs" role="group" aria-label="비교 세트 선택"></div>
+        <div id="matrix-header"></div>
+        <div class="table-scroll">
+          <table class="briefing-table" id="matrix-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Interactive Drills: Chronology Sorter & Trap Quiz -->
+    <section aria-label="실전 순서 배열 및 오답 함정 훈련">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-ko">실전 점검</span>
+          <span class="dossier-meta">SECTION 03 · SEQUENCE &amp; TRAP DRILLS</span>
+        </div>
+        <span class="dossier-meta-ko">사료 기반 시대순 배열 6세트 · 기출 오답 함정 OX 12문항</span>
+      </div>
+
+      <div class="drill-grid">
+        <!-- Chronology Drill -->
+        <div class="drill-card card-wrapper">
+          <div class="drill-top">
+            <h2 class="drill-title">연표 순서 배열 훈련</h2>
+            <div class="detail-nav-btns">
+              <button type="button" class="btn btn-sm" onclick="prevChrono()">이전</button>
+              <span class="index-num" id="chrono-counter">1 / 6</span>
+              <button type="button" class="btn btn-sm" onclick="nextChrono()">다음</button>
+            </div>
+          </div>
+          <p class="drill-prompt" id="chrono-prompt"></p>
+          <div class="order-list" id="chrono-list"></div>
+          <div class="detail-actions">
+            <button type="button" class="btn btn-primary" onclick="checkChronoOrder()">정답 순서 확인</button>
+            <button type="button" class="btn" onclick="shuffleCurrentChrono()">다시 섞기</button>
+          </div>
+          <div id="chrono-feedback"></div>
+        </div>
+
+        <!-- Trap OX Drill -->
+        <div class="drill-card card-wrapper">
+          <div class="drill-top">
+            <h2 class="drill-title">기출 오답 함정 OX 점검</h2>
+            <div class="detail-nav-btns">
+              <button type="button" class="btn btn-sm" onclick="prevQuiz()">이전</button>
+              <span class="index-num" id="quiz-counter">1 / 12</span>
+              <button type="button" class="btn btn-sm" onclick="nextQuiz()">다음</button>
+            </div>
+          </div>
+          <div class="detail-era-group">
+            <span class="era-tag" id="quiz-topic-tag"></span>
+            <span class="unit-year" id="quiz-status-badge"></span>
+          </div>
+          <p class="drill-prompt" id="quiz-question"></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" id="quiz-btn-o" onclick="answerQuiz(true)">O (맞다)</button>
+            <button type="button" class="quiz-opt-btn" id="quiz-btn-x" onclick="answerQuiz(false)">X (오답 함정)</button>
+          </div>
+          <div id="quiz-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>출처: 06_개항기·일제강점기_전체자료_20261226.md (한국사 1급 학습 소스 · 자체 실전 요약 및 기출 오답 노트)</span>
+      <span>진도 및 오답 점검 기록은 현재 세션에 자동 저장됩니다.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const UNITS = [
+      {
+        id: `u01`,
+        num: `01`,
+        era: `opening`,
+        eraLabel: `개항·근대화`,
+        years: `1863–1873`,
+        shortYear: `1863`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `흥선대원군 내정 개혁과 병인·신미양요·척화비`,
+        keywords: [`비변사 폐지`, `호포제`, `사창제`, `병인양요`, `신미양요`, `척화비`],
+        flow: `흥선대원군(1863~1873)은 왕실 권위 회복과 삼정 해결을 위한 내정 개혁과 서양 세력의 통상 요구를 거부하는 통상 수교 거부 정책을 추진했다.`,
+        clues: [
+          `내정 개혁: 비변사 폐지(의정부·삼군부 부활), 대전회통 편찬, 경복궁 중건(원납전·당백전), 서원 47개소만 남긴 철폐, 양반에게도 군포를 걷는 호포제, 환곡 폐단 개선 사창제.`,
+          `대외 저항: 병인박해(1866) → 제너럴 셔먼호 → 병인양요(한성근 문수산성·양헌수 정족산성·외규장각 의궤 약탈) → 오페르트 도굴 사건(1868) → 신미양요(1871, 어재연 광성보) → 전국 척화비 건립.`
+        ],
+        trap: `척화비는 병인양요 직후가 아니라 신미양요(1871) 직후 건립됐으며, 호포제와 사창제는 대원군 업적이다.`,
+        sequence: [`병인박해·병인양요(1866)`, `오페르트(1868)`, `신미양요·척화비(1871)`, `고종 친정(1873)`, `강화도 조약(1876)`],
+        related: [`u02`, `u03`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u02`,
+        num: `02`,
+        era: `opening`,
+        eraLabel: `개항·근대화`,
+        years: `1876–1883`,
+        shortYear: `1876`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `강화도 조약(1876)과 불평등 조약 핵심 조항`,
+        keywords: [`운요호 사건`, `강화도 조약`, `치외법권`, `조미 수호 통상 조약`, `최혜국 대우`, `거중 조정`],
+        flow: `일본이 운요호 사건(1875)을 일으켜 최초 근대적 불평등 조약인 강화도 조약(조일수호조규, 1876)을 강요했고, 이어 조선은 청의 알선으로 서구와 수교했다.`,
+        clues: [
+          `강화도 조약(1876): 조선은 자주국 명시로 청 간섭 배제, 부산·원산·인천 3항 개항, 해안 측량권, 영사재판권(치외법권). 후속 조일수호조규부록(일본 화폐 유통)·조일무역규칙(무관세·양곡 무제한 유출).`,
+          `조미 수호 통상 조약(1882): 조선책략 영향, 최초 서양 수교·관세 부과·거중 조정·최혜국 대우.`,
+          `조일통상장정(1883): 관세 부과·방곡령 규정 추가.`
+        ],
+        trap: `강화도 조약에는 최혜국 대우 조항이 없었고, 조미 수호 통상 조약에서 처음 최혜국 대우가 들어갔다.`,
+        sequence: [`강화도 조약(1876, 최혜국 X·관세 X)`, `조미 조약(1882, 거중 조정·최혜국 O·관세 O)`, `조일통상장정(1883, 방곡령)`],
+        related: [`u01`, `u03`, `u04`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u03`,
+        num: `03`,
+        era: `opening`,
+        eraLabel: `개항·근대화`,
+        years: `1860s–1890s`,
+        shortYear: `1880`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `개화 정책(통리기무아문·별기군)과 위정척사 운동`,
+        keywords: [`통리기무아문`, `별기군`, `조사 시찰단`, `영선사`, `조선책략`, `이만손`],
+        flow: `1880년대 초 조선 정부는 개화 기구와 사절단을 운영해 근대화를 모색했으나, 보수 유생층은 시기별 구호로 위정척사 운동을 벌였다.`,
+        clues: [
+          `개화 정책: 통리기무아문(12사), 신식 군대 별기군, 일본 조사 시찰단(신사유람단), 청 영선사(김윤식, 기기창 설립), 미국 보빙사(민영익), 박문국(한성순보), 우정총국, 광혜원, 육영공원.`,
+          `위정척사 흐름: 1860년대 척화주전론(이항로·기정진) → 1870년대 왜양일체론(최익현) → 1880년대 조선책략 유포 반발 영남 만인소(이만손) → 1890년대 항일 의병으로 계승.`
+        ],
+        trap: `기기창은 영선사(청), 한성순보는 박문국(1883) 산하이며, 김홍집이 가져온 조선책략이 이만손의 영남 만인소 배경이다.`,
+        sequence: [`1860s 척화주전(이항로)`, `1870s 왜양일체(최익현)`, `1880s 개화반대(이만손 만인소)`, `1890s 의병`],
+        related: [`u02`, `u04`, `u09`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u04`,
+        num: `04`,
+        era: `opening`,
+        eraLabel: `개항·근대화`,
+        years: `1882–1885`,
+        shortYear: `1882`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `임오군란(1882)과 갑신정변(1884) 비교`,
+        keywords: [`임오군란`, `제물포 조약`, `갑신정변`, `14개조 정강`, `한성 조약`, `톈진 조약`],
+        flow: `구식 군인의 차별 대우·밀린 급료로 일어난 임오군란(1882) 이후 청의 내정 간섭이 심화되자, 김옥균 등 급진 개화파가 청프 전쟁을 틈타 우정총국 개국 축하연에서 갑신정변(1884)을 일으켰다.`,
+        clues: [
+          `임오군란 결과: 제물포 조약(일본군 경비병 주둔)과 조청상민수륙무역장정(청 상인 내륙 진출 허용).`,
+          `갑신정변(1884): 14개조 정강(청 조공 폐지·문벌 폐지·인민 평등권·지조법 개혁·내각 중심 정치)을 내걸었으나 청군 개입으로 3일 만에 실패. 한성 조약(일본 배상)과 청·일 톈진 조약(공동 파병·사전 통보) 체결.`
+        ],
+        trap: `갑신정변 직후에는 거문도 사건(1885, 영국의 불법 점령)과 유길준·부들러의 한반도 중립화론이 제기됐다. 갑신정변 정강에는 토지 균등 분배 요구가 없었다.`,
+        sequence: [`임오군란(1882, 제물포·조청상민)`, `갑신정변(1884, 14개조·한성·톈진)`, `거문도 사건(1885)`],
+        related: [`u03`, `u05`, `u06`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u05`,
+        num: `05`,
+        era: `opening`,
+        eraLabel: `개항·근대화`,
+        years: `1894`,
+        shortYear: `1894`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `동학 농민 운동(1894) 전개 순서와 폐정 개혁안`,
+        keywords: [`고부 농민 봉기`, `황토현 전투`, `전주 화약`, `집강소`, `우금치 전투`, `폐정 개혁안`],
+        flow: `반봉건(탐관오리 숙청·신분 차별 타파)과 반외세(척왜양창의)를 내건 동학 농민 운동은 두 차례 봉기로 전개됐고, 청·일 군대 파병과 청일전쟁·갑오개혁의 직접 계기가 됐다.`,
+        clues: [
+          `전개 과정: 고부 군수 조병갑 수탈(사발통문·고부 농민 봉기) → 안핵사 이용태 탄압 → 백산 1차 봉기(전봉준·손화중·김개남) → 황토현 전투·황룡촌 전투 승리 → 전주성 점령.`,
+          `전주 화약과 2차 봉기: 전라도 53개 군에 자치 기구 집강소 설치·폐정 개혁안 12개조(노비 문서 소각·과부 재가 허용·토지 평균 분작) → 일본의 경복궁 점령 → 2차 봉기(남·북접 연합) → 공주 우금치 전투 패배.`
+        ],
+        trap: `토지 평균 분작 요구는 갑신정변이나 갑오개혁이 아니라 동학 농민 운동 폐정 개혁안이다. 집강소는 전주 화약 이후 설치됐다.`,
+        sequence: [`고부`, `백산`, `황토현·황룡촌`, `전주성·전주 화약(집강소)`, `일본 경복궁 점령`, `우금치 전투`],
+        related: [`u04`, `u06`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u06`,
+        num: `06`,
+        era: `opening`,
+        eraLabel: `개항·근대화`,
+        years: `1894–1896`,
+        shortYear: `1895`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `1·2차 갑오개혁과 을미사변·을미개혁 구분`,
+        keywords: [`군국기무처`, `과거제 폐지`, `홍범 14조`, `재판소`, `을미개혁`, `단발령`],
+        flow: `일본의 경복궁 점령 후 김홍집 내각 주도로 근대적 법·제도 개혁인 1·2차 갑오개혁(1894~1895)과 을미사변 이후 을미개혁(1895~1896)이 이어졌다.`,
+        clues: [
+          `1차 갑오개혁: 군국기무처, 개국 기년, 신분제·과거제 폐지, 과부 재가 허용, 은본위제, 조세 금납화, 탁지아문 일원화.`,
+          `2차 갑오개혁: 박영효 참여, 홍범 14조 반포, 8도→23부, 사법권 독립 재판소 설치, 교육입국 조서·한성사범학교.`,
+          `을미개혁: 태양력, 건양 연호, 종두법, 소학교, 단발령(을미의병 촉발).`
+        ],
+        trap: `홍범 14조·교육입국 조서·23부·재판소는 2차 갑오개혁, 태양력·단발령·건양 연호는 을미개혁이다. 단발령과 을미사변은 아관파천(1896)의 배경이 됐다.`,
+        sequence: [`1차 갑오(군국기무처·신분제 폐지)`, `2차 갑오(홍범 14조·재판소·교육입국)`, `삼국간섭·을미사변`, `을미개혁(단발령·건양)`, `아관파천`],
+        related: [`u05`, `u07`, `u09`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u07`,
+        num: `07`,
+        era: `empire`,
+        eraLabel: `대한제국·국권수호`,
+        years: `1896–1899`,
+        shortYear: `1897`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `독립협회(1896) vs 대한제국·광무개혁(1897~1899)`,
+        keywords: [`독립협회`, `만민공동회`, `헌의 6조`, `대한제국`, `광무개혁`, `대한국 국제`],
+        flow: `아관파천 후 이권 침탈에 맞서 서재필 등이 독립협회를 창립해 자주국권·자유민권·자강개혁을 추진했다. 고종은 환궁 뒤 대한제국을 선포하고 구본신참 원칙의 광무개혁을 펼쳤다.`,
+        clues: [
+          `독립협회(1896): 독립신문·독립문·토론회·만민공동회·관민공동회 헌의 6조 채택·러시아 절영도 조차 저지·중추원 관제 개편, 황국협회의 방해로 해산.`,
+          `대한제국·광무개혁(1897~1899): 원구단·연호 광무, 1899 대한국 국제 반포로 황제권 강화, 지계아문 지계 발급, 한성전기·서북철도·상공학교·원수부.`
+        ],
+        trap: `대한국 국제는 의회 설립·입헌군주제가 아니라 전제 황제권 규정이다. 지계 발급·양전 사업은 갑오개혁이 아니라 광무개혁 업적이다.`,
+        sequence: [`독립협회(만민공동회·헌의 6조·의회 설립 추구)`, `대한제국(대한국 국제·황제권 강화·구본신참·지계)`],
+        related: [`u06`, `u08`, `u10`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u08`,
+        num: `08`,
+        era: `empire`,
+        eraLabel: `대한제국·국권수호`,
+        years: `1904–1910`,
+        shortYear: `1905`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `국권 피탈 순서와 간도·독도 침탈 과정`,
+        keywords: [`한일 의정서`, `제1차 한일 협약`, `을사늑약`, `정미7조약`, `기유각서`, `간도 협약`],
+        flow: `러일전쟁(1904)을 일으킨 일본은 군사·외교·사법·경찰권을 단계적으로 빼앗아 경술국치(1910)로 식민지화했다.`,
+        clues: [
+          `단계별 피탈: 한일 의정서(1904.2, 군사 요지 사용) → 제1차 한일 협약(1904.8, 고문 정치: 메가타 재정·스티븐스 외교) → 가스라-태프트·영일동맹·포츠머스 조약 → 을사늑약(1905.11, 외교권 박탈·통감부 설치) → 헤이그 특사(1907) → 고종 강제 퇴위·정미7조약(차관 정치·군대 해산) → 기유각서(1909, 사법권 박탈) → 간도 협약(1909, 청에 간도 넘김) → 한일 병합(1910.8).`,
+          `독도 수호와 침탈: 1900년 대한제국 칙령 제41호로 관할 명문화, 1905년 시마네현 고시 불법 편입.`
+        ],
+        trap: `간도 협약과 기유각서는 1909년, 헤이그 특사→고종 퇴위→정미7조약→군대 해산은 1907년이다.`,
+        sequence: [`의정서(1904)`, `1차 협약(고문)`, `을사(1905, 외교·통감부)`, `정미(1907, 차관·군대 해산)`, `기유각서·간도협약(1909)`, `병합(1910)`],
+        related: [`u07`, `u09`, `u10`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u09`,
+        num: `09`,
+        era: `empire`,
+        eraLabel: `대한제국·국권수호`,
+        years: `1895–1910`,
+        shortYear: `1907`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `항일 의병(을미·을사·정미)과 애국계몽운동(신민회)`,
+        keywords: [`을미의병`, `을사의병`, `신돌석`, `13도 창의군`, `대한자강회`, `신민회`],
+        flow: `국권 침탈에 맞서 무장 저항한 항일 의병과 교육·산업으로 실력을 기르려 한 애국계몽운동이 두 축으로 전개됐다.`,
+        clues: [
+          `항일 의병: 을미의병(을미사변·단발령, 유인석·이소응) → 을사의병(을사늑약, 최익현·평민 의병장 신돌석) → 정미의병(고종 퇴위·군대 해산 가담, 13도 창의군 서울 진공 작전 이인영·허위).`,
+          `애국계몽운동: 보안회(황무지 개간권 저지) → 헌정연구회 → 대한자강회(고종 강제 퇴위 반대) → 신민회(1907, 안창호·양기탁, 비밀결사·공화정 지향·오산/대성학교·태극서관·삼원보 기지·105인 사건 해체).`
+        ],
+        trap: `최초 평민 의병장 신돌석은 을사의병 시기부터 활약했으며, 13도 창의군은 정미의병이다. 신민회는 공화정을 지향한 비밀결사로 입헌군주제 단체와 다르다.`,
+        sequence: [`보안회(황무지 저지)`, `헌정연구회`, `대한자강회`, `신민회(1907, 공화정·오산/대성학교·105인 사건)`],
+        related: [`u06`, `u08`, `u12`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u10`,
+        num: `10`,
+        era: `empire`,
+        eraLabel: `대한제국·국권수호`,
+        years: `1898–1908`,
+        shortYear: `1907`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `개항기 경제 침탈(국채보상운동)과 근대 문물`,
+        keywords: [`화폐 정리 사업`, `국채보상운동`, `황국중앙총상회`, `황성신문`, `대한매일신보`, `경인선`],
+        flow: `열강과 일본의 이권·토지·금융 침탈에 맞서 상권 수호·국채보상운동이 전개됐고, 근대 신문·학교·철도·전기 시설이 도입됐다.`,
+        clues: [
+          `경제 침탈과 저항: 메가타의 화폐 정리 사업(1905, 백동화→제일은행권 교체로 국내 상인 타격), 동양척식주식회사(1908). 시전 상인의 황국중앙총상회(상권 수호)와 대구 서상돈·김광제 시작 국채보상운동(1907, 대한매일신보 지원).`,
+          `근대 신문·문물: 한성순보(최초)·독립신문(한글/영문)·황성신문(시일야방성대곡)·제국신문·대한매일신보(베델·양기탁, 의병 호의적). 최초 철도는 경인선(1899).`
+        ],
+        trap: `국채보상운동은 1907년 대한매일신보가 중심(1920년대 물산장려운동과 혼동 금지!).`,
+        sequence: [`황국중앙총상회(1898)`, `경인선(1899)`, `화폐 정리 사업(1905)`, `국채보상운동(1907)`, `동양척식(1908)`],
+        related: [`u07`, `u08`, `u15`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u11`,
+        num: `11`,
+        era: `colonial_early`,
+        eraLabel: `일제강점기 통치·1920s`,
+        years: `1910–1940s`,
+        shortYear: `1910`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `일제 1910·20·30년대 식민 통치 방식 비교`,
+        keywords: [`헌병 경찰 통치`, `토지 조사 사업`, `문화 통치`, `산미 증식 계획`, `민족 말살 통치`, `국가 총동원법`],
+        flow: `일제는 3·1 운동과 대륙 침략을 분기점으로 1910년대 무단 통치 → 1920년대 기만적 문화 통치 → 1930~40년대 민족 말살·전시 동원 체제로 통치 방식을 바꿨다.`,
+        clues: [
+          `1910년대: 헌병 경찰 통치·조선 태형령·교원 제복/칼·토지 조사 사업·회사령 허가제.`,
+          `1920년대: 문화 통치·보통 경찰 확대·치안 유지법(1925)·산미 증식 계획·회사령 폐지(신고제)·동아/조선일보 창간·2차 조선 교육령.`,
+          `1930~40년대: 민족 말살 통치·병참 기지화·황국 신민 서사·창씨개명·신사 참배·국가 총동원법(1938)·징용/징병·공출·조선어학회 사건.`
+        ],
+        trap: `회사령 허가제(1910년대) vs 폐지/신고제(1920년대), 조선 태형령은 1910년대, 치안 유지법은 1925년, 국가 총동원법은 1938년이다.`,
+        sequence: [`10년대(헌병·태형·토지조사·회사령 허가)`, `20년대(보통경찰·산미증식·치안유지법)`, `30~40년대(황국신민·창씨개명·국가총동원법)`],
+        related: [`u12`, `u13`, `u15`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u12`,
+        num: `12`,
+        era: `colonial_early`,
+        eraLabel: `일제강점기 통치·1920s`,
+        years: `1910s`,
+        shortYear: `1915`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `1910년대 국내 비밀결사와 국외 독립군 기지`,
+        keywords: [`독립 의군부`, `대한 광복회`, `신흥 강습소`, `경학사`, `서전서숙`, `권업회`],
+        flow: `1910년대 무단 통치 아래 국내에서는 비밀결사로, 국외에서는 만주·연해주·미주에 독립운동 기지와 학교를 세워 무장 투쟁을 준비했다.`,
+        clues: [
+          `국내 비밀결사: 임병찬의 독립 의군부(복벽주의·고종 밀지)와 박상진·김좌진의 대한 광복회(1915, 공화정 지향·군자금 모집·친일 부호 처단).`,
+          `국외 독립군 기지: 서간도 삼원보(이회영·이상룡 경학사·신흥 강습소→신흥 무관 학교), 북간도(서전서숙·명동학교·중광단→북로군정서), 연해주(권업회·대한 광복군 정부 이상설/이동휘·대한국민의회), 미주(대한인 국민회·대조선 국민군단 박용만).`
+        ],
+        trap: `독립 의군부는 군주제 복귀(복벽주의), 대한 광복회는 공화정 지향으로 정치 노선이 정반대다.`,
+        sequence: [`독립 의군부(임병찬·복벽) vs 대한 광복회(박상진·공화)`, `서간도(신흥) vs 북간도(명동·중광단) vs 연해주(권업회)`],
+        related: [`u09`, `u11`, `u14`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u13`,
+        num: `13`,
+        era: `colonial_early`,
+        eraLabel: `일제강점기 통치·1920s`,
+        years: `1919–1941`,
+        shortYear: `1919`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `3·1 운동(1919)과 대한민국 임시정부 활동`,
+        keywords: [`3·1 운동`, `대한민국 임시정부`, `연통제`, `교통국`, `구미 위원부`, `국민대표회의`],
+        flow: `민족자결주의와 2·8 독립 선언, 고종 인산일을 계기로 전 계층이 참여한 3·1 운동(1919)이 일어났고, 이를 바탕으로 상하이에 통합 대한민국 임시정부가 수립됐다.`,
+        clues: [
+          `임시정부 초기 활동: 삼권분립 민주공화정으로 국내 비밀 행정망 연통제·교통국(백산상회 등 자금 조달), 기관지 독립신문, 한일사료집 간행, 외교 기구 구미 위원부(이승만)·파리 강화 회의 김규식 파견, 군무부 직할 광복군 사령부·육군주만참의부 운영.`,
+          `노선 갈등과 전환: 1923년 국민대표회의에서 창조파(신채호)와 개조파(안창호) 갈등으로 침체.`
+        ],
+        trap: `대한민국 임시정부 초기에는 외교론·준비론 갈등으로 국민대표회의(1923)가 열렸고, 이후 김구 중심의 한인애국단(1931)과 충칭 정착·한국광복군(1940)으로 이어졌다.`,
+        sequence: [`2·8 선언`, `3·1 운동`, `상하이 임정(연통제·교통국)`, `국민대표회의(1923)`, `한인애국단(1931)`, `충칭·건국강령(1940~1941)`],
+        related: [`u11`, `u14`, `u16`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u14`,
+        num: `14`,
+        era: `colonial_early`,
+        eraLabel: `일제강점기 통치·1920s`,
+        years: `1920–1929`,
+        shortYear: `1920`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `1920년대 무장 독립투쟁 연표(봉오동~3부 통합)`,
+        keywords: [`봉오동 전투`, `청산리 대첩`, `간도 참변`, `자유시 참변`, `3부 성립`, `미쓰야 협정`],
+        flow: `1920년 독립군이 국내 진공과 대승을 거두자 일제의 대보복과 소련 내 분열 시련이 있었으나, 만주에 군정부를 재정비해 3부 통합 운동까지 이어졌다.`,
+        clues: [
+          `전승과 시련: 봉오동 전투(1920.6, 홍범도 대한독립군) → 훈춘 사건 조작 → 청산리 대첩(1920.10, 김좌진 북로군정서·홍범도 연합) → 간도 참변 → 밀산부 집결(대한독립군단) → 자유시 참변(1921.6).`,
+          `재정비와 통합: 3부 성립(참의부·정의부·신민부) → 일제와 만주 군벌의 미쓰야 협정(1925) → 3부 통합(남만주 국민부·북만주 혁신의회).`
+        ],
+        trap: `자유시 참변은 간도 참변 이후이고, 미쓰야 협정(1925)은 3부 성립 이후·통합 이전이다. 김좌진의 청산리보다 홍범도의 봉오동이 앞선다.`,
+        sequence: [`봉오동(1920.6)`, `청산리(1920.10)`, `간도 참변`, `자유시 참변(1921)`, `3부 성립`, `미쓰야 협정(1925)`, `국민부·혁신의회`],
+        related: [`u12`, `u13`, `u16`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u15`,
+        num: `15`,
+        era: `colonial_early`,
+        eraLabel: `일제강점기 통치·1920s`,
+        years: `1920–1929`,
+        shortYear: `1927`,
+        type: `핵심요약`,
+        isTrapPriority: false,
+        title: `1920년대 사회·민족 운동(신간회·광주 학생 운동)`,
+        keywords: [`물산 장려 운동`, `민립 대학 설립 운동`, `6·10 만세 운동`, `신간회`, `광주 학생 항일 운동`, `형평 운동`],
+        flow: `1920년대 국내에서는 실력 양성 운동(자본·교육)과 사회주의·대중 운동이 함께 펼쳐지다, 정우회 선언(1926)과 6·10 만세 운동을 계기로 비타협적 민족주의와 사회주의가 손잡은 최대 합법 단체 신간회(1927)가 출범했다.`,
+        clues: [
+          `실력 양성과 민족 협동전선: 물산 장려 운동(조만식 평양 시작, 토산품 애용), 민립 대학 설립 운동(이상재, 한민족 1천만이 한 사람 1원씩), 6·10 만세 운동(순종 인산일, 학생·사회주의 준비), 신간회(이상재 회장·3대 강령 기회주의 배척, 자매 단체 근우회), 광주 학생 항일 운동(1929, 신간회 진상 조사단 파견).`,
+          `대중·사회 운동: 방정환 소년 운동, 진주 백정 형평 운동(조선형평사), 원산 총파업(1929), 암태도 소작 쟁의.`
+        ],
+        trap: `신간회 결성은 광주 학생 항일 운동(1929)보다 먼저(1927)이며, 6·10 만세(1926) 이후다. 물산 장려 운동(1920s)과 국채보상운동(1907)을 혼동 금지.`,
+        sequence: [`물산·민립(1920s초)`, `형평(1923)`, `6·10 만세(1926)`, `신간회(1927)`, `원산 총파업·광주 학생(1929)`],
+        related: [`u10`, `u11`, `u13`],
+        source: `자체 실전 요약 (공적 한국사 사실 기반)`
+      },
+      {
+        id: `u16`,
+        num: `16`,
+        era: `colonial_late`,
+        eraLabel: `1930–40년대 항일·건국`,
+        years: `1930–1945`,
+        shortYear: `1940`,
+        type: `기출오답`,
+        isTrapPriority: true,
+        title: `[오답주의] 1930~40년대 항일 투쟁·광복군·건국 준비`,
+        keywords: [`의열단`, `한인 애국단`, `조선 혁명군`, `한국 독립군`, `조선 의용대`, `한국광복군`],
+        flow: `1930년대는 의열 투쟁 단체(의열단 vs 한인 애국단)와 한중 연합 작전(만주 vs 중국 관내), 1940년대 건국 준비(임정 건국강령·조선 독립 동맹·조선 건국 동맹) 구분이 1급 당락을 가른다.`,
+        clues: [
+          `의열 투쟁: 의열단(1919 김원봉, 신채호 조선 혁명 선언, 김익상·나석주, 훗날 조선 의용대 창설) vs 한인 애국단(1931 김구, 이봉창·윤봉길 훙커우 공원 의거).`,
+          `한중 연합 및 관내 무장: 남만주 양세봉 조선 혁명군(영릉가·흥경성), 북만주 지청천 한국 독립군(쌍성보·대전자령). 한국광복군(1940 충칭, 지청천 총사령관, 조선 의용대 일부 합류, 대일 선전포고, 인도·미얀마 파견, OSS 국내 진공 작전).`,
+          `건국 준비와 국제 회담: 조소앙 삼균주의 건국강령(1941), 여운형 조선 건국 동맹(1944), 카이로 회담(1943, 적당한 시기 독립)→포츠담 선언(1945).`
+        ],
+        trap: `조선 의용대(김원봉, 중국 관내 최초 한인 무장 부대)와 조선 혁명군(양세봉, 남만주)을 헷갈리지 말고, 한국광복군 창설은 1940년이다. 카이로 회담(1943, 적당한 시기 독립)→포츠담 선언(1945) 순서도 체크.`,
+        sequence: [`양세봉(조선혁명군·영릉가)`, `지청천(한국독립군·쌍성보)`, `김원봉(의열단→조선의용대→광복군)`, `김구(한인애국단·윤봉길)`],
+        related: [`u13`, `u14`],
+        source: `자체 오답 노트 (기출 빈출 혼동 포인트)`
+      }
+    ];
+
+    const COMPARISONS = [
+      {
+        id: `cmp_gabo`,
+        label: `1·2차 갑오개혁 vs 을미개혁`,
+        title: `1·2차 갑오개혁과 을미개혁 핵심 구분 (1894–1896)`,
+        subtitle: `김홍집 내각 주도로 연속 추진되었으나 추진 기구·연호·제도 개혁 항목이 출제에서 자주 뒤바뀝니다.`,
+        headers: [`구분 기준`, `1차 갑오개혁 (1894)`, `2차 갑오개혁 (1894–1895)`, `을미개혁 (1895–1896)`],
+        rows: [
+          [`배경·주도`, `경복궁 점령 직후 / 군국기무처 설치`, `박영효 참여(김홍집·박영효 연립 내각)`, `삼국간섭 후 을미사변 직후`],
+          [`기년·연호`, `개국 기년 사용`, `홍범 14조 반포`, `태양력 사용, 건양 연호 제정`],
+          [`사회·신분`, `신분제·과거제 폐지, 과부 재가 허용`, `교육입국 조서, 한성사범학교 설치`, `종두법 시행, 소학교 설치, 단발령`],
+          [`행정·사법·재정`, `은본위제, 조세 금납화, 탁지아문 일원화`, `8도 → 23부 개편, 사법권 독립 재판소 설치`, `우체사 설치(단발령 반발 → 을미의병)`],
+          [`오답 포인트`, `지계·양전 사업(광무개혁)과 혼동 금지`, `홍범 14조·23부·재판소·교육입국은 2차 갑오`, `태양력·단발령·건양 연호는 을미개혁 → 아관파천 배경`]
+        ]
+      },
+      {
+        id: `cmp_treaty`,
+        label: `개항기 불평등 조약 비교`,
+        title: `강화도 조약(1876) vs 조미 수호 통상 조약(1882) vs 조일통상장정(1883)`,
+        subtitle: `최혜국 대우·관세·거중 조정·방곡령의 최초 규정 조약을 정확히 구분해야 합니다.`,
+        headers: [`조항·특징`, `강화도 조약 (1876)`, `조미 수호 통상 조약 (1882)`, `조일통상장정 (1883)`],
+        rows: [
+          [`체결 배경`, `운요호 사건(1875) 직후 일본의 강요`, `청의 알선 + 조선책략 유포 영향`, `조일무역규칙의 무관세·무제한 유출 개정`],
+          [`주권·개항`, `조선은 자주국 명시(청 간섭 배제), 부산·원산·인천 3항 개항`, `서양 국가와 맺은 최초의 근대 조약`, `일본에 최혜국 대우 인정`],
+          [`관세·무역`, `부속 조일무역규칙: 무관세·양곡 무제한 유출`, `관세 부과 규정 포함`, `관세 부과 + 방곡령(곡물 유출 금지) 규정 추가`],
+          [`특수 조항`, `해안 측량권, 영사재판권(치외법권)`, `거중 조정 + 최혜국 대우 최초 포함`, `방곡령 선포 1개월 전 사전 통보 조건`],
+          [`오답 포인트`, `최혜국 대우 조항 없음! (부록: 일본 화폐 유통)`, `최초 최혜국 대우·관세·거중 조정은 조미 조약`, `방곡령 규정은 1883년 조일통상장정`]
+        ]
+      },
+      {
+        id: `cmp_daehan`,
+        label: `독립협회 vs 대한제국`,
+        title: `독립협회(1896) vs 대한제국·광무개혁(1897–1899)`,
+        subtitle: `자유민권·의회 설립을 추구한 독립협회와 전제 황제권 강화를 지향한 대한제국은 정치 지향이 다릅니다.`,
+        headers: [`비교 항목`, `독립협회 (1896–1898)`, `대한제국·광무개혁 (1897–1899)`],
+        rows: [
+          [`핵심 인물·원칙`, `서재필 등 창립 · 자주국권·자유민권·자강개혁`, `고종 환궁(원구단 즉위) · 구본신참(옛것을 본받고 새것을 참작)`],
+          [`주요 기구·문건`, `독립신문, 독립문, 만민공동회, 관민공동회(헌의 6조)`, `연호 광무, 대한국 국제(1899) 반포, 원수부 설치`],
+          [`정치 노선`, `중추원 관제 개편(의회 설립·입헌군주제 추구)`, `전제 황제권 강화(대한국 국제에 황제 무한 군권 명시)`],
+          [`활동·성과`, `러시아 절영도 조차 요구 저지, 황국협회 방해로 해산`, `양전 사업·지계아문 지계 발급, 한성전기·서북철도·상공학교`],
+          [`오답 포인트`, `만민공동회·헌의 6조는 독립협회`, `대한국 국제는 의회 설립이 아니며, 지계 발급은 광무개혁 업적`]
+        ]
+      },
+      {
+        id: `cmp_rule`,
+        label: `일제 10·20·30년대 통치`,
+        title: `일제 1910·1920·1930~40년대 식민 통치 비교`,
+        subtitle: `3·1 운동과 대륙 침략을 분기점으로 바뀐 통치 기구, 교육·언론·경제 수탈 정책을 비교합니다.`,
+        headers: [`영역`, `1910년대 (무단 통치)`, `1920년대 (문화 통치)`, `1930–40년대 (민족 말살 통치)`],
+        rows: [
+          [`치안·통제`, `헌병 경찰 통치, 조선 태형령, 교원 제복·칼 착용`, `보통 경찰제로 전환(실제는 경찰 인원·예산 확대), 치안 유지법(1925)`, `황국 신민 서사 암송, 창씨개명, 신사 참배 강요`],
+          [`경제·수탈`, `토지 조사 사업(신고주의), 회사령 허가제`, `산미 증식 계획, 회사령 폐지(신고제 전환)`, `병참 기지화 정책, 국가 총동원법(1938), 징용·징병·공출`],
+          [`언론·교육`, `신문·집회 탄압, 1차 조선 교육령`, `동아·조선일보 창간(검열·정간), 2차 조선 교육령`, `조선어학회 사건, 한국어 교육·언론 말살`],
+          [`오답 포인트`, `태형령과 회사령 허가제는 1910년대`, `치안 유지법은 1925년, 회사령 폐지는 1920년대`, `국가 총동원법은 1938년(1920년대와 혼동 금지)`]
+        ]
+      },
+      {
+        id: `cmp_1910s`,
+        label: `1910년대 국내외 독립운동`,
+        title: `1910년대 국내 비밀결사 vs 국외 독립군 기지`,
+        subtitle: `국내 비밀결사의 정치 노선 대립(복벽주의 vs 공화정)과 만주·연해주·미주 기지를 짝지어 암기해야 합니다.`,
+        headers: [`구분`, `단체 / 기지`, `핵심 인물 · 지향 · 활동`],
+        rows: [
+          [`국내 비밀결사 ①`, `독립 의군부`, `임병찬 · 고종 밀지 · 복벽주의(군주제 복귀 지향)`],
+          [`국내 비밀결사 ②`, `대한 광복회 (1915)`, `박상진·김좌진 · 공화정 지향 · 군자금 모집 · 친일 부호 처단`],
+          [`국외: 서간도`, `삼원보 (경학사·신흥 강습소)`, `이회영·이상룡 · 신흥 강습소 → 신흥 무관 학교로 발전`],
+          [`국외: 북간도`, `서전서숙·명동학교·중광단`, `중광단 → 훗날 김좌진의 북로군정서로 발전`],
+          [`국외: 연해주·미주`, `권업회 / 대한인 국민회`, `연해주: 권업회·대한 광복군 정부(이상설·이동휘)·대한국민의회 / 미주: 대한인 국민회·대조선 국민군단(박용만)`],
+          [`오답 포인트`, `복벽 vs 공화 정반대 노선`, `독립 의군부(복벽)와 대한 광복회(공화)의 정치 노선을 절대 바꾸지 말 것`]
+        ]
+      },
+      {
+        id: `cmp_1930s`,
+        label: `1930–40년대 무장·의열`,
+        title: `1930–40년대 의열 투쟁 · 한중 연합 · 한국광복군 비교`,
+        subtitle: `인물·단체·전투 지역·활동 시기가 1급 당락을 좌우하는 최고난도 혼동 영역입니다.`,
+        headers: [`구분`, `단체 / 부대`, `핵심 인물 · 지역 · 대표 활동`],
+        rows: [
+          [`의열 투쟁 ①`, `의열단 (1919)`, `김원봉 · 신채호 「조선 혁명 선언」 · 김익상·나석주 · 훗날 조선 의용대 창설`],
+          [`의열 투쟁 ②`, `한인 애국단 (1931)`, `김구 · 이봉창·윤봉길(훙커우 공원 의거)`],
+          [`한중 연합 (남만주)`, `조선 혁명군`, `양세봉 · 남만주 · 영릉가·흥경성 전투`],
+          [`한중 연합 (북만주)`, `한국 독립군`, `지청천 · 북만주 · 쌍성보·대전자령 전투`],
+          [`중국 관내·임정`, `조선 의용대 / 한국광복군(1940)`, `조선 의용대(김원봉, 중국 관내 최초 한인 무장 부대) → 일부 광복군 합류 / 한국광복군(충칭, 지청천 총사령관, 대일 선전포고, 인도·미얀마 파견, OSS 국내 진공 작전)`],
+          [`오답 포인트`, `부대·지휘관 짝짓기 주의`, `조선 의용대(김원봉·관내)와 조선 혁명군(양세봉·남만주) 혼동 금지, 광복군 창설은 1940년`]
+        ]
+      }
+    ];
+
+    const CHRONO_DRILLS = [
+      {
+        id: `ch1`,
+        unitId: `u01`,
+        title: `흥선대원군 대외 항쟁과 개항 순서`,
+        items: [
+          `병인박해 및 병인양요 (한성근·양헌수, 1866)`,
+          `오페르트 남연군묘 도굴 사건 (1868)`,
+          `신미양요(어재연 광성보) 및 전국 척화비 건립 (1871)`,
+          `고종 친정 시작 (1873)`,
+          `운요호 사건 계기 강화도 조약 체결 (1876)`
+        ],
+        explain: `척화비는 병인양요 직후가 아니라 신미양요(1871) 직후 전국에 세워졌습니다.`
+      },
+      {
+        id: `ch2`,
+        unitId: `u05`,
+        title: `동학 농민 운동(1894) 전개 순서`,
+        items: [
+          `고부 농민 봉기 (사발통문, 조병갑 수탈)`,
+          `백산 1차 봉기 (전봉준·손화중·김개남)`,
+          `황토현·황룡촌 전투 승리 및 전주성 점령`,
+          `전주 화약 체결 및 집강소 설치 (폐정 개혁안 12개조)`,
+          `일본의 경복궁 점령 및 2차 봉기(공주 우금치 전투)`
+        ],
+        explain: `집강소는 전주 화약 체결 이후 전라도 53개 군에 설치되었으며, 이후 일본의 경복궁 점령에 맞서 2차 봉기가 일어났습니다.`
+      },
+      {
+        id: `ch3`,
+        unitId: `u06`,
+        title: `갑오개혁~아관파천 개혁·정변 순서`,
+        items: [
+          `1차 갑오개혁 (군국기무처, 신분제·과거제 폐지)`,
+          `2차 갑오개혁 (홍범 14조, 23부, 재판소, 교육입국 조서)`,
+          `삼국간섭 및 을미사변 발생 (1895)`,
+          `을미개혁 (태양력, 건양 연호, 단발령 → 을미의병)`,
+          `아관파천 단행 (1896)`
+        ],
+        explain: `홍범 14조·재판소는 2차 갑오개혁, 태양력·단발령·건양 연호는 을미개혁이며, 단발령과 을미사변이 아관파천의 배경입니다.`
+      },
+      {
+        id: `ch4`,
+        unitId: `u08`,
+        title: `일제의 단계적 국권 피탈 순서 (1904–1910)`,
+        items: [
+          `한일 의정서 체결 (1904.2, 군사 요지 사용)`,
+          `제1차 한일 협약 (1904.8, 고문 정치: 메가타·스티븐스)`,
+          `을사늑약 체결 (1905.11, 외교권 박탈·통감부 설치)`,
+          `헤이그 특사·고종 퇴위·정미7조약·군대 해산 (1907)`,
+          `기유각서(사법권 박탈) 및 간도 협약 (1909)`,
+          `한일 병합 조약 강제 체결 (1910.8)`
+        ],
+        explain: `고문 정치(1904) → 외교권 박탈·통감부(1905) → 차관 정치·군대 해산(1907) → 사법권 박탈·간도 협약(1909) → 병합(1910) 순입니다.`
+      },
+      {
+        id: `ch5`,
+        unitId: `u14`,
+        title: `1920년대 무장 독립투쟁 연표 (봉오동~3부 통합)`,
+        items: [
+          `봉오동 전투 승리 (1920.6, 홍범도 대한독립군)`,
+          `청산리 대첩 승리 (1920.10, 김좌진·홍범도 연합)`,
+          `간도 참변 및 밀산부 집결(대한독립군단)`,
+          `자유시 참변 발생 (1921.6)`,
+          `3부 성립 (참의부·정의부·신민부)`,
+          `일제·만주 군벌 미쓰야 협정 (1925) → 국민부·혁신의회 통합`
+        ],
+        explain: `홍범도의 봉오동 전투가 청산리 대첩보다 앞서고, 자유시 참변은 간도 참변 이후, 미쓰야 협정(1925)은 3부 성립 이후 통합 이전입니다.`
+      },
+      {
+        id: `ch6`,
+        unitId: `u15`,
+        title: `1920년대 국내 사회·민족 운동 흐름`,
+        items: [
+          `물산 장려 운동 및 민립 대학 설립 운동 (1920년대 초)`,
+          `진주 백정 형평 운동 / 조선형평사 (1923)`,
+          `순종 인산일 계기 6·10 만세 운동 (1926)`,
+          `비타협적 민족주의·사회주의 연합 신간회 창립 (1927)`,
+          `원산 총파업 및 광주 학생 항일 운동 (1929)`
+        ],
+        explain: `신간회 결성(1927)은 6·10 만세 운동(1926) 이후이자, 광주 학생 항일 운동(1929)보다 먼저입니다.`
+      }
+    ];
+
+    const TRAP_QUIZZES = [
+      {
+        id: `q01`,
+        unitId: `u01`,
+        topic: `단원 01 · 흥선대원군`,
+        statement: `흥선대원군은 병인양요(1866) 직후 통상 수교 거부 의지를 알리기 위해 전국에 척화비를 세웠다.`,
+        answer: false,
+        explanation: `오답 함정(X): 척화비는 병인양요 직후가 아니라 신미양요(1871) 직후 건립되었습니다.`
+      },
+      {
+        id: `q02`,
+        unitId: `u02`,
+        topic: `단원 02 · 불평등 조약`,
+        statement: `강화도 조약(1876)에는 치외법권과 해안 측량권은 포함되었으나 최혜국 대우 조항은 없었다.`,
+        answer: true,
+        explanation: `정답(O): 강화도 조약에는 최혜국 대우가 없었으며, 최혜국 대우는 조미 수호 통상 조약(1882)에서 처음 포함되었습니다.`
+      },
+      {
+        id: `q03`,
+        unitId: `u04`,
+        topic: `단원 04 · 갑신정변`,
+        statement: `갑신정변(1884)의 14개조 정강에는 농민의 요구를 반영한 토지 균등 분배 조항이 포함되어 있었다.`,
+        answer: false,
+        explanation: `오답 함정(X): 갑신정변 정강에는 지조법 개혁은 있었으나 토지 균등 분배 요구는 없었습니다. 토지 평균 분작 요구는 동학 농민 운동 폐정 개혁안입니다.`
+      },
+      {
+        id: `q04`,
+        unitId: `u06`,
+        topic: `단원 06 · 갑오·을미개혁`,
+        statement: `홍범 14조 반포, 23부 행정 개편, 재판소 설치, 교육입국 조서는 모두 2차 갑오개혁의 내용이다.`,
+        answer: true,
+        explanation: `정답(O): 2차 갑오개혁(홍범 14조·23부·재판소·교육입국 조서)과 을미개혁(태양력·건양 연호·단발령)을 명확히 구분해야 합니다.`
+      },
+      {
+        id: `q05`,
+        unitId: `u07`,
+        topic: `단원 07 · 대한제국`,
+        statement: `대한제국에서 1899년 반포한 대한국 국제는 의회 설립과 입헌군주제를 지향하는 헌법이었다.`,
+        answer: false,
+        explanation: `오답 함정(X): 대한국 국제는 의회 설립·입헌군주제가 아니라 전제 황제권을 규정한 문서입니다. 의회 설립을 추구한 것은 독립협회입니다.`
+      },
+      {
+        id: `q06`,
+        unitId: `u07`,
+        topic: `단원 07 · 광무개혁`,
+        statement: `양전 사업과 지계아문을 통한 지계 발급은 갑오개혁이 아니라 대한제국 광무개혁의 업적이다.`,
+        answer: true,
+        explanation: `정답(O): 지계 발급과 양전 사업은 구본신참 원칙을 내세운 대한제국 광무개혁의 대표적 근대화 사업입니다.`
+      },
+      {
+        id: `q07`,
+        unitId: `u09`,
+        topic: `단원 09 · 항일 의병과 신민회`,
+        statement: `최초의 평민 의병장 신돌석은 정미의병(1907) 시기 13도 창의군을 이끌고 서울 진공 작전을 전개했다.`,
+        answer: false,
+        explanation: `오답 함정(X): 신돌석은 을사의병(1905) 시기부터 활약한 평민 의병장이며, 정미의병 13도 창의군 서울 진공 작전의 총대장·군사장은 이인영·허위입니다.`
+      },
+      {
+        id: `q08`,
+        unitId: `u10`,
+        topic: `단원 10 · 국채보상운동`,
+        statement: `1907년 대구에서 시작된 국채보상운동은 대한매일신보 등 언론의 적극적인 지원을 받았다.`,
+        answer: true,
+        explanation: `정답(O): 국채보상운동은 1907년 서상돈·김광제가 시작해 대한매일신보의 지원을 받았습니다(1920년대 물산장려운동과 구분).`
+      },
+      {
+        id: `q09`,
+        unitId: `u12`,
+        topic: `단원 12 · 1910년대 비밀결사`,
+        statement: `임병찬이 조직한 독립 의군부는 공화정을 지향하였고, 박상진의 대한 광복회는 고종 복위를 내세웠다.`,
+        answer: false,
+        explanation: `오답 함정(X): 정반대입니다. 독립 의군부(임병찬)는 군주제 복귀(복벽주의), 대한 광복회(박상진·김좌진)는 공화정을 지향했습니다.`
+      },
+      {
+        id: `q10`,
+        unitId: `u14`,
+        topic: `단원 14 · 1920년대 독립군`,
+        statement: `1920년 홍범도의 봉오동 전투가 김좌진·홍범도 연합의 청산리 대첩보다 먼저 일어났다.`,
+        answer: true,
+        explanation: `정답(O): 봉오동 전투(1920.6) → 훈춘 사건 조작 → 청산리 대첩(1920.10) → 간도 참변 → 자유시 참변(1921.6) 순서입니다.`
+      },
+      {
+        id: `q11`,
+        unitId: `u15`,
+        topic: `단원 15 · 신간회와 광주 학생 운동`,
+        statement: `신간회 결성(1927)은 6·10 만세 운동(1926) 이후이며, 광주 학생 항일 운동(1929)보다 먼저이다.`,
+        answer: true,
+        explanation: `정답(O): 정우회 선언(1926)과 6·10 만세 운동 이후 1927년 신간회가 출범했고, 1929년 광주 학생 항일 운동에 진상 조사단을 파견했습니다.`
+      },
+      {
+        id: `q12`,
+        unitId: `u16`,
+        topic: `단원 16 · 1930~40년대 무장 투쟁`,
+        statement: `조선 의용대는 남만주에서 양세봉이 지휘하며 영릉가·흥경성 전투에서 활약한 부대이다.`,
+        answer: false,
+        explanation: `오답 함정(X): 남만주에서 양세봉이 이끈 부대는 조선 혁명군(영릉가·흥경성)입니다. 조선 의용대는 김원봉이 중국 관내에서 창설한 최초 한인 무장 부대입니다.`
+      }
+    ];
+
+    let appState = {
+      activeUnitId: `u01`,
+      eraFilter: `all`,
+      searchQuery: ``,
+      completedUnits: [],
+      trapReviewed: [],
+      activeMatrixId: `cmp_gabo`,
+      chronoIndex: 0,
+      chronoOrders: {},
+      chronoSolved: {},
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    function createInitialOrders() {
+      const orders = {};
+      CHRONO_DRILLS.forEach(function (drill) {
+        const indices = drill.items.map(function (_, idx) { return idx; });
+        orders[drill.id] = deterministicShuffle(indices, drill.id);
+      });
+      return orders;
+    }
+
+    function deterministicShuffle(arr, seedStr) {
+      const copy = arr.slice();
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        seed = (seed * 31 + seedStr.charCodeAt(i)) % 997;
+      }
+      for (let i = copy.length - 1; i > 0; i--) {
+        seed = (seed * 73 + 17) % 997;
+        const j = seed % (i + 1);
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      const isAlreadySorted = copy.every(function (v, idx) { return v === idx; });
+      if (isAlreadySorted && copy.length > 1) {
+        const tmp = copy[0];
+        copy[0] = copy[1];
+        copy[1] = tmp;
+      }
+      return copy;
+    }
+
+    function randomShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      const isAlreadySorted = copy.every(function (v, idx) { return v === idx; });
+      if (isAlreadySorted && copy.length > 1) {
+        const tmp = copy[0];
+        copy[0] = copy[1];
+        copy[1] = tmp;
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState(statusMsg) {
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl && statusMsg) {
+        statusEl.textContent = statusMsg;
+      }
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeUnitId: appState.activeUnitId,
+            eraFilter: appState.eraFilter,
+            searchQuery: appState.searchQuery,
+            completedUnits: appState.completedUnits,
+            trapReviewed: appState.trapReviewed,
+            activeMatrixId: appState.activeMatrixId,
+            chronoIndex: appState.chronoIndex,
+            chronoOrders: appState.chronoOrders,
+            chronoSolved: appState.chronoSolved,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers
+          });
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `저장 지연됨`;
+      }
+    }
+
+    function getFilteredUnits() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return UNITS.filter(function (u) {
+        if (appState.eraFilter === `uncompleted`) {
+          if (appState.completedUnits.indexOf(u.id) !== -1) return false;
+        } else if (appState.eraFilter !== `all` && u.era !== appState.eraFilter) {
+          return false;
+        }
+        if (!q) return true;
+        const haystack = [
+          u.title,
+          u.years,
+          u.eraLabel,
+          u.flow,
+          u.trap,
+          u.keywords.join(` `),
+          u.clues.join(` `),
+          u.sequence.join(` `)
+        ].join(` `).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
+
+    function renderKpis() {
+      const doneCount = appState.completedUnits.length;
+      const trapCount = appState.trapReviewed.length;
+      const chronoOk = Object.keys(appState.chronoSolved).filter(function (k) { return appState.chronoSolved[k] === true; }).length;
+      const quizOk = TRAP_QUIZZES.filter(function (q) { return appState.quizAnswers[q.id] === q.answer; }).length;
+      const totalDrillOk = chronoOk + quizOk;
+      const totalDrillAll = CHRONO_DRILLS.length + TRAP_QUIZZES.length;
+
+      const elDone = document.getElementById(`kpi-completed`);
+      const elDoneNote = document.getElementById(`kpi-completed-note`);
+      const barDone = document.getElementById(`bar-completed`);
+      if (elDone) elDone.textContent = doneCount + ` / ` + UNITS.length;
+      if (barDone) barDone.style.width = Math.round((doneCount / UNITS.length) * 100) + `%`;
+      if (elDoneNote) {
+        elDoneNote.textContent = doneCount === 0
+          ? `첫 단원을 선택해 학습을 시작하세요`
+          : doneCount === UNITS.length
+            ? `전 단원 학습 완료!`
+            : `남은 단원 ` + (UNITS.length - doneCount) + `개`;
+      }
+
+      const elTrap = document.getElementById(`kpi-traps`);
+      const elTrapNote = document.getElementById(`kpi-traps-note`);
+      const barTrap = document.getElementById(`bar-traps`);
+      if (elTrap) elTrap.textContent = trapCount + ` / ` + UNITS.length;
+      if (barTrap) barTrap.style.width = Math.round((trapCount / UNITS.length) * 100) + `%`;
+      if (elTrapNote) {
+        elTrapNote.textContent = trapCount === UNITS.length
+          ? `모든 오답 함정 확인 완료`
+          : `기출 빈출 혼동 포인트 확인`;
+      }
+
+      const elDrill = document.getElementById(`kpi-drill`);
+      const elDrillNote = document.getElementById(`kpi-drill-note`);
+      const barDrill = document.getElementById(`bar-drill`);
+      if (elDrill) elDrill.textContent = totalDrillOk + ` / ` + totalDrillAll;
+      if (barDrill) barDrill.style.width = Math.round((totalDrillOk / totalDrillAll) * 100) + `%`;
+      if (elDrillNote) {
+        elDrillNote.textContent = `연표 배열 ` + chronoOk + `/` + CHRONO_DRILLS.length + ` · 오답 OX ` + quizOk + `/` + TRAP_QUIZZES.length;
+      }
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById(`timeline-nodes`);
+      if (!container) return;
+      const filteredIds = getFilteredUnits().map(function (u) { return u.id; });
+      container.innerHTML = UNITS.map(function (u) {
+        const isActive = u.id === appState.activeUnitId;
+        const isDone = appState.completedUnits.indexOf(u.id) !== -1;
+        const isDimmed = filteredIds.indexOf(u.id) === -1;
+        const classes = [
+          `timeline-node`,
+          isActive ? `is-active` : ``,
+          isDone ? `is-done` : ``,
+          isDimmed ? `is-dimmed` : ``
+        ].filter(Boolean).join(` `);
+        return `<button type="button" class="${classes}" onclick="selectUnit('${u.id}')" title="${escapeHtml(u.title)}" aria-label="${escapeHtml(u.num + ' ' + u.title)}">
+          <span class="timeline-node-bar bar-${u.era}"></span>
+          <span class="timeline-node-num">${u.num}</span>
+          <span class="timeline-node-yr">${escapeHtml(u.shortYear)}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderFilterBar() {
+      const chips = document.querySelectorAll(`#era-filters .chip-btn`);
+      chips.forEach(function (btn) {
+        const f = btn.getAttribute(`data-filter`);
+        btn.classList.remove(`is-selected`, `is-trap-selected`);
+        if (f === appState.eraFilter) {
+          btn.classList.add(f === `colonial_late` ? `is-trap-selected` : `is-selected`);
+        }
+      });
+      const input = document.getElementById(`search-input`);
+      if (input && input.value !== appState.searchQuery) {
+        input.value = appState.searchQuery;
+      }
+      const filtered = getFilteredUnits();
+      const countEl = document.getElementById(`filter-count`);
+      if (countEl) {
+        countEl.textContent = filtered.length === UNITS.length
+          ? `전체 16개 단원 표시 중`
+          : `검색·필터 결과 ${filtered.length}개 단원`;
+      }
+    }
+
+    function renderUnitList() {
+      const listEl = document.getElementById(`unit-list`);
+      if (!listEl) return;
+      const filtered = getFilteredUnits();
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">
+          <strong>일치하는 단원이 없습니다.</strong>
+          <span>검색어나 시기 필터 조건을 넓혀 보세요.</span>
+          <button type="button" class="btn btn-primary" onclick="clearFilters()">필터 초기화</button>
+        </div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(function (u) {
+        const isActive = u.id === appState.activeUnitId;
+        const isDone = appState.completedUnits.indexOf(u.id) !== -1;
+        const trapBadge = u.isTrapPriority ? `<span class="badge-trap">오답주의</span>` : ``;
+        const doneBadge = isDone ? `<span class="badge-done">완료</span>` : ``;
+        const kwHtml = u.keywords.slice(0, 3).map(function (kw) {
+          return `<span class="kw-mini">${escapeHtml(kw)}</span>`;
+        }).join(``);
+        return `<button type="button" class="unit-item ${isActive ? 'is-active' : ''}" role="option" aria-selected="${isActive ? 'true' : 'false'}" onclick="selectUnit('${u.id}')">
+          <div class="unit-item-top">
+            <div class="unit-item-meta">
+              <span class="index-num">${u.num}</span>
+              <span class="unit-year">${escapeHtml(u.years)}</span>
+            </div>
+            <div class="unit-item-badges">${trapBadge}${doneBadge}</div>
+          </div>
+          <div class="unit-item-title">${escapeHtml(u.title)}</div>
+          <div class="unit-item-keywords">${kwHtml}</div>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderDetailPanel() {
+      const panel = document.getElementById(`detail-panel`);
+      if (!panel) return;
+      const idx = UNITS.findIndex(function (u) { return u.id === appState.activeUnitId; });
+      const u = idx !== -1 ? UNITS[idx] : UNITS[0];
+      const isDone = appState.completedUnits.indexOf(u.id) !== -1;
+      const isTrapDone = appState.trapReviewed.indexOf(u.id) !== -1;
+      const prevUnit = idx > 0 ? UNITS[idx - 1] : null;
+      const nextUnit = idx < UNITS.length - 1 ? UNITS[idx + 1] : null;
+
+      const keywordsHtml = u.keywords.map(function (kw) {
+        return `<button type="button" class="kw-tag" onclick="searchKeyword('${escapeHtml(kw)}')" title="이 키워드로 전체 단원 검색">${escapeHtml(kw)}</button>`;
+      }).join(``);
+
+      const cluesHtml = u.clues.map(function (c) {
+        return `<li>${escapeHtml(c)}</li>`;
+      }).join(``);
+
+      const seqHtml = u.sequence.map(function (step, i) {
+        const arrow = i < u.sequence.length - 1 ? `<span class="seq-arrow" aria-hidden="true">→</span>` : ``;
+        return `<span class="seq-step"><span class="seq-step-idx">0${i + 1}</span>${escapeHtml(step)}</span>${arrow}`;
+      }).join(``);
+
+      const relatedHtml = u.related.map(function (rid) {
+        const ru = UNITS.find(function (item) { return item.id === rid; });
+        if (!ru) return ``;
+        return `<button type="button" class="btn btn-sm" onclick="selectUnit('${ru.id}')">${ru.num} · ${escapeHtml(ru.title)}</button>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="detail-header">
+          <div class="detail-top-row">
+            <div class="detail-era-group">
+              <span class="dossier-pill">UNIT ${u.num}</span>
+              <span class="era-tag">${escapeHtml(u.eraLabel)} · ${escapeHtml(u.years)}</span>
+              ${u.isTrapPriority ? `<span class="badge-trap">기출오답 집중</span>` : ``}
+            </div>
+            <div class="detail-nav-btns">
+              <button type="button" class="btn btn-sm" ${prevUnit ? `onclick="selectUnit('${prevUnit.id}')"` : `disabled`}>이전 단원</button>
+              <button type="button" class="btn btn-sm" ${nextUnit ? `onclick="selectUnit('${nextUnit.id}')"` : `disabled`}>다음 단원</button>
+            </div>
+          </div>
+          <h2 class="detail-title">${escapeHtml(u.title)}</h2>
+          <div class="keyword-row">${keywordsHtml}</div>
+          <div class="detail-actions">
+            <button type="button" class="btn ${isDone ? 'btn-success' : 'btn-primary'}" onclick="toggleUnitComplete('${u.id}')">
+              ${isDone ? '✓ 단원 학습 완료됨 (클릭 시 해제)' : '단원 학습 완료 표시'}
+            </button>
+            <button type="button" class="btn ${isTrapDone ? 'btn-success' : ''}" onclick="toggleTrapReviewed('${u.id}')">
+              ${isTrapDone ? '✓ 오답 함정 숙지됨' : '오답 함정 확인 체크'}
+            </button>
+          </div>
+        </div>
+
+        <div class="dossier-block">
+          <div class="block-label"><span class="block-num">01</span>핵심 흐름</div>
+          <p class="block-text">${escapeHtml(u.flow)}</p>
+        </div>
+
+        <div class="dossier-block">
+          <div class="block-label"><span class="block-num">02</span>사료 단서 및 핵심 정리</div>
+          <ul class="clue-list">${cluesHtml}</ul>
+        </div>
+
+        <div class="trap-callout">
+          <div class="trap-header">
+            <span class="trap-title">03 · 기출 오답 함정 주의</span>
+            <span class="dossier-meta-ko">${isTrapDone ? '숙지 확인 완료' : '미확인 포인트'}</span>
+          </div>
+          <p class="block-text">${escapeHtml(u.trap)}</p>
+        </div>
+
+        <div class="dossier-block">
+          <div class="block-label"><span class="block-num">04</span>순서·비교 맥락</div>
+          <div class="sequence-flow">${seqHtml}</div>
+        </div>
+
+        <div class="related-box">
+          <span class="field-label">연계 단원 바로가기 · 출처: ${escapeHtml(u.source)}</span>
+          <div class="related-links">${relatedHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderMatrix() {
+      const tabsEl = document.getElementById(`matrix-tabs`);
+      const headEl = document.getElementById(`matrix-header`);
+      const tableEl = document.getElementById(`matrix-table`);
+      if (!tabsEl || !headEl || !tableEl) return;
+
+      tabsEl.innerHTML = COMPARISONS.map(function (c) {
+        const isSel = c.id === appState.activeMatrixId;
+        return `<button type="button" class="chip-btn ${isSel ? 'is-selected' : ''}" onclick="selectMatrix('${c.id}')">${escapeHtml(c.label)}</button>`;
+      }).join(``);
+
+      const cmp = COMPARISONS.find(function (c) { return c.id === appState.activeMatrixId; }) || COMPARISONS[0];
+      headEl.innerHTML = `
+        <h3 class="section-heading">${escapeHtml(cmp.title)}</h3>
+        <p class="section-sub">${escapeHtml(cmp.subtitle)}</p>
+      `;
+
+      const theadHtml = `<thead><tr>${cmp.headers.map(function (h) {
+        return `<th scope="col">${escapeHtml(h)}</th>`;
+      }).join(``)}</tr></thead>`;
+
+      const tbodyHtml = `<tbody>${cmp.rows.map(function (row, idx) {
+        const isTrapRow = idx === cmp.rows.length - 1;
+        return `<tr class="${isTrapRow ? 'trap-row' : ''}">${row.map(function (cell) {
+          return `<td>${escapeHtml(cell)}</td>`;
+        }).join(``)}</tr>`;
+      }).join(``)}</tbody>`;
+
+      tableEl.innerHTML = theadHtml + tbodyHtml;
+    }
+
+    function renderChronoDrill() {
+      const drill = CHRONO_DRILLS[appState.chronoIndex] || CHRONO_DRILLS[0];
+      const counterEl = document.getElementById(`chrono-counter`);
+      const promptEl = document.getElementById(`chrono-prompt`);
+      const listEl = document.getElementById(`chrono-list`);
+      const fbEl = document.getElementById(`chrono-feedback`);
+      if (!counterEl || !promptEl || !listEl || !fbEl) return;
+
+      counterEl.textContent = (appState.chronoIndex + 1) + ` / ` + CHRONO_DRILLS.length;
+      promptEl.textContent = drill.title + ` — 위/아래 버튼으로 이른 사건부터 순서대로 배열하세요.`;
+
+      if (!appState.chronoOrders[drill.id]) {
+        appState.chronoOrders[drill.id] = deterministicShuffle(
+          drill.items.map(function (_, i) { return i; }),
+          drill.id
+        );
+      }
+      const order = appState.chronoOrders[drill.id];
+      const solvedState = appState.chronoSolved[drill.id];
+
+      listEl.innerHTML = order.map(function (origIdx, pos) {
+        let rowClass = `order-row`;
+        if (solvedState === true) {
+          rowClass += ` is-correct`;
+        } else if (solvedState === false) {
+          rowClass += origIdx === pos ? ` is-correct` : ` is-wrong`;
+        }
+        return `<div class="${rowClass}">
+          <div class="order-row-left">
+            <span class="order-slot">${pos + 1}위</span>
+            <span>${escapeHtml(drill.items[origIdx])}</span>
+          </div>
+          <div class="order-btns">
+            <button type="button" class="btn btn-sm" ${pos === 0 ? 'disabled' : ''} onclick="moveChronoItem(${pos}, -1)" aria-label="위로 이동">▲</button>
+            <button type="button" class="btn btn-sm" ${pos === order.length - 1 ? 'disabled' : ''} onclick="moveChronoItem(${pos}, 1)" aria-label="아래로 이동">▼</button>
+          </div>
+        </div>`;
+      }).join(``);
+
+      if (solvedState === true) {
+        fbEl.innerHTML = `<div class="feedback-box feedback-ok">
+          <strong>정확한 시대순 배열입니다!</strong>
+          <span>${escapeHtml(drill.explain)}</span>
+          <div><button type="button" class="btn btn-sm" onclick="selectUnit('${drill.unitId}', true)">관련 단원(${drill.unitId.replace('u', '')}번) 복습</button></div>
+        </div>`;
+      } else if (solvedState === false) {
+        fbEl.innerHTML = `<div class="feedback-box feedback-err">
+          <strong>순서가 어긋난 항목이 있습니다.</strong>
+          <span>초록색 항목은 제자리에 있고, 붉은색 항목의 순서를 다시 조정해 보세요. (${escapeHtml(drill.explain)})</span>
+        </div>`;
+      } else {
+        fbEl.innerHTML = ``;
+      }
+    }
+
+    function renderQuizDrill() {
+      const q = TRAP_QUIZZES[appState.quizIndex] || TRAP_QUIZZES[0];
+      const counterEl = document.getElementById(`quiz-counter`);
+      const tagEl = document.getElementById(`quiz-topic-tag`);
+      const statusEl = document.getElementById(`quiz-status-badge`);
+      const qEl = document.getElementById(`quiz-question`);
+      const btnO = document.getElementById(`quiz-btn-o`);
+      const btnX = document.getElementById(`quiz-btn-x`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      if (!counterEl || !tagEl || !statusEl || !qEl || !btnO || !btnX || !fbEl) return;
+
+      counterEl.textContent = (appState.quizIndex + 1) + ` / ` + TRAP_QUIZZES.length;
+      tagEl.textContent = q.topic;
+      qEl.textContent = q.statement;
+
+      const userAns = appState.quizAnswers[q.id];
+      btnO.classList.remove(`is-correct`, `is-wrong`);
+      btnX.classList.remove(`is-correct`, `is-wrong`);
+
+      if (typeof userAns === `boolean`) {
+        const isCorrect = userAns === q.answer;
+        statusEl.textContent = isCorrect ? `정답 확인됨` : `오답 재확인 필요`;
+        if (userAns === true) {
+          btnO.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+        } else {
+          btnX.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+        }
+        fbEl.innerHTML = `<div class="feedback-box ${isCorrect ? 'feedback-ok' : 'feedback-err'}">
+          <strong>${isCorrect ? '정확히 짚어냈습니다!' : '출제자의 오답 함정에 주의하세요.'}</strong>
+          <span>${escapeHtml(q.explanation)}</span>
+          <div><button type="button" class="btn btn-sm" onclick="selectUnit('${q.unitId}', true)">해당 단원(${q.unitId.replace('u', '')}번) 상세 보기</button></div>
+        </div>`;
+      } else {
+        statusEl.textContent = `미응답`;
+        fbEl.innerHTML = ``;
+      }
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderTimeline();
+      renderFilterBar();
+      renderUnitList();
+      renderDetailPanel();
+      renderMatrix();
+      renderChronoDrill();
+      renderQuizDrill();
+    }
+
+    /* Hoisted event handlers */
+    function selectUnit(unitId, shouldScroll) {
+      appState.activeUnitId = unitId;
+      renderTimeline();
+      renderUnitList();
+      renderDetailPanel();
+      persistState(`선택한 단원이 저장되었습니다`);
+      if (shouldScroll) {
+        const detailEl = document.getElementById(`detail-panel`);
+        if (detailEl) detailEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function setEraFilter(filterVal) {
+      appState.eraFilter = filterVal;
+      const filtered = getFilteredUnits();
+      if (filtered.length > 0 && !filtered.some(function (u) { return u.id === appState.activeUnitId; })) {
+        appState.activeUnitId = filtered[0].id;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      const filtered = getFilteredUnits();
+      if (filtered.length > 0 && !filtered.some(function (u) { return u.id === appState.activeUnitId; })) {
+        appState.activeUnitId = filtered[0].id;
+      }
+      renderTimeline();
+      renderFilterBar();
+      renderUnitList();
+      renderDetailPanel();
+    }
+
+    function searchKeyword(kw) {
+      appState.eraFilter = `all`;
+      appState.searchQuery = kw;
+      const filtered = getFilteredUnits();
+      if (filtered.length > 0 && !filtered.some(function (u) { return u.id === appState.activeUnitId; })) {
+        appState.activeUnitId = filtered[0].id;
+      }
+      renderAll();
+    }
+
+    function clearFilters() {
+      appState.eraFilter = `all`;
+      appState.searchQuery = ``;
+      renderAll();
+      persistState();
+    }
+
+    function toggleUnitComplete(unitId) {
+      const idx = appState.completedUnits.indexOf(unitId);
+      if (idx === -1) {
+        appState.completedUnits.push(unitId);
+      } else {
+        appState.completedUnits.splice(idx, 1);
+      }
+      renderKpis();
+      renderTimeline();
+      renderUnitList();
+      renderDetailPanel();
+      persistState(`학습 진도가 저장되었습니다`);
+    }
+
+    function toggleTrapReviewed(unitId) {
+      const idx = appState.trapReviewed.indexOf(unitId);
+      if (idx === -1) {
+        appState.trapReviewed.push(unitId);
+      } else {
+        appState.trapReviewed.splice(idx, 1);
+      }
+      renderKpis();
+      renderDetailPanel();
+      persistState(`오답 점검 상태가 저장되었습니다`);
+    }
+
+    function selectMatrix(matrixId) {
+      appState.activeMatrixId = matrixId;
+      renderMatrix();
+      persistState();
+    }
+
+    function moveChronoItem(pos, delta) {
+      const drill = CHRONO_DRILLS[appState.chronoIndex];
+      if (!drill) return;
+      const order = appState.chronoOrders[drill.id];
+      const target = pos + delta;
+      if (!order || target < 0 || target >= order.length) return;
+      const tmp = order[pos];
+      order[pos] = order[target];
+      order[target] = tmp;
+      delete appState.chronoSolved[drill.id];
+      renderChronoDrill();
+      renderKpis();
+    }
+
+    function checkChronoOrder() {
+      const drill = CHRONO_DRILLS[appState.chronoIndex];
+      if (!drill) return;
+      const order = appState.chronoOrders[drill.id] || [];
+      const ok = order.every(function (v, idx) { return v === idx; });
+      appState.chronoSolved[drill.id] = ok;
+      renderChronoDrill();
+      renderKpis();
+      persistState(ok ? `연표 배열 정답이 저장되었습니다` : `연표 점검 결과가 저장되었습니다`);
+    }
+
+    function shuffleCurrentChrono() {
+      const drill = CHRONO_DRILLS[appState.chronoIndex];
+      if (!drill) return;
+      appState.chronoOrders[drill.id] = randomShuffle(drill.items.map(function (_, i) { return i; }));
+      delete appState.chronoSolved[drill.id];
+      renderChronoDrill();
+      renderKpis();
+      persistState();
+    }
+
+    function prevChrono() {
+      appState.chronoIndex = (appState.chronoIndex - 1 + CHRONO_DRILLS.length) % CHRONO_DRILLS.length;
+      renderChronoDrill();
+      persistState();
+    }
+
+    function nextChrono() {
+      appState.chronoIndex = (appState.chronoIndex + 1) % CHRONO_DRILLS.length;
+      renderChronoDrill();
+      persistState();
+    }
+
+    function answerQuiz(choice) {
+      const q = TRAP_QUIZZES[appState.quizIndex];
+      if (!q) return;
+      appState.quizAnswers[q.id] = choice;
+      renderQuizDrill();
+      renderKpis();
+      persistState(`퀴즈 응답이 저장되었습니다`);
+    }
+
+    function prevQuiz() {
+      appState.quizIndex = (appState.quizIndex - 1 + TRAP_QUIZZES.length) % TRAP_QUIZZES.length;
+      renderQuizDrill();
+      persistState();
+    }
+
+    function nextQuiz() {
+      appState.quizIndex = (appState.quizIndex + 1) % TRAP_QUIZZES.length;
+      renderQuizDrill();
+      persistState();
+    }
+
+    function exportProgress() {
+      const lines = [`번호,단원명,시기,학습완료,오답함정확인`];
+      UNITS.forEach(function (u) {
+        const done = appState.completedUnits.indexOf(u.id) !== -1 ? `완료` : `미완료`;
+        const trap = appState.trapReviewed.indexOf(u.id) !== -1 ? `확인` : `미확인`;
+        const safeTitle = `"` + u.title.replace(/"/g, `""`) + `"`;
+        lines.push([u.num, safeTitle, u.years, done, trap].join(`,`));
+      });
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `korean_history_lvl1_progress.csv`
+        });
+      }
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl) statusEl.textContent = `CSV 내보내기를 실행했습니다`;
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-armed`);
+        btn.textContent = `한 번 더 클릭하면 초기화됩니다`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-armed`);
+            btn.textContent = `진도 초기화`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-armed`);
+      btn.textContent = `진도 초기화`;
+
+      appState.completedUnits = [];
+      appState.trapReviewed = [];
+      appState.chronoOrders = createInitialOrders();
+      appState.chronoSolved = {};
+      appState.quizAnswers = {};
+      appState.activeUnitId = `u01`;
+      appState.eraFilter = `all`;
+      appState.searchQuery = ``;
+      renderAll();
+      persistState(`모든 진도와 퀴즈 기록이 초기화되었습니다`);
+    }
+
+    async function initApp() {
+      appState.chronoOrders = createInitialOrders();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeUnitId === `string`) appState.activeUnitId = saved.activeUnitId;
+            if (typeof saved.eraFilter === `string`) appState.eraFilter = saved.eraFilter;
+            if (typeof saved.searchQuery === `string`) appState.searchQuery = saved.searchQuery;
+            if (Array.isArray(saved.completedUnits)) appState.completedUnits = saved.completedUnits;
+            if (Array.isArray(saved.trapReviewed)) appState.trapReviewed = saved.trapReviewed;
+            if (typeof saved.activeMatrixId === `string`) appState.activeMatrixId = saved.activeMatrixId;
+            if (typeof saved.chronoIndex === `number`) appState.chronoIndex = saved.chronoIndex;
+            if (saved.chronoOrders && typeof saved.chronoOrders === `object`) {
+              appState.chronoOrders = Object.assign(appState.chronoOrders, saved.chronoOrders);
+            }
+            if (saved.chronoSolved && typeof saved.chronoSolved === `object`) appState.chronoSolved = saved.chronoSolved;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Fallback safely to default empty state
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

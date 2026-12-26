@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>삼국·남북국 한국사 1급 마스터 브리핑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Noto Serif KR', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans KR', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared Foundation Tokens */
+      --positive: #2b6e52;
+      --positive-container: #e8f3ee;
+      --warning: #8a5600;
+      --warning-container: #f5e6c4;
+      --error-container: #fceceb;
+      --secondary-container: #e7f0f3;
+      --secondary-border: #c8c4b8;
+      --focus: #1f4e5f;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      background: var(--background);
+      color: var(--on-surface);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.1875rem 0.5625rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.3;
+    }
+    .dossier-pill.en-pill {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .en-meta {
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 62ch;
+    }
+    .prose-lead {
+      margin: var(--space-md) 0 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    p.section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+    .figure-card .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-card .card-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .trap-tag {
+      display: inline-block;
+      background: var(--warning-container);
+      color: var(--tertiary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.125rem 0.4375rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Navigation Strip */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.375rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .nav-link.is-done {
+      border-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    /* Grid layouts */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons & Controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 0.9375rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-filter.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-check.is-completed {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section wrapper */
+    .briefing-section {
+      padding-top: var(--space-md);
+    }
+    .section-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Kingdom / Ruler List */
+    .ruler-list {
+      list-style: none;
+      margin: var(--space-sm) 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .ruler-item {
+      padding: var(--space-sm);
+      border-left: 3px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .ruler-item.is-highlighted {
+      border-left-color: var(--primary-container);
+      background: var(--warning-container);
+    }
+    .ruler-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: 2px;
+    }
+    .ruler-name {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .ruler-era {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .ruler-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .clue-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: 1px 6px;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Interactive Territory Diagram */
+    .schematic-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .schematic-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .svg-stage {
+      width: 100%;
+      min-height: 240px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      display: block;
+    }
+
+    /* Timeline Stepper */
+    .timeline-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-height: 54px;
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-pill:hover {
+      background: var(--surface-container);
+    }
+    .timeline-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .timeline-pill.is-active .tl-year {
+      color: var(--primary-container);
+    }
+    .tl-year {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .tl-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: 0.75rem 1rem;
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    table.briefing-table tbody td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    table.briefing-table tbody tr.is-spotlight {
+      background: var(--warning-container);
+    }
+
+    /* Mindmap / Balhae grid */
+    .mindmap-node {
+      border-left: 3px solid var(--secondary);
+      padding-left: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .mindmap-node:last-child { margin-bottom: 0; }
+
+    /* Monk Clue Spotter */
+    .clue-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .clue-chip {
+      min-height: 44px;
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .clue-chip:hover {
+      background: var(--surface-container);
+    }
+    .clue-chip.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Heritage & Tomb Schematics */
+    .heritage-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .heritage-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .dynasty-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .heritage-svg-box {
+      height: 110px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .heritage-svg-box svg {
+      max-height: 92px;
+      width: auto;
+    }
+
+    /* Quiz Section */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-item.is-correct {
+      border-color: var(--positive);
+    }
+    .quiz-item.is-wrong {
+      border-color: var(--error);
+    }
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .quiz-question {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .ox-btn {
+      min-width: 112px;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+    .ox-btn:hover {
+      background: var(--surface-container);
+    }
+    .ox-btn.selected-correct {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .ox-btn.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.ok {
+      background: var(--positive-container);
+      color: var(--on-surface);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback.no {
+      background: var(--error-container);
+      color: var(--on-surface);
+      border-left: 3px solid var(--error);
+    }
+
+    .domain-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .domain-stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.25em;
+    }
+
+    /* Footer */
+    .briefing-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .schematic-layout {
+        grid-template-columns: 1fr;
+      }
+      .figure-card, .aside-box, .quiz-item {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e89'/%3E%3Cpath d='M18 20h12c3.3 0 6 2.7 6 6v20c0-2.2-1.8-4-4-4H18V20zm28 0H34c-3.3 0-6 2.7-6 6v20c0-2.2 1.8-4 4-4h14V20z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="./site-bridge.js" data-era="02-three-kingdoms"></script>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER / MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill en-pill">BRIEFING</span>
+          <span class="dossier-meta en-meta">KOREAN HISTORY LV.1 · THREE KINGDOMS &amp; NORTH-SOUTH STATES</span>
+        </div>
+        <span class="dossier-meta" id="header-readiness-meta">단원 점검 0/6 · 오답 판별 0/12</span>
+      </div>
+
+      <h1 class="title">삼국·남북국 한국사 1급 마스터 브리핑</h1>
+      <p class="standfirst">왕별 업적의 선후 관계, 한강 유역의 주인 변화, 남북국 체제 비교부터 기출 빈출 오답 함정까지 — 사료 단서와 순서로 정리하는 1급 실전 전략</p>
+      <p class="prose-lead">
+        한국사능력검정시험 1급의 삼국·남북국 파트는 단순 암기량보다 <strong>비슷한 시기와 인물을 뒤섞는 선지 판별력</strong>이 당락을 가릅니다. 아래 6개 브리핑 단원은 4~10세기의 정치·대외 흐름을 순서대로 세운 뒤, 시험에서 가장 자주 출제되는 불교 승려와 유물·석탑·무덤의 오답 함정을 직접 대조·검증하도록 설계했습니다.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="card-label en-meta">01 · TIMELINE SPAN</div>
+          <div class="value">4C – 918년</div>
+          <p class="card-sub">고대 국가 성립·전성기부터 삼국 통일, 남북국, 후삼국 건국까지</p>
+        </div>
+        <div class="figure-card">
+          <div class="card-label en-meta">02 · STUDY PROGRESS</div>
+          <div class="value" id="kpi-sections-val">0 / 6 단원</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-sections-bar" style="width: 0%;"></div>
+          </div>
+          <p class="card-sub" style="margin-top: 6px;">각 단원 하단에서 학습 완료 여부를 기록합니다</p>
+        </div>
+        <div class="figure-card">
+          <div class="card-label en-meta">03 · TRAP DIAGNOSTIC</div>
+          <div class="value" id="kpi-quiz-val">0 / 12 문항</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-quiz-bar" style="width: 0%;"></div>
+          </div>
+          <p class="card-sub" id="kpi-quiz-acc" style="margin-top: 6px;">기출 오답 함정 12문항 판별 대기 중</p>
+        </div>
+      </div>
+
+      <nav class="quick-nav" aria-label="단원 바로가기">
+        <a class="nav-link" id="nav-sec-1" href="#sec-1"><span class="index-num">01</span> 삼국·가야 왕별 발전</a>
+        <a class="nav-link" id="nav-sec-2" href="#sec-2"><span class="index-num">02</span> 살수·안시성·삼국 통일</a>
+        <a class="nav-link" id="nav-sec-3" href="#sec-3"><span class="index-num">03</span> 남북국 비교·고구려 계승</a>
+        <a class="nav-link" id="nav-sec-4" href="#sec-4"><span class="index-num">04</span> 신라 말·후삼국 성립</a>
+        <a class="nav-link" id="nav-sec-5" href="#sec-5"><span class="index-num">05</span> 오답 1순위: 불교 승려</a>
+        <a class="nav-link" id="nav-sec-6" href="#sec-6"><span class="index-num">06</span> 오답 2순위: 탑·무덤·유물</a>
+        <a class="nav-link" id="nav-sec-7" href="#sec-7"><span class="index-num">07</span> 실전 O/X 판별 훈련</a>
+      </nav>
+    </header>
+
+    <!-- PART 01: THREE KINGDOMS & GAYA -->
+    <section class="briefing-section" id="sec-1">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">핵심요약 01</span>
+          <span class="dossier-meta">고구려 · 백제 · 신라 · 가야 연맹</span>
+        </div>
+        <span class="dossier-meta en-meta">4TH – 6TH CENTURY POWER SHIFT</span>
+      </div>
+      <h2 class="section-title">한강을 차지한 나라가 전성기를 열었다: 4~6세기 삼국 왕별 업적과 가야 변천</h2>
+      <p class="section-deck">4세기 백제 → 5세기 고구려 → 6세기 신라로 이어지는 한강 유역 주도권 이동을 축으로 삼국 왕의 업적을 고정합니다.</p>
+
+      <!-- Interactive Century Switcher + SVG Schematic -->
+      <div class="schematic-card">
+        <div class="control-row" role="group" aria-label="세기별 전성기 필터">
+          <button type="button" class="btn btn-filter is-active" id="century-btn-all" onclick="setCenturyFilter('all')">전체 흐름 보기</button>
+          <button type="button" class="btn btn-filter" id="century-btn-4c" onclick="setCenturyFilter('4c')">4세기 · 백제 전성기</button>
+          <button type="button" class="btn btn-filter" id="century-btn-5c" onclick="setCenturyFilter('5c')">5세기 · 고구려 전성기</button>
+          <button type="button" class="btn btn-filter" id="century-btn-6c" onclick="setCenturyFilter('6c')">6세기 · 신라 전성기 &amp; 가야</button>
+        </div>
+
+        <div class="schematic-layout">
+          <div class="svg-stage" aria-hidden="true">
+            <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background Axis -->
+              <rect x="8" y="8" width="404" height="214" rx="4" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="22" y="30" font-size="11" font-weight="700" fill="var(--on-surface-variant)">한강 유역 패권 &amp; 수도 이동 도식</text>
+
+              <!-- Time axis line -->
+              <line x1="36" y1="62" x2="384" y2="62" stroke="var(--data-context)" stroke-width="2"/>
+
+              <!-- 4C Node -->
+              <g id="svg-node-4c">
+                <circle cx="82" cy="62" r="11" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="82" y="66" text-anchor="middle" font-size="9" font-weight="700" fill="var(--surface-container-low)">4C</text>
+                <rect x="24" y="84" width="116" height="62" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
+                <text x="82" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">백제 근초고왕</text>
+                <text x="82" y="118" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">한성 중심 · 마한 통합</text>
+                <text x="82" y="133" text-anchor="middle" font-size="9.5" fill="var(--data-1)">평양성 공격 · 칠지도</text>
+              </g>
+
+              <!-- 5C Node -->
+              <g id="svg-node-5c">
+                <circle cx="210" cy="62" r="11" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="210" y="66" text-anchor="middle" font-size="9" font-weight="700" fill="var(--on-surface)">5C</text>
+                <rect x="152" y="84" width="116" height="62" rx="4" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
+                <text x="210" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">고구려 광개토·장수</text>
+                <text x="210" y="118" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">평양 천도(427)·한성 함락</text>
+                <text x="210" y="133" text-anchor="middle" font-size="9.5" fill="var(--tertiary)">호우명 그릇 · 충주고구려비</text>
+              </g>
+
+              <!-- 6C Node -->
+              <g id="svg-node-6c">
+                <circle cx="338" cy="62" r="11" fill="var(--data-3)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="338" y="66" text-anchor="middle" font-size="9" font-weight="700" fill="var(--surface-container-low)">6C</text>
+                <rect x="280" y="84" width="116" height="62" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+                <text x="338" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">신라 법흥·진흥왕</text>
+                <text x="338" y="118" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">한강 장악 · 관산성(554)</text>
+                <text x="338" y="133" text-anchor="middle" font-size="9.5" fill="var(--data-3)">적성비 · 4대 순수비</text>
+              </g>
+
+              <!-- Lower track: Baekje capital shift & Gaya shift -->
+              <rect x="24" y="160" width="182" height="48" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="34" y="178" font-size="10" font-weight="700" fill="var(--on-surface)">백제 수도 이동</text>
+              <text x="34" y="196" font-size="9.5" fill="var(--on-surface-variant)">한성(근초고) → 웅진(무령) → 사비(성왕)</text>
+
+              <rect x="214" y="160" width="182" height="48" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="224" y="178" font-size="10" font-weight="700" fill="var(--on-surface)">가야 연맹 중심 이동</text>
+              <text x="224" y="196" font-size="9.5" fill="var(--on-surface-variant)">전기 금관가야(532) → 후기 대가야(562)</text>
+            </svg>
+          </div>
+          <div id="century-insight-box">
+            <div class="index-num" id="century-insight-tag">ALL CENTURIES · 전체 맥락</div>
+            <h3 style="margin: 4px 0 8px; font-family: var(--font-headline); font-size: 1.25rem;" id="century-insight-title">세기별 전성기와 사료 단서 연결</h3>
+            <p style="margin: 0 0 10px; font-size: 0.9375rem; color: var(--on-surface-variant);" id="century-insight-body">
+              위 세기 버튼을 누르면 해당 시기의 주도 국가와 왕별 업적이 아래 카드에서 강조 표시됩니다. 1급 기출에서는 고구려 <strong>소수림왕(체제 정비)</strong>과 <strong>광개토·장수왕(전성기)</strong>, 백제 <strong>무령왕(22담로)</strong>과 <strong>성왕(22부)</strong>, 신라 <strong>법흥왕(금관가야)</strong>과 <strong>진흥왕(대가야)</strong>을 가장 자주 섞어 출제합니다.
+            </p>
+            <div class="aside-box" style="padding: 10px 14px;">
+              <div class="aside-box-title" style="margin-bottom: 2px; font-size: 0.875rem;"><span class="trap-tag">핵심 순서</span> 선후 암기 공식</div>
+              <div style="font-size: 0.8125rem; color: var(--on-surface-variant);" id="century-insight-order">
+                고국천왕(진대법) → 미천왕(낙랑 축출) → 고국원왕(전사) → 소수림왕(율령·태학·불교) → 광개토대왕(영락) → 장수왕(평양 천도 427)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Kingdom Cards always visible -->
+      <div class="card-grid-3">
+        <!-- Goguryeo -->
+        <article class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span class="index-num">KINGDOM 01</span>
+            <span class="dynasty-tag">고구려</span>
+          </div>
+          <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.25rem;">고구려 발전과 전성기</h3>
+          <ul class="ruler-list">
+            <li class="ruler-item" data-century="early">
+              <div class="ruler-head"><span class="ruler-name">태조왕 · 고국천왕</span><span class="ruler-era">초기 체제</span></div>
+              <p class="ruler-desc">태조왕(옥저 복속·계루부 왕위 세습) → 고국천왕(부자 상속·행정적 5부 개편·을파소 건의로 <strong>진대법</strong>).</p>
+            </li>
+            <li class="ruler-item" data-century="4c">
+              <div class="ruler-head"><span class="ruler-name">미천왕 · 고국원왕</span><span class="ruler-era">4세기 시련</span></div>
+              <p class="ruler-desc">미천왕(<strong>낙랑군 축출</strong>) → 고국원왕(백제 근초고왕의 평양성 침입으로 전사).</p>
+            </li>
+            <li class="ruler-item" data-century="4c">
+              <div class="ruler-head"><span class="ruler-name">소수림왕</span><span class="ruler-era">4세기 후반 정비</span></div>
+              <p class="ruler-desc"><strong>불교 공인 · 태학 설립 · 율령 반포</strong>로 중앙 집권 기반 완성.</p>
+            </li>
+            <li class="ruler-item" data-century="5c">
+              <div class="ruler-head"><span class="ruler-name">광개토대왕</span><span class="ruler-era">5세기 초 전성기</span></div>
+              <p class="ruler-desc"><strong>영락</strong> 연호, 만주 장악, 신라(내물 마립간) 침입 왜 격퇴.</p>
+              <span class="clue-badge">사료 단서: 경주 호우총 호우명 그릇</span>
+            </li>
+            <li class="ruler-item" data-century="5c">
+              <div class="ruler-head"><span class="ruler-name">장수왕</span><span class="ruler-era">5세기 남진 정책</span></div>
+              <p class="ruler-desc"><strong>평양 천도(427)</strong>, 남진 정책, 백제 한성 함락(개로왕 전사).</p>
+              <span class="clue-badge">사료 단서: 충주 고구려비(중원 고구려비)</span>
+            </li>
+          </ul>
+          <div class="aside-box" style="margin-top: var(--space-md); padding: 10px 12px;">
+            <div class="aside-box-title" style="font-size: 0.875rem;"><span class="trap-tag">오답 함정</span> 광개토 vs 소수림·장수</div>
+            <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);">율령·태학·불교는 <strong>소수림왕</strong>, 평양 천도(427)는 <strong>장수왕</strong>이다. 광개토대왕 업적으로 바꾸는 선지에 주의한다.</p>
+          </div>
+        </article>
+
+        <!-- Baekje -->
+        <article class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span class="index-num">KINGDOM 02</span>
+            <span class="dynasty-tag">백제</span>
+          </div>
+          <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.25rem;">백제 발전·중흥과 수도 변화</h3>
+          <ul class="ruler-list">
+            <li class="ruler-item" data-century="early">
+              <div class="ruler-head"><span class="ruler-name">고이왕</span><span class="ruler-era">3세기 한성</span></div>
+              <p class="ruler-desc">관등제·관복 제정, 목지국 병합으로 국가 기틀 확립.</p>
+            </li>
+            <li class="ruler-item" data-century="4c">
+              <div class="ruler-head"><span class="ruler-name">근초고왕</span><span class="ruler-era">4세기 한성 전성기</span></div>
+              <p class="ruler-desc">마한 통합, 평양성 공격(고국원왕 전사), 고흥 《서기》 편찬, 왜에 <strong>칠지도</strong> 하사. (이후 침류왕 불교 수용)</p>
+            </li>
+            <li class="ruler-item" data-century="5c">
+              <div class="ruler-head"><span class="ruler-name">개로왕 · 동성왕</span><span class="ruler-era">5세기 웅진 천도</span></div>
+              <p class="ruler-desc">개로왕 때 장수왕 침략으로 한성 함락 → 웅진 천도. 동성왕 때 신라와 혼인동맹.</p>
+            </li>
+            <li class="ruler-item" data-century="6c">
+              <div class="ruler-head"><span class="ruler-name">무령왕</span><span class="ruler-era">6세기 초 웅진 중흥</span></div>
+              <p class="ruler-desc">지방 통제를 위해 <strong>22담로</strong>에 왕족 파견, 중국 양나라와 교류.</p>
+              <span class="clue-badge">사료 단서: 무령왕릉(벽돌무덤·지석·진묘수)</span>
+            </li>
+            <li class="ruler-item" data-century="6c">
+              <div class="ruler-head"><span class="ruler-name">성왕 · 무왕</span><span class="ruler-era">6세기 사비 중흥</span></div>
+              <p class="ruler-desc">성왕: <strong>사비 천도</strong>, 국호 <strong>남부여</strong>, 중앙 <strong>22부</strong>, 나제동맹, 왜 불교 전파(노리사치계), <strong>관산성 전투(554)</strong> 전사. 무왕: <strong>익산 미륵사지 석탑</strong> 건립.</p>
+            </li>
+          </ul>
+          <div class="aside-box" style="margin-top: var(--space-md); padding: 10px 12px;">
+            <div class="aside-box-title" style="font-size: 0.875rem;"><span class="trap-tag">오답 함정</span> 22담로 vs 22부</div>
+            <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);"><strong>22담로</strong>는 지방 통제(<strong>무령왕</strong>), <strong>22부</strong>는 중앙 행정 관청(<strong>성왕</strong>)이다. 미륵사지 석탑은 무왕 때 건립.</p>
+          </div>
+        </article>
+
+        <!-- Silla & Gaya -->
+        <article class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span class="index-num">KINGDOM 03</span>
+            <span class="dynasty-tag">신라 · 가야</span>
+          </div>
+          <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.25rem;">신라 전성기와 가야 연맹 변천</h3>
+          <ul class="ruler-list">
+            <li class="ruler-item" data-century="4c">
+              <div class="ruler-head"><span class="ruler-name">내물 마립간</span><span class="ruler-era">4세기 후반</span></div>
+              <p class="ruler-desc">김씨 왕위 세습, <strong>마립간</strong> 칭호 사용, 광개토대왕에 구원 요청(왜 격퇴).</p>
+            </li>
+            <li class="ruler-item" data-century="6c">
+              <div class="ruler-head"><span class="ruler-name">지증왕</span><span class="ruler-era">6세기 초</span></div>
+              <p class="ruler-desc">국호 <strong>신라</strong>, <strong>왕</strong> 칭호 사용, 우경 보급, <strong>우산국 복속</strong>, 동시·시전 정비.</p>
+            </li>
+            <li class="ruler-item" data-century="6c">
+              <div class="ruler-head"><span class="ruler-name">법흥왕</span><span class="ruler-era">6세기 전반</span></div>
+              <p class="ruler-desc">병부 설치, 율령 반포, 이차돈 순교로 불교 공인, <strong>금관가야 병합(532)</strong>, <strong>건원</strong> 연호.</p>
+            </li>
+            <li class="ruler-item" data-century="6c">
+              <div class="ruler-head"><span class="ruler-name">진흥왕</span><span class="ruler-era">6세기 중반 전성기</span></div>
+              <p class="ruler-desc"><strong>화랑도</strong> 국가 조직화, 한강 유역 장악, <strong>대가야 병합(562)</strong>, 황룡사 창건.</p>
+              <span class="clue-badge">사료 단서: 단양 신라 적성비 · 4대 순수비(북한산·창녕·황초령·마운령)</span>
+            </li>
+            <li class="ruler-item" data-century="6c">
+              <div class="ruler-head"><span class="ruler-name">가야 연맹 변천</span><span class="ruler-era">전기 → 후기</span></div>
+              <p class="ruler-desc">전기 <strong>금관가야</strong>(김해·철 수출·법흥왕 병합) → 후기 <strong>대가야</strong>(고령·진흥왕 병합).</p>
+            </li>
+          </ul>
+          <div class="aside-box" style="margin-top: var(--space-md); padding: 10px 12px;">
+            <div class="aside-box-title" style="font-size: 0.875rem;"><span class="trap-tag">오답 함정</span> 가야 병합 왕 구분</div>
+            <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);">화백 회의·골품제는 신라 고유 제도다. <strong>금관가야 병합(532)=법흥왕</strong>, <strong>대가야 병합(562)=진흥왕</strong>을 정확히 나눈다.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-footer">
+        <span class="inline-status">단원 핵심 체크: 고구려·백제·신라·가야 왕별 순서와 사료 단서를 확인했습니다.</span>
+        <button type="button" class="btn btn-check" id="done-btn-1" onclick="toggleSectionDone(1)">이 단원 학습 완료 표시</button>
+      </div>
+    </section>
+
+    <!-- PART 02: SUI / TANG WARS & UNIFICATION -->
+    <section class="briefing-section" id="sec-2">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">핵심요약 02</span>
+          <span class="dossier-meta">살수 · 안시성 · 백제·고구려 멸망 · 나당 전쟁</span>
+        </div>
+        <span class="dossier-meta en-meta">612 – 676 UNIFICATION TIMELINE</span>
+      </div>
+      <h2 class="section-title">수·당 격퇴에서 나당 전쟁까지: 612~676년 결정적 전투와 부흥운동의 정확한 순서</h2>
+      <p class="section-deck">안시성 전투의 상대국과 고구려 멸망(668)–매소성·기벌포(675~676) 선후를 연표로 한 번에 고정합니다.</p>
+
+      <!-- Interactive 6-Stage Timeline Stepper -->
+      <div class="schematic-card">
+        <div class="timeline-pills" role="tablist" aria-label="삼국 통일 연표 단계">
+          <button type="button" class="timeline-pill is-active" id="tl-pill-0" onclick="selectTimelineStep(0)">
+            <span class="tl-year">612년</span>
+            <span class="tl-name">살수 대첩</span>
+          </button>
+          <button type="button" class="timeline-pill" id="tl-pill-1" onclick="selectTimelineStep(1)">
+            <span class="tl-year">645년</span>
+            <span class="tl-name">안시성 전투</span>
+          </button>
+          <button type="button" class="timeline-pill" id="tl-pill-2" onclick="selectTimelineStep(2)">
+            <span class="tl-year">660년</span>
+            <span class="tl-name">황산벌·백제 멸망</span>
+          </button>
+          <button type="button" class="timeline-pill" id="tl-pill-3" onclick="selectTimelineStep(3)">
+            <span class="tl-year">663년</span>
+            <span class="tl-name">백강 전투</span>
+          </button>
+          <button type="button" class="timeline-pill" id="tl-pill-4" onclick="selectTimelineStep(4)">
+            <span class="tl-year">668년</span>
+            <span class="tl-name">고구려 멸망</span>
+          </button>
+          <button type="button" class="timeline-pill" id="tl-pill-5" onclick="selectTimelineStep(5)">
+            <span class="tl-year">675–676년</span>
+            <span class="tl-name">매소성·기벌포</span>
+          </button>
+        </div>
+
+        <div class="figure-card" style="background: var(--background);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span class="index-num" id="tl-detail-step">STEP 01 / 06 · 612년</span>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn" id="tl-prev-btn" onclick="stepTimeline(-1)">이전 단계</button>
+              <button type="button" class="btn btn-primary" id="tl-next-btn" onclick="stepTimeline(1)">다음 단계</button>
+            </div>
+          </div>
+          <h3 style="margin: 0 0 6px; font-family: var(--font-headline); font-size: 1.375rem;" id="tl-detail-title">살수 대첩 — 을지문덕, 수나라 침입 격퇴</h3>
+          <p style="margin: 0 0 10px; font-size: 0.9375rem; color: var(--on-surface);" id="tl-detail-body">
+            고구려가 수나라의 대규모 침입을 을지문덕의 활약으로 살수에서 격퇴했습니다. 수나라 멸망과 당나라 건국으로 이어지는 7세기 동아시아 세력 재편의 출발점입니다.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <span class="trap-tag" id="tl-detail-trap-badge">출제 포인트</span>
+            <span style="font-size: 0.875rem; color: var(--secondary); font-weight: 600;" id="tl-detail-trap">살수 대첩(612)의 상대는 당나라가 아니라 수나라입니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Reference Table -->
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>연도</th>
+              <th>사건 / 전투</th>
+              <th>핵심 인물 · 세력</th>
+              <th>사료 단서 및 기출 오답 함정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="index-num">612</td>
+              <td><strong>살수 대첩</strong></td>
+              <td>고구려 을지문덕 vs 수나라</td>
+              <td>수나라 침입 격퇴</td>
+            </tr>
+            <tr>
+              <td class="index-num">645</td>
+              <td><strong>안시성 전투</strong></td>
+              <td>고구려(연개소문 정변 이후) vs 당 태종</td>
+              <td><span class="trap-tag">오답</span> 수나라가 아니라 <strong>당나라</strong> 침입 격퇴</td>
+            </tr>
+            <tr>
+              <td class="index-num">660</td>
+              <td><strong>황산벌 전투 · 백제 멸망</strong></td>
+              <td>나당 연합군 vs 백제 의자왕·계백</td>
+              <td>사비성 함락으로 백제 멸망</td>
+            </tr>
+            <tr>
+              <td class="index-num">663</td>
+              <td><strong>백강 전투</strong></td>
+              <td>백제 부흥운동(복신·도침) · 왜 지원군</td>
+              <td>고구려 멸망 이전 백제 부흥운동의 분수령</td>
+            </tr>
+            <tr>
+              <td class="index-num">668</td>
+              <td><strong>고구려 멸망 · 부흥운동</strong></td>
+              <td>나당 연합군 vs 고구려 / 검모잠·안승(보덕국)</td>
+              <td><span class="trap-tag">순서</span> 고구려 멸망(668)이 매소성·기벌포보다 먼저</td>
+            </tr>
+            <tr>
+              <td class="index-num">675–676</td>
+              <td><strong>매소성 · 기벌포 전투 · 삼국 통일</strong></td>
+              <td>신라 vs 당나라 (나당 전쟁)</td>
+              <td>매소성(육전, 675) + 기벌포(해전, 676) 승리로 통일 완수</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-footer">
+        <span class="inline-status">단원 핵심 체크: 612→645→660→663→668→675~676 순서를 고정했습니다.</span>
+        <button type="button" class="btn btn-check" id="done-btn-2" onclick="toggleSectionDone(2)">이 단원 학습 완료 표시</button>
+      </div>
+    </section>
+
+    <!-- PART 03: UNIFIED SILLA VS BALHAE -->
+    <section class="briefing-section" id="sec-3">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">마인드맵 · 핵심요약 03</span>
+          <span class="dossier-meta">통일신라 신문왕·경덕왕 vs 발해 무왕·문왕·선왕</span>
+        </div>
+        <span class="dossier-meta en-meta">NORTH-SOUTH STATES COMPARISON</span>
+      </div>
+      <h2 class="section-title">전제 왕권을 세운 신문왕과 '해동성국' 발해의 왕별 노선·고구려 계승망</h2>
+      <p class="section-deck">통일신라의 관료전·녹읍 변화와 발해 왕별 연호·수도·독자적 3성 6부, 그리고 고구려 계승 증거(정혜공주 묘 vs 정효공주 묘)를 대비합니다.</p>
+
+      <!-- Interactive Comparison Filter -->
+      <div class="control-row" role="group" aria-label="남북국 비교 초점">
+        <button type="button" class="btn btn-filter is-active" id="ns-btn-all" onclick="setNorthSouthView('all')">남북국 전체 보기</button>
+        <button type="button" class="btn btn-filter" id="ns-btn-silla" onclick="setNorthSouthView('silla')">통일신라 왕권·녹읍</button>
+        <button type="button" class="btn btn-filter" id="ns-btn-balhae" onclick="setNorthSouthView('balhae')">발해 왕별 노선·3성 6부</button>
+        <button type="button" class="btn btn-filter" id="ns-btn-lineage" onclick="setNorthSouthView('lineage')">고구려 계승·5도 교류망</button>
+      </div>
+
+      <div class="card-grid-2" id="ns-main-grid">
+        <!-- Unified Silla Card -->
+        <article class="figure-card" id="ns-card-silla">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span class="index-num">SOUTH · 통일신라</span>
+            <span class="dynasty-tag">전제 왕권 확립</span>
+          </div>
+          <h3 style="margin: 0 0 12px; font-family: var(--font-headline); font-size: 1.25rem;">신문왕(강화) → 경덕왕(부활·문화)</h3>
+
+          <div class="mindmap-node">
+            <div style="font-weight: 700; color: var(--on-surface);">신문왕 — 진골 귀족 견제와 체제 완비</div>
+            <p style="margin: 4px 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+              <strong>김흠돌의 난</strong> 진압으로 진골 귀족 세력을 숙청하고 전제 왕권을 확립했다. <strong>국학</strong> 설립, <strong>관료전 지급 및 녹읍 폐지</strong>, 지방 <strong>9주 5소경</strong>과 군사 <strong>9서당 10정</strong>을 정비했다. (설화 단서: <strong>만파식적</strong>)
+            </p>
+          </div>
+          <div class="mindmap-node">
+            <div style="font-weight: 700; color: var(--on-surface);">경덕왕 — 녹읍 부활과 불교 예술 전성</div>
+            <p style="margin: 4px 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+              귀족의 경제 기반인 <strong>녹읍이 부활</strong>했고, 김대성의 발원으로 <strong>불국사·석굴암</strong>이 조성되었다.
+            </p>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-md); padding: 10px 12px;">
+            <div class="aside-box-title" style="font-size: 0.875rem;"><span class="trap-tag">오답 함정</span> 녹읍 폐지 vs 부활</div>
+            <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);"><strong>녹읍 폐지·관료전 지급</strong>은 신문왕, <strong>녹읍 부활</strong>은 경덕왕이다. 시기를 뒤바꾸는 선지가 빈출한다.</p>
+          </div>
+        </article>
+
+        <!-- Balhae Card -->
+        <article class="figure-card" id="ns-card-balhae">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span class="index-num">NORTH · 발해</span>
+            <span class="dynasty-tag">대조영 동모산 건국 (698)</span>
+          </div>
+          <h3 style="margin: 0 0 12px; font-family: var(--font-headline); font-size: 1.25rem;">무왕(대립) → 문왕(친선) → 선왕(해동성국)</h3>
+
+          <div class="mindmap-node">
+            <div style="font-weight: 700; color: var(--on-surface);">무왕 · 연호 '인안' — 당·신라와 대립</div>
+            <p style="margin: 4px 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+              당과 신라의 압박에 맞서 <strong>장문휴</strong>의 수군으로 당의 <strong>산둥반도</strong>를 공격했다.
+            </p>
+          </div>
+          <div class="mindmap-node">
+            <div style="font-weight: 700; color: var(--on-surface);">문왕 · 연호 '대흥' — 당과 친선·체제 정비</div>
+            <p style="margin: 4px 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+              <strong>상경(용천부) 천도</strong>(당 장안성 주작대로 모방 계획도시), <strong>3성 6부</strong>, 최고 교육기관 <strong>주자감</strong>을 정비했다.
+            </p>
+          </div>
+          <div class="mindmap-node">
+            <div style="font-weight: 700; color: var(--on-surface);">선왕 · 연호 '건흥' — 전성기 해동성국</div>
+            <p style="margin: 4px 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+              대부분의 말갈을 복속하고 <strong>5경 15부 62주</strong> 지방 행정 구역을 완비해 <strong>해동성국</strong>으로 불렸다.
+            </p>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-md); padding: 10px 12px;">
+            <div class="aside-box-title" style="font-size: 0.875rem;"><span class="trap-tag">핵심 비교</span> 발해 3성 6부의 독자성</div>
+            <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);">당의 제도를 모방했으나 <strong>이원적 운영</strong>, <strong>정당성 중심</strong> 국정 운영, 유교식 6부 명칭(<strong>충·인·의·지·예·신</strong>)에서 독자성을 지녔다.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Balhae Lineage & 5-Routes Block -->
+      <article class="figure-card" id="ns-card-lineage" style="margin-top: var(--space-md);">
+        <div class="schematic-layout">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span class="index-num">BALHAE HERITAGE &amp; NETWORK</span>
+              <span class="dynasty-tag">고구려 계승 &amp; 5도</span>
+            </div>
+            <h3 style="margin: 0 0 8px; font-family: var(--font-headline); font-size: 1.25rem;">고구려 계승 증거와 5도 대외 교류망</h3>
+            <p style="margin: 0 0 10px; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              발해는 지배층인 <strong>고구려인</strong>과 피지배층인 <strong>말갈인</strong>으로 구성되었으며, 당·신라·거란·일본과 교류하는 <strong>5도(조공도·영주도·거란도·신라도·일본도)</strong>를 운영하고 당 산둥반도에 <strong>발해관</strong>을 두었다.
+            </p>
+            <ul style="margin: 0 0 12px; padding-left: 1.2rem; font-size: 0.875rem; color: var(--on-surface);">
+              <li><strong>고구려 계승 증거:</strong> 온돌 장치, 기와·연꽃무늬 수막새, 이불병좌상, 일본에 보낸 국서의 <strong>'고려 국왕'</strong> 표기</li>
+              <li><strong>정혜공주 묘 (고구려식):</strong> 굴식 돌방무덤 + 모줄임 천장 + 돌사자상</li>
+              <li><strong>정효공주 묘 (당 양식 영향):</strong> 벽돌무덤 + 인물 벽화</li>
+            </ul>
+            <div class="aside-box" style="padding: 10px 12px;">
+              <div class="aside-box-title" style="font-size: 0.875rem;"><span class="trap-tag">오답 함정</span> 정혜공주 묘 vs 정효공주 묘</div>
+              <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);">고구려식 <strong>굴식 돌방무덤·모줄임 천장</strong>은 <strong>정혜공주 묘</strong>이고, 당나라 영향이 큰 <strong>벽돌무덤</strong>은 <strong>정효공주 묘</strong>다.</p>
+            </div>
+          </div>
+
+          <!-- SVG 5-Routes & Urban Schematic -->
+          <div class="svg-stage" aria-hidden="true">
+            <svg viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="368" height="228" rx="4" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <text x="20" y="26" font-size="11" font-weight="700" fill="var(--on-surface-variant)">발해 5도 대외 교류망 &amp; 계승 도식</text>
+
+              <!-- Center Hub: Sanggyeong -->
+              <rect x="128" y="88" width="124" height="58" rx="4" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="190" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="var(--surface-container-low)">상경 용천부</text>
+              <text x="190" y="126" text-anchor="middle" font-size="9" fill="var(--primary-container)">주작대로 · 온돌 · 수막새</text>
+              <text x="190" y="139" text-anchor="middle" font-size="8.5" fill="var(--secondary-container)">이불병좌상 · 고려 국왕 국서</text>
+
+              <!-- 5 Routes -->
+              <line x1="128" y1="100" x2="72" y2="62" stroke="var(--data-1)" stroke-width="1.5"/>
+              <rect x="18" y="42" width="84" height="32" rx="3" fill="var(--surface-container-low)" stroke="var(--data-1)"/>
+              <text x="60" y="57" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">거란도</text>
+              <text x="60" y="69" text-anchor="middle" font-size="8.5" fill="var(--on-surface-variant)">거란 교류</text>
+
+              <line x1="128" y1="124" x2="72" y2="160" stroke="var(--data-1)" stroke-width="1.5"/>
+              <rect x="18" y="152" width="102" height="44" rx="3" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
+              <text x="69" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">조공도 · 영주도</text>
+              <text x="69" y="183" text-anchor="middle" font-size="8.5" fill="var(--tertiary)">당 산둥반도 발해관</text>
+
+              <line x1="190" y1="146" x2="190" y2="178" stroke="var(--data-3)" stroke-width="1.5"/>
+              <rect x="142" y="178" width="96" height="38" rx="3" fill="var(--surface-container-low)" stroke="var(--data-3)"/>
+              <text x="190" y="195" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">신라도</text>
+              <text x="190" y="208" text-anchor="middle" font-size="8.5" fill="var(--on-surface-variant)">통일신라 교역</text>
+
+              <line x1="252" y1="116" x2="294" y2="116" stroke="var(--data-4)" stroke-width="1.5"/>
+              <rect x="278" y="92" width="84" height="48" rx="3" fill="var(--surface-container-low)" stroke="var(--data-4)"/>
+              <text x="320" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">일본도</text>
+              <text x="320" y="126" text-anchor="middle" font-size="8.5" fill="var(--data-4)">고려 국왕 표기</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-footer">
+        <span class="inline-status">단원 핵심 체크: 신문왕·경덕왕, 발해 무왕·문왕·선왕, 정혜·정효공주 묘 차이를 정리했습니다.</span>
+        <button type="button" class="btn btn-check" id="done-btn-3" onclick="toggleSectionDone(3)">이 단원 학습 완료 표시</button>
+      </div>
+    </section>
+
+    <!-- PART 04: LATE SILLA & LATER THREE KINGDOMS -->
+    <section class="briefing-section" id="sec-4">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">핵심요약 04</span>
+          <span class="dossier-meta">신라 말 동요 · 호족 · 6두품 · 선종 · 후삼국</span>
+        </div>
+        <span class="dossier-meta en-meta">822 – 918 TRANSITION</span>
+      </div>
+      <h2 class="section-title">진골의 분열과 호족·6두품·선종·풍수의 결합이 후삼국을 열다</h2>
+      <p class="section-deck">혜공왕 피살 이후 왕위 쟁탈전부터 농민 봉기, 견훤과 궁예의 건국, 최치원 시무책 10여 조와 광평성의 구분까지 짚습니다.</p>
+
+      <div class="card-grid-2">
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span class="index-num">TIMELINE · 822–918</span>
+            <span class="dynasty-tag">혼란과 개창 순서</span>
+          </div>
+          <ul class="ruler-list">
+            <li class="ruler-item">
+              <div class="ruler-head"><span class="ruler-name">김헌창의 난</span><span class="ruler-era">822년</span></div>
+              <p class="ruler-desc">혜공왕 피살 이후 격화된 진골 귀족 간 왕위 쟁탈전의 대표적 반란.</p>
+            </li>
+            <li class="ruler-item">
+              <div class="ruler-head"><span class="ruler-name">장보고 청해진 설치</span><span class="ruler-era">828년</span></div>
+              <p class="ruler-desc">완도에 청해진을 설치해 해적을 소탕하고 동아시아 해상 무역을 장악.</p>
+            </li>
+            <li class="ruler-item">
+              <div class="ruler-head"><span class="ruler-name">원종과 애노의 난 · 시무책 10여 조</span><span class="ruler-era">889년 · 진성 여왕</span></div>
+              <p class="ruler-desc">조세 독촉으로 사벌주에서 농민 봉기 확산. 6두품 지식인 <strong>최치원</strong>이 진성 여왕에게 <strong>시무책 10여 조</strong> 건의.</p>
+            </li>
+            <li class="ruler-item">
+              <div class="ruler-head"><span class="ruler-name">견훤 · 후백제 건국</span><span class="ruler-era">900년</span></div>
+              <p class="ruler-desc"><strong>완산주(전주)</strong>에 도읍을 정하고 중국 <strong>후당·오월</strong>과 외교 관계를 맺음.</p>
+            </li>
+            <li class="ruler-item">
+              <div class="ruler-head"><span class="ruler-name">궁예 · 후고구려(태봉) → 고려 건국</span><span class="ruler-era">901년 → 918년</span></div>
+              <p class="ruler-desc">철원 중심, 최고 정치 기구 <strong>광평성</strong> 설치, <strong>미륵 신앙</strong> 강조. 이후 918년 왕건이 고려 건국.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="figure-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="index-num">FORCES · 신라 말 4대 동력</span>
+              <span class="dynasty-tag">새 시대 주도 세력</span>
+            </div>
+            <h3 style="margin: 0 0 12px; font-family: var(--font-headline); font-size: 1.25rem;">지방 호족 + 6두품 + 선종 + 풍수지리설</h3>
+            <div class="card-grid-2" style="gap: var(--space-sm);">
+              <div style="padding: 10px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+                <div style="font-weight: 700; font-size: 0.9375rem;">지방 호족</div>
+                <p style="margin: 4px 0 0; font-size: 0.8125rem; color: var(--on-surface-variant);">스스로 성주·장군이라 칭하며 지방의 행정권·군사권을 장악한 실질적 지배자.</p>
+              </div>
+              <div style="padding: 10px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+                <div style="font-weight: 700; font-size: 0.9375rem;">6두품 지식인</div>
+                <p style="margin: 4px 0 0; font-size: 0.8125rem; color: var(--on-surface-variant);">골품제 한계에 반발해 반신라적 개혁을 모색(최치원 등), 호족의 정치적 조언자.</p>
+              </div>
+              <div style="padding: 10px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+                <div style="font-weight: 700; font-size: 0.9375rem;">실천 중심 선종</div>
+                <p style="margin: 4px 0 0; font-size: 0.8125rem; color: var(--on-surface-variant);">교종 경전보다 참선과 깨달음을 중시해 지방 호족의 사상적 기반이 됨.</p>
+              </div>
+              <div style="padding: 10px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+                <div style="font-weight: 700; font-size: 0.9375rem;">풍수지리설 (도선)</div>
+                <p style="margin: 4px 0 0; font-size: 0.8125rem; color: var(--on-surface-variant);">경주 중심 국토관을 약화시키고 호족 근거지(개경 등)의 중요성을 부각.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-md); padding: 12px 14px;">
+            <div class="aside-box-title"><span class="trap-tag">오답 함정</span> 광평성과 최치원 시무책 10여 조</div>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+              <strong>광평성</strong>은 견훤이 아니라 <strong>궁예</strong>가 설치한 최고 정치 기구다. <strong>시무책 10여 조</strong>는 <strong>최치원</strong>이 진성 여왕에게 올린 개혁안으로, 고려 성종 때 최승로의 <strong>시무 28조</strong>와 절대 혼동하지 않는다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="inline-status">단원 핵심 체크: 822→828→889→900→901→918 연표와 광평성·시무책 구분을 확인했습니다.</span>
+        <button type="button" class="btn btn-check" id="done-btn-4" onclick="toggleSectionDone(4)">이 단원 학습 완료 표시</button>
+      </div>
+    </section>
+
+    <!-- PART 05: MISCONCEPTION #1 - BUDDHIST MONKS -->
+    <section class="briefing-section" id="sec-5">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">기출 오답 1순위</span>
+          <span class="dossier-meta">원효 · 의상 · 원광 · 혜초 · 자장 · 도선</span>
+        </div>
+        <span class="dossier-meta en-meta">TRAP SPOTTER · MONKS &amp; DOCTRINES</span>
+      </div>
+      <h2 class="section-title">사료 한 구절로 승려를 맞혀라: 원효·의상·원광·혜초·자장·도선 감별실</h2>
+      <p class="section-deck">1급 문화사 단골 문항은 승려의 저서·사찰·활동 구절을 주고 업적을 묻습니다. 사료 단서 버튼을 눌러 오답 쌍둥이와 즉시 대조하세요.</p>
+
+      <div class="schematic-card">
+        <div class="card-label" style="margin-bottom: 8px;">사료 단서 선택 — 클릭하면 해당 승려와 오답 함정이 표시됩니다</div>
+        <div class="clue-chip-grid" role="group" aria-label="승려 사료 단서 선택">
+          <button type="button" class="clue-chip is-active" id="monk-btn-wonhyo" onclick="selectMonk('wonhyo')">화쟁 · 일심 · 대승기신론소 · 무애가</button>
+          <button type="button" class="clue-chip" id="monk-btn-uisang" onclick="selectMonk('uisang')">화엄일승법계도 · 영주 부석사 · 관음</button>
+          <button type="button" class="clue-chip" id="monk-btn-wongwang" onclick="selectMonk('wongwang')">세속오계 · 걸사표 · 진평왕</button>
+          <button type="button" class="clue-chip" id="monk-btn-hyecho" onclick="selectMonk('hyecho')">왕오천축국전 · 인도·중앙아시아</button>
+          <button type="button" class="clue-chip" id="monk-btn-jajang" onclick="selectMonk('jajang')">황룡사 9층 목탑 건의</button>
+          <button type="button" class="clue-chip" id="monk-btn-doseon" onclick="selectMonk('doseon')">신라 말 풍수지리설</button>
+        </div>
+
+        <div class="figure-card" style="background: var(--background);" id="monk-spotlight-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;">
+            <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.375rem;" id="monk-spot-name">원효 (元曉)</h3>
+            <span class="dynasty-tag" id="monk-spot-era">삼국 말~통일신라 초</span>
+          </div>
+          <p style="margin: 8px 0; font-size: 0.9375rem;" id="monk-spot-works">
+            <strong>사료 단서:</strong> 화쟁 사상, 일심 사상, 《대승기신론소》 저술, 무애가를 부르며 아미타 신앙 대중화. 당 유학을 중도에 포기함.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <span class="trap-tag">오답 함정 대비</span>
+            <span style="font-size: 0.875rem; color: var(--error); font-weight: 600;" id="monk-spot-trap">영주 부석사를 창건하고 당 유학을 마친 승려는 원효가 아니라 의상입니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>승려</th>
+              <th>활동 시기</th>
+              <th>핵심 사상 · 저서 · 사찰 단서</th>
+              <th>기출 오답 함정 포인트</th>
+            </tr>
+          </thead>
+          <tbody id="monk-table-body">
+            <tr id="monk-row-wonhyo" class="is-spotlight">
+              <td><strong>원효</strong></td>
+              <td>7세기</td>
+              <td>화쟁·일심 사상, 《대승기신론소》, 무애가, 아미타 신앙 대중화</td>
+              <td>당 유학 중도 포기 · 부석사 창건 아님</td>
+            </tr>
+            <tr id="monk-row-uisang">
+              <td><strong>의상</strong></td>
+              <td>7세기 (통일기)</td>
+              <td>《화엄일승법계도》, <strong>영주 부석사</strong> 창건, 관음 신앙</td>
+              <td>당 유학 후 화엄종 도입 (원효와 혼동 금지)</td>
+            </tr>
+            <tr id="monk-row-wongwang">
+              <td><strong>원광</strong></td>
+              <td>진평왕 때</td>
+              <td>화랑도의 <strong>세속오계</strong>, 《걸사표》</td>
+              <td>원효·의상과 섞어 출제되는 단골 인물</td>
+            </tr>
+            <tr id="monk-row-hyecho">
+              <td><strong>혜초</strong></td>
+              <td>8세기 통일신라</td>
+              <td>인도·중앙아시아 순례기 《왕오천축국전》</td>
+              <td>8세기 통일신라 승려임을 시기 선지로 확인</td>
+            </tr>
+            <tr id="monk-row-jajang">
+              <td><strong>자장</strong></td>
+              <td>선덕여왕 때</td>
+              <td><strong>황룡사 9층 목탑</strong> 건립 건의</td>
+              <td>황룡사 창건은 진흥왕, 9층 목탑 건의는 선덕여왕 때 자장</td>
+            </tr>
+            <tr id="monk-row-doseon">
+              <td><strong>도선</strong></td>
+              <td>신라 말</td>
+              <td><strong>풍수지리설</strong> 보급</td>
+              <td>신라 말 호족·선종과 결합한 사상 기반</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-footer">
+        <span class="inline-status">단원 핵심 체크: 원효(화쟁·아미타) vs 의상(부석사·화엄) vs 원광(세속오계) 구분을 마쳤습니다.</span>
+        <button type="button" class="btn btn-check" id="done-btn-5" onclick="toggleSectionDone(5)">이 단원 학습 완료 표시</button>
+      </div>
+    </section>
+
+    <!-- PART 06: MISCONCEPTION #2 - PAGODAS, TOMBS & ARTIFACTS -->
+    <section class="briefing-section" id="sec-6">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">기출 오답 2순위</span>
+          <span class="dossier-meta">석탑 · 무덤 양식 · 금속공예 · 목판 인쇄물</span>
+        </div>
+        <span class="dossier-meta en-meta">VISUAL ARCHIVE · PHOTO EXAM PREP</span>
+      </div>
+      <h2 class="section-title">시험지 사진 문제 대비: 재료·구조·왕조로 1초 만에 가려내는 유산 비교</h2>
+      <p class="section-deck">실제 시험은 사진으로 출제되므로 먼저 양식 특징을 문장으로 고정한 뒤 형태 단면 도식으로 눈도장을 찍어야 합니다.</p>
+
+      <div class="control-row" role="group" aria-label="유산 나라별 필터">
+        <button type="button" class="btn btn-filter is-active" id="art-btn-all" onclick="filterArtifacts('all')">전체 유산 (12)</button>
+        <button type="button" class="btn btn-filter" id="art-btn-goguryeo" onclick="filterArtifacts('goguryeo')">고구려</button>
+        <button type="button" class="btn btn-filter" id="art-btn-baekje" onclick="filterArtifacts('baekje')">백제</button>
+        <button type="button" class="btn btn-filter" id="art-btn-silla" onclick="filterArtifacts('silla')">신라</button>
+        <button type="button" class="btn btn-filter" id="art-btn-unified" onclick="filterArtifacts('unified')">통일신라</button>
+      </div>
+
+      <!-- Structural Schematics for Photo Exam Identification -->
+      <div class="card-grid-2" style="margin-bottom: var(--space-md);">
+        <div class="figure-card">
+          <div class="card-label">TOMB STRUCTURES · 무덤 4대 양식 단면 비교</div>
+          <div class="card-grid-2" style="gap: var(--space-sm); margin-top: var(--space-sm);">
+            <div style="padding: 8px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+              <div style="font-weight: 700; font-size: 0.875rem;">계단식 돌무지무덤</div>
+              <div style="font-size: 0.75rem; color: var(--secondary);">고구려 · 장군총</div>
+              <div class="heritage-svg-box" aria-hidden="true">
+                <svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="12" y="54" width="96" height="10" fill="var(--data-context)" stroke="var(--outline)"/>
+                  <rect x="20" y="44" width="80" height="10" fill="var(--outline-variant)" stroke="var(--outline)"/>
+                  <rect x="28" y="34" width="64" height="10" fill="var(--data-context)" stroke="var(--outline)"/>
+                  <rect x="36" y="24" width="48" height="10" fill="var(--outline-variant)" stroke="var(--outline)"/>
+                  <rect x="44" y="14" width="32" height="10" fill="var(--data-1)" stroke="var(--outline)"/>
+                </svg>
+              </div>
+            </div>
+            <div style="padding: 8px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+              <div style="font-weight: 700; font-size: 0.875rem;">굴식 돌방무덤 (모줄임)</div>
+              <div style="font-size: 0.75rem; color: var(--secondary);">고구려 사신도 · 발해 정혜공주 묘</div>
+              <div class="heritage-svg-box" aria-hidden="true">
+                <svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 62 Q60 4 110 62 Z" fill="var(--surface-container)" stroke="var(--outline)"/>
+                  <polygon points="38,58 38,34 46,26 52,20 68,20 74,26 82,34 82,58" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
+                  <line x1="82" y1="50" x2="104" y2="50" stroke="var(--data-1)" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+            <div style="padding: 8px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+              <div style="font-weight: 700; font-size: 0.875rem;">벽돌무덤</div>
+              <div style="font-size: 0.75rem; color: var(--secondary);">백제 무령왕릉 · 발해 정효공주 묘</div>
+              <div class="heritage-svg-box" aria-hidden="true">
+                <svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 62 Q60 6 108 62 Z" fill="var(--surface-container)" stroke="var(--outline)"/>
+                  <path d="M36 60 L36 32 Q60 16 84 32 L84 60 Z" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5"/>
+                  <line x1="36" y1="40" x2="84" y2="40" stroke="var(--data-4)" stroke-dasharray="6,3"/>
+                  <line x1="36" y1="50" x2="84" y2="50" stroke="var(--data-4)" stroke-dasharray="6,3"/>
+                </svg>
+              </div>
+            </div>
+            <div style="padding: 8px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+              <div style="font-weight: 700; font-size: 0.875rem;">돌무지덧널무덤</div>
+              <div style="font-size: 0.75rem; color: var(--secondary);">신라 · 천마총 (도굴 어려움)</div>
+              <div class="heritage-svg-box" aria-hidden="true">
+                <svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 62 Q60 6 108 62 Z" fill="var(--surface-container)" stroke="var(--outline)"/>
+                  <path d="M28 60 Q60 22 92 60 Z" fill="var(--data-context)" stroke="var(--outline)"/>
+                  <rect x="44" y="42" width="32" height="16" fill="var(--data-2)" stroke="var(--outline)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="card-label">PAGODA TYPES · 대표 석탑 양식 비교</div>
+          <div class="card-grid-2" style="gap: var(--space-sm); margin-top: var(--space-sm);">
+            <div style="padding: 8px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+              <div style="font-weight: 700; font-size: 0.875rem;">미륵사지 석탑 (목탑 양식)</div>
+              <div style="font-size: 0.75rem; color: var(--secondary);">백제 무왕 · 익산 · 목조 기법</div>
+              <div class="heritage-svg-box" aria-hidden="true">
+                <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="18" y="64" width="64" height="8" fill="var(--data-context)" stroke="var(--outline)"/>
+                  <rect x="24" y="46" width="52" height="18" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                  <rect x="28" y="34" width="44" height="12" fill="var(--outline-variant)" stroke="var(--outline)"/>
+                  <rect x="33" y="23" width="34" height="11" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                  <rect x="38" y="14" width="24" height="9" fill="var(--outline-variant)" stroke="var(--outline)"/>
+                  <line x1="50" y1="46" x2="50" y2="64" stroke="var(--data-1)" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+            <div style="padding: 8px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+              <div style="font-weight: 700; font-size: 0.875rem;">분황사 모전 석탑 (안산암)</div>
+              <div style="font-size: 0.75rem; color: var(--secondary);">신라 선덕여왕 · 벽돌처럼 다듬음</div>
+              <div class="heritage-svg-box" aria-hidden="true">
+                <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="16" y="62" width="68" height="10" fill="var(--data-context)" stroke="var(--outline)"/>
+                  <rect x="24" y="42" width="52" height="20" fill="var(--on-surface-variant)" stroke="var(--outline)"/>
+                  <rect x="30" y="27" width="40" height="15" fill="var(--on-surface-variant)" stroke="var(--outline)"/>
+                  <rect x="36" y="15" width="28" height="12" fill="var(--on-surface-variant)" stroke="var(--outline)"/>
+                  <rect x="44" y="48" width="12" height="14" fill="var(--background)" stroke="var(--outline)"/>
+                </svg>
+              </div>
+            </div>
+            <div style="padding: 8px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+              <div style="font-weight: 700; font-size: 0.875rem;">정림사지 5층 석탑</div>
+              <div style="font-size: 0.75rem; color: var(--secondary);">백제 · 부여 · 세련된 비례</div>
+              <div class="heritage-svg-box" aria-hidden="true">
+                <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="22" y="64" width="56" height="8" fill="var(--data-context)" stroke="var(--outline)"/>
+                  <rect x="30" y="52" width="40" height="12" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                  <rect x="33" y="42" width="34" height="10" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                  <rect x="36" y="32" width="28" height="10" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                  <rect x="39" y="23" width="22" height="9" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                  <rect x="42" y="14" width="16" height="9" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                </svg>
+              </div>
+            </div>
+            <div style="padding: 8px; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);">
+              <div style="font-weight: 700; font-size: 0.875rem;">불국사 3층 석탑 (석가탑)</div>
+              <div style="font-size: 0.75rem; color: var(--secondary);">통일신라 · 무구정광대다라니경</div>
+              <div class="heritage-svg-box" aria-hidden="true">
+                <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="20" y="60" width="60" height="12" fill="var(--data-context)" stroke="var(--outline)"/>
+                  <rect x="26" y="52" width="48" height="8" fill="var(--outline-variant)" stroke="var(--outline)"/>
+                  <rect x="32" y="38" width="36" height="14" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                  <rect x="35" y="26" width="30" height="12" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                  <rect x="38" y="15" width="24" height="11" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+                  <line x1="50" y1="6" x2="50" y2="15" stroke="var(--outline)" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Heritage Grid -->
+      <div class="card-grid-3" id="artifact-grid"></div>
+
+      <div class="aside-box" style="margin-top: var(--space-md);">
+        <div class="aside-box-title"><span class="trap-tag">오답 함정</span> 모전 석탑 vs 전탑 &amp; 백제 석탑</div>
+        <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+          <strong>분황사 모전 석탑</strong>(신라 선덕여왕)은 흙으로 구운 벽돌(전)이 아니라 벽돌처럼 다듬은 <strong>안산암(돌)</strong>으로 쌓아 통일신라·고려의 전탑(안동 법흥사지 칠층 전탑 등)과 구분한다. 또한 <strong>미륵사지 석탑</strong>과 <strong>정림사지 5층 석탑</strong>은 모두 <strong>백제</strong> 유산이다.
+        </p>
+      </div>
+
+      <div class="section-footer">
+        <span class="inline-status">단원 핵심 체크: 나라별 무덤·석탑·유물의 재료와 구조 단서를 점검했습니다.</span>
+        <button type="button" class="btn btn-check" id="done-btn-6" onclick="toggleSectionDone(6)">이 단원 학습 완료 표시</button>
+      </div>
+    </section>
+
+    <!-- PART 07: INTERACTIVE MISCONCEPTION QUIZ & DIAGNOSTIC -->
+    <section class="briefing-section" id="sec-7">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">실전 검증 07</span>
+          <span class="dossier-meta">기출 변형 O/X 오답 함정 판별 훈련소 (12문항)</span>
+        </div>
+        <span class="dossier-meta en-meta">DIAGNOSTIC · PERSISTENT PROGRESS</span>
+      </div>
+      <h2 class="section-title">기출 변형 12문항 실전 판별: 내가 헷갈리는 오답 함정 점검하기</h2>
+      <p class="section-deck">학습 자료에 수록된 '오답 함정' 포인트를 그대로 선지로 구현했습니다. 맞다고 생각하면 O, 틀린 함정 선지라고 생각하면 X를 고르세요.</p>
+
+      <!-- Domain Readiness Summary -->
+      <div class="figure-card" style="margin-bottom: var(--space-md);">
+        <div class="domain-bars" id="domain-bars-container"></div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--outline-variant);">
+          <div class="control-row" style="margin-bottom: 0;" role="group" aria-label="문항 필터">
+            <button type="button" class="btn btn-filter is-active" id="qfilter-all" onclick="setQuizFilter('all')">전체 문항 (12)</button>
+            <button type="button" class="btn btn-filter" id="qfilter-wrong" onclick="setQuizFilter('wrong')">틀린 문항만</button>
+            <button type="button" class="btn btn-filter" id="qfilter-todo" onclick="setQuizFilter('todo')">미응답만</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn" onclick="exportStudyNotes()">학습 요약 내보내기 (.txt)</button>
+            <button type="button" class="btn" id="reset-quiz-btn" onclick="handleResetProgress(this)">학습 기록 초기화</button>
+          </div>
+        </div>
+        <div class="inline-status" id="quiz-action-status" style="margin-top: 8px;"></div>
+      </div>
+
+      <!-- Quiz List -->
+      <div style="display: grid; gap: var(--space-md);" id="quiz-list-container"></div>
+    </section>
+
+    <footer class="briefing-footer">
+      <span>출처: 삼국·남북국 한국사 1급 학습 자료 (핵심 요약 · 마인드맵 · 기출 오답 노트)</span>
+      <span>자동 저장 활성화됨 (세션 간 진도·오답 기록 유지)</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // 1. DATA SOURCES (100% grounded in user source material)
+    // =========================================================
+    const CENTURY_DATA = {
+      all: {
+        tag: `ALL CENTURIES · 전체 맥락`,
+        title: `세기별 전성기와 사료 단서 연결`,
+        body: `위 세기 버튼을 누르면 해당 시기의 주도 국가와 왕별 업적이 아래 카드에서 강조 표시됩니다. 1급 기출에서는 고구려 소수림왕(체제 정비)과 광개토·장수왕(전성기), 백제 무령왕(22담로)과 성왕(22부), 신라 법흥왕(금관가야)과 진흥왕(대가야)을 가장 자주 섞어 출제합니다.`,
+        order: `고국천왕(진대법) → 미천왕(낙랑 축출) → 고국원왕(전사) → 소수림왕(율령·태학·불교) → 광개토대왕(영락) → 장수왕(평양 천도 427)`
+      },
+      '4c': {
+        tag: `4TH CENTURY · 백제 한성 전성기`,
+        title: `4세기: 백제 근초고왕의 전성기와 고구려의 체제 정비`,
+        body: `4세기에는 백제 근초고왕이 마한 통합과 평양성 공격(고국원왕 전사), 고흥의 《서기》 편찬, 칠지도 하사로 한성 전성기를 열었습니다. 고구려는 미천왕의 낙랑군 축출 후 고국원왕 전사의 위기를 소수림왕(불교 공인·태학·율령)이 수습했습니다. 신라는 내물 마립간 시기입니다.`,
+        order: `백제(근초고왕 전성기 · 침류왕 불교) | 고구려(미천왕 → 고국원왕 → 소수림왕) | 신라(내물 마립간)`
+      },
+      '5c': {
+        tag: `5TH CENTURY · 고구려 전성기 & 백제 웅진 천도`,
+        title: `5세기: 광개토대왕·장수왕의 남진과 한성 함락`,
+        body: `고구려 광개토대왕(영락 연호·만주 장악·신라 침입 왜 격퇴·호우명 그릇)과 장수왕(평양 천도 427·남진 정책·충주 고구려비)이 한반도 패권을 쥐었습니다. 백제는 개로왕 때 한성이 함락되어 웅진으로 천도했고 동성왕 때 신라와 혼인동맹을 맺었습니다.`,
+        order: `광개토대왕(호우명 그릇) → 장수왕 평양 천도(427) → 한성 함락(개로왕) → 웅진 천도·동성왕 혼인동맹`
+      },
+      '6c': {
+        tag: `6TH CENTURY · 신라 전성기 & 백제 중흥 · 가야 병합`,
+        title: `6세기: 백제 웅진→사비 중흥과 신라의 한강 장악`,
+        body: `백제는 무령왕(22담로·무령왕릉)과 성왕(사비 천도·남부여·22부·관산성 전투 554 전사)이 중흥을 이끌었습니다. 신라는 지증왕(우산국·왕·신라) → 법흥왕(불교·율령·금관가야 병합 532) → 진흥왕(한강 장악·대가야 병합 562·적성비·4대 순수비)으로 6세기 전성기를 맞았습니다.`,
+        order: `지증왕(신라·우산국) → 법흥왕(금관가야 532) → 무령왕(22담로) → 성왕(22부·관산성 554) → 진흥왕(대가야 562·순수비)`
+      }
+    };
+
+    const TIMELINE_STEPS = [
+      {
+        step: `STEP 01 / 06 · 612년`,
+        title: `살수 대첩 — 을지문덕, 수나라 침입 격퇴`,
+        body: `고구려가 수나라의 대규모 침입을 을지문덕의 활약으로 살수에서 격퇴했습니다. 수나라의 국력 소모와 멸망으로 이어진 결정적 승리입니다.`,
+        trapBadge: `출제 포인트`,
+        trap: `살수 대첩(612)은 수나라의 침입을 막아낸 전투입니다.`
+      },
+      {
+        step: `STEP 02 / 06 · 645년`,
+        title: `안시성 전투 — 당 태종의 침입 물리침`,
+        body: `연개소문 정변 이후 침공한 당 태종의 군대를 고구려가 안시성에서 물리쳤습니다.`,
+        trapBadge: `오답 함정`,
+        trap: `안시성 전투는 수나라가 아니라 당나라(당 태종) 침입을 물리친 전투입니다.`
+      },
+      {
+        step: `STEP 03 / 06 · 660년`,
+        title: `황산벌 전투와 백제 멸망`,
+        body: `신라가 나당 연합을 맺고 공격하자 백제 의자왕과 계백이 황산벌 전투에서 맞섰으나 패배해 백제가 멸망(660)했습니다.`,
+        trapBadge: `사료 단서`,
+        trap: `의자왕·계백의 황산벌 전투는 660년 백제 멸망 과정의 핵심 단서입니다.`
+      },
+      {
+        step: `STEP 04 / 06 · 663년`,
+        title: `백제 부흥운동과 백강 전투`,
+        body: `백제 멸망 이후 복신·도침 등이 부흥운동을 일으키고 왜의 지원을 받았으나 백강 전투(663)에서 패배했습니다.`,
+        trapBadge: `순서 확인`,
+        trap: `백제 부흥운동(복신·도침·백강 전투)은 고구려 멸망(668)보다 앞섭니다.`
+      },
+      {
+        step: `STEP 05 / 06 · 668년`,
+        title: `고구려 멸망과 고구려 부흥운동`,
+        body: `668년 고구려가 멸망한 뒤 검모잠과 안승(보덕국) 등이 고구려 부흥운동을 전개했습니다.`,
+        trapBadge: `오답 함정`,
+        trap: `고구려 멸망(668)이 나당 전쟁의 매소성·기벌포 전투(675~676)보다 먼저입니다.`
+      },
+      {
+        step: `STEP 06 / 06 · 675–676년`,
+        title: `매소성·기벌포 전투와 삼국 통일 완수`,
+        body: `당의 한반도 지배 야욕에 맞선 나당 전쟁에서 육전인 매소성 전투(675)와 해전인 기벌포 전투(676)를 승리하여 삼국 통일(676)을 완수했습니다.`,
+        trapBadge: `핵심 구분`,
+        trap: `매소성 전투(육전, 675)와 기벌포 전투(해전, 676)로 당군을 몰아내며 통일을 이뤘습니다.`
+      }
+    ];
+
+    const MONK_DATA = {
+      wonhyo: {
+        name: `원효 (元曉)`,
+        era: `7세기 삼국 말 ~ 통일신라 초`,
+        works: `사료 단서: 화쟁 사상, 일심 사상, 《대승기신론소》 저술, 무애가를 부르며 아미타 신앙을 대중화함. 당 유학을 중도에 포기하고 독자적 사상을 펼침.`,
+        trap: `영주 부석사를 창건하고 당 유학을 마쳐 화엄종을 들여온 승려는 원효가 아니라 의상입니다.`
+      },
+      uisang: {
+        name: `의상 (義湘)`,
+        era: `7세기 통일신라`,
+        works: `사료 단서: 당에 유학해 화엄종을 도입, 《화엄일승법계도》 저술, 영주 부석사 창건, 관음 신앙 전파.`,
+        trap: `부석사는 원효가 아니라 의상이 창건했습니다. 아미타 신앙 대중화·《대승기신론소》는 원효입니다.`
+      },
+      wongwang: {
+        name: `원광 (圓光)`,
+        era: `진평왕 시기`,
+        works: `사료 단서: 화랑도의 행동 규범인 세속오계를 지어 주었고, 수나라에 군사 지원을 요청하는 《걸사표》를 작성함.`,
+        trap: `세속오계는 원효나 의상이 아니라 진평왕 때 원광 법사의 업적입니다.`
+      },
+      hyecho: {
+        name: `혜초 (慧超)`,
+        era: `8세기 통일신라`,
+        works: `사료 단서: 인도와 중앙아시아를 순례한 뒤 기행문 《왕오천축국전》을 남김.`,
+        trap: `《왕오천축국전》은 삼국 시대가 아니라 8세기 통일신라 혜초의 저술입니다.`
+      },
+      jajang: {
+        name: `자장 (慈藏)`,
+        era: `선덕여왕 시기`,
+        works: `사료 단서: 불교의 힘으로 외적을 물리치기 위해 황룡사 9층 목탑 건립을 건의함.`,
+        trap: `황룡사 창건은 진흥왕 때이고, 황룡사 9층 목탑 건의는 선덕여왕 때 자장입니다.`
+      },
+      doseon: {
+        name: `도선 (道詵)`,
+        era: `신라 말`,
+        works: `사료 단서: 신라 말 지방 호족·선종과 결합해 지방의 중요성을 강조한 풍수지리설을 보급함.`,
+        trap: `도선의 풍수지리설은 경주 중심 질서를 약화시키며 신라 말 호족 성장에 사상적 기반을 제공했습니다.`
+      }
+    };
+
+    const ARTIFACT_DATA = [
+      { dynasty: `goguryeo`, dynastyLabel: `고구려`, type: `무덤`, name: `장군총`, desc: `계단식 돌무지무덤 양식으로 백제 초기 무덤과의 계통 비교 단골.` },
+      { dynasty: `goguryeo`, dynastyLabel: `고구려`, type: `무덤·회화`, name: `사신도 벽화`, desc: `굴식 돌방무덤 내부에 그려진 고구려 후기 대표 벽화.` },
+      { dynasty: `baekje`, dynastyLabel: `백제`, type: `석탑`, name: `익산 미륵사지 석탑`, desc: `백제 무왕 때 건립. 목탑 양식을 충실히 반영한 백제 유산.` },
+      { dynasty: `baekje`, dynastyLabel: `백제`, type: `석탑`, name: `부여 정림사지 5층 석탑`, desc: `사비 시기 백제를 대표하는 단아한 비례의 석탑.` },
+      { dynasty: `baekje`, dynastyLabel: `백제`, type: `무덤`, name: `무령왕릉`, desc: `중국 양나라 영향을 받은 벽돌무덤. 지석과 진묘수가 출토됨.` },
+      { dynasty: `baekje`, dynastyLabel: `백제`, type: `금속공예`, name: `백제 금동대향로`, desc: `부여 능산리 출토. 백제 도교·불교 사상과 금속공예 기술의 정점.` },
+      { dynasty: `silla`, dynastyLabel: `신라`, type: `무덤`, name: `천마총`, desc: `신라 고유의 돌무지덧널무덤으로 도굴이 어려워 많은 부장품이 남음.` },
+      { dynasty: `silla`, dynastyLabel: `신라`, type: `석탑`, name: `분황사 모전 석탑`, desc: `선덕여왕 때 건립. 벽돌처럼 다듬은 안산암으로 쌓아 전탑과 구분됨.` },
+      { dynasty: `silla`, dynastyLabel: `신라`, type: `건축`, name: `첨성대`, desc: `선덕여왕 때 경주에 건립된 동양 현존 최고 수준의 천문대.` },
+      { dynasty: `unified`, dynastyLabel: `통일신라`, type: `석탑·인쇄`, name: `불국사 3층 석탑 (석가탑)`, desc: `경덕왕 때 조성. 내부에서 세계 최고 목판 인쇄물 《무구정광대다라니경》 발견.` },
+      { dynasty: `unified`, dynastyLabel: `통일신라`, type: `석탑·석굴`, name: `다보탑 · 석굴암`, desc: `불국사의 화려한 다보탑과 인공 석굴 사원 석굴암(경덕왕 시기 조성).` },
+      { dynasty: `unified`, dynastyLabel: `통일신라`, type: `금속공예`, name: `성덕대왕신종`, desc: `통일신라 금속공예의 정수를 보여 주는 대형 범종.` }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        domain: `왕별 발전`,
+        statement: `고구려 광개토대왕은 남진 정책을 추진하며 427년에 수도를 평양으로 옮겼다.`,
+        answer: false,
+        explanation: `X (오답 함정). 평양 천도(427)와 남진 정책은 광개토대왕이 아니라 장수왕의 업적입니다. 광개토대왕은 영락 연호, 만주 장악, 신라 침입 왜 격퇴(호우명 그릇)가 핵심입니다.`
+      },
+      {
+        id: `q2`,
+        domain: `왕별 발전`,
+        statement: `고구려 소수림왕은 불교 공인, 태학 설립, 율령 반포로 중앙 집권 체제의 기반을 다졌다.`,
+        answer: true,
+        explanation: `O (맞는 설명). 소수림왕이 율령·태학·불교 공인으로 체제를 정비한 뒤에 광개토대왕과 장수왕의 전성기가 이어졌습니다.`
+      },
+      {
+        id: `q3`,
+        domain: `왕별 발전`,
+        statement: `백제 성왕은 지방 통제를 강화하기 위해 전국의 22담로에 왕족을 파견했다.`,
+        answer: false,
+        explanation: `X (오답 함정). 22담로에 왕족을 파견한 왕은 무령왕이고, 성왕은 사비 천도 후 중앙 행정 관청인 22부를 정비했습니다.`
+      },
+      {
+        id: `q4`,
+        domain: `왕별 발전`,
+        statement: `신라 법흥왕은 532년 금관가야를 병합했고, 진흥왕은 562년 대가야를 병합했다.`,
+        answer: true,
+        explanation: `O (맞는 설명). 가야 연맹은 전기 금관가야(법흥왕 병합, 532)에서 후기 대가야(진흥왕 병합, 562)로 중심이 이동한 뒤 신라에 통합되었습니다.`
+      },
+      {
+        id: `q5`,
+        domain: `통일 전쟁`,
+        statement: `연개소문의 정변 이후 고구려가 당 태종의 침입을 물리친 전투는 살수 대첩(612)이다.`,
+        answer: false,
+        explanation: `X (오답 함정). 연개소문 정변 이후 당 태종의 침입을 막아낸 전투는 안시성 전투(645)입니다. 살수 대첩(612)은 을지문덕이 수나라 침입을 격퇴한 전투입니다.`
+      },
+      {
+        id: `q6`,
+        domain: `통일 전쟁`,
+        statement: `고구려 멸망(668)은 나당 전쟁의 매소성·기벌포 전투(675~676)보다 먼저 일어났다.`,
+        answer: true,
+        explanation: `O (맞는 설명). 살수(612) → 안시성(645) → 황산벌·백제 멸망(660) → 백강(663) → 고구려 멸망(668) → 매소성·기벌포 전투와 통일(675~676) 순서입니다.`
+      },
+      {
+        id: `q7`,
+        domain: `남북국·후삼국`,
+        statement: `통일신라 경덕왕은 진골 귀족을 누르기 위해 관료전을 지급하고 녹읍을 폐지했다.`,
+        answer: false,
+        explanation: `X (오답 함정). 관료전 지급과 녹읍 폐지는 신문왕 때 이루어졌고, 경덕왕 때는 오히려 녹읍이 부활했습니다.`
+      },
+      {
+        id: `q8`,
+        domain: `남북국·후삼국`,
+        statement: `발해의 정혜공주 묘는 고구려식 굴식 돌방무덤과 모줄임 천장 구조를 지니고, 정효공주 묘는 당나라 영향이 큰 벽돌무덤이다.`,
+        answer: true,
+        explanation: `O (맞는 설명). 정혜공주 묘(굴식 돌방·돌사자상·고구려식)와 정효공주 묘(벽돌무덤·인물 벽화·당 영향)를 반드시 구분해야 합니다.`
+      },
+      {
+        id: `q9`,
+        domain: `남북국·후삼국`,
+        statement: `신라 말 견훤은 철원에 도읍을 두고 최고 정치 기구인 광평성을 설치했으며, 최치원은 시무 28조를 건의했다.`,
+        answer: false,
+        explanation: `X (오답 함정). 두 가지 모두 틀렸습니다. 광평성은 궁예가 설치한 기구(견훤은 완산주 후백제)이며, 최치원이 진성 여왕에게 올린 개혁안은 시무책 10여 조입니다(시무 28조는 고려 성종 때 최승로).`
+      },
+      {
+        id: `q10`,
+        domain: `문화·유물 오답`,
+        statement: `원효는 당에 유학해 화엄종을 들여왔고 영주 부석사를 창건했다.`,
+        answer: false,
+        explanation: `X (오답 함정). 당에 유학해 화엄종을 들여오고 영주 부석사를 창건한 승려는 의상입니다. 원효는 유학을 중도에 포기했고 화쟁·일심·《대승기신론소》·아미타 신앙 대중화가 핵심입니다.`
+      },
+      {
+        id: `q11`,
+        domain: `문화·유물 오답`,
+        statement: `《왕오천축국전》은 8세기 통일신라 승려 혜초가 인도와 중앙아시아를 순례하고 남긴 기행문이다.`,
+        answer: true,
+        explanation: `O (맞는 설명). 혜초의 《왕오천축국전》은 8세기 통일신라의 대외 문화 교류를 보여 주는 대표 사료입니다.`
+      },
+      {
+        id: `q12`,
+        domain: `문화·유물 오답`,
+        statement: `경주 분황사 모전 석탑은 흙으로 구운 벽돌을 쌓아 만든 전탑이며, 익산 미륵사지 석탑은 신라 유산이다.`,
+        answer: false,
+        explanation: `X (오답 함정). 분황사 모전 석탑(선덕여왕)은 벽돌처럼 다듬은 안산암(돌)으로 쌓아 전탑과 구분되며, 익산 미륵사지 석탑과 부여 정림사지 5층 석탑은 백제 유산입니다.`
+      }
+    ];
+
+    // =========================================================
+    // 2. APPLICATION STATE (persisted via notebookAppApi)
+    // =========================================================
+    const appState = {
+      centuryFilter: 'all',
+      timelineStep: 0,
+      nsView: 'all',
+      selectedMonk: 'wonhyo',
+      artifactFilter: 'all',
+      quizFilter: 'all',
+      completedSections: [],
+      quizAnswers: {}
+    };
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            centuryFilter: appState.centuryFilter,
+            timelineStep: appState.timelineStep,
+            nsView: appState.nsView,
+            selectedMonk: appState.selectedMonk,
+            artifactFilter: appState.artifactFilter,
+            quizFilter: appState.quizFilter,
+            completedSections: appState.completedSections,
+            quizAnswers: appState.quizAnswers
+          });
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in preview mode
+      }
+    }
+
+    // =========================================================
+    // 3. INTERACTIVE CONTROLLERS (hoisted function declarations)
+    // =========================================================
+    function setCenturyFilter(val) {
+      appState.centuryFilter = val;
+      applyCenturyFilter();
+      saveState();
+    }
+
+    function applyCenturyFilter() {
+      const ids = ['all', '4c', '5c', '6c'];
+      ids.forEach(function (id) {
+        const btn = document.getElementById('century-btn-' + id);
+        if (btn) btn.classList.toggle('is-active', appState.centuryFilter === id);
+      });
+
+      const info = CENTURY_DATA[appState.centuryFilter] || CENTURY_DATA.all;
+      const tagEl = document.getElementById('century-insight-tag');
+      const titleEl = document.getElementById('century-insight-title');
+      const bodyEl = document.getElementById('century-insight-body');
+      const orderEl = document.getElementById('century-insight-order');
+      if (tagEl) tagEl.textContent = info.tag;
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.textContent = info.body;
+      if (orderEl) orderEl.textContent = info.order;
+
+      // Highlight ruler items matching selected century
+      const items = document.querySelectorAll('.ruler-item[data-century]');
+      items.forEach(function (item) {
+        const c = item.getAttribute('data-century');
+        const match = appState.centuryFilter !== 'all' && c === appState.centuryFilter;
+        item.classList.toggle('is-highlighted', match);
+      });
+
+      // Adjust SVG node opacity for visual focus
+      ['4c', '5c', '6c'].forEach(function (c) {
+        const node = document.getElementById('svg-node-' + c);
+        if (!node) return;
+        const dimmed = appState.centuryFilter !== 'all' && appState.centuryFilter !== c;
+        node.style.opacity = dimmed ? '0.35' : '1';
+      });
+    }
+
+    function selectTimelineStep(idx) {
+      const clamped = Math.max(0, Math.min(TIMELINE_STEPS.length - 1, idx));
+      appState.timelineStep = clamped;
+      applyTimelineStep();
+      saveState();
+    }
+
+    function stepTimeline(delta) {
+      selectTimelineStep(appState.timelineStep + delta);
+    }
+
+    function applyTimelineStep() {
+      const idx = appState.timelineStep;
+      for (let i = 0; i < TIMELINE_STEPS.length; i++) {
+        const pill = document.getElementById('tl-pill-' + i);
+        if (pill) pill.classList.toggle('is-active', i === idx);
+      }
+
+      const item = TIMELINE_STEPS[idx] || TIMELINE_STEPS[0];
+      const stepEl = document.getElementById('tl-detail-step');
+      const titleEl = document.getElementById('tl-detail-title');
+      const bodyEl = document.getElementById('tl-detail-body');
+      const badgeEl = document.getElementById('tl-detail-trap-badge');
+      const trapEl = document.getElementById('tl-detail-trap');
+      const prevBtn = document.getElementById('tl-prev-btn');
+      const nextBtn = document.getElementById('tl-next-btn');
+
+      if (stepEl) stepEl.textContent = item.step;
+      if (titleEl) titleEl.textContent = item.title;
+      if (bodyEl) bodyEl.textContent = item.body;
+      if (badgeEl) badgeEl.textContent = item.trapBadge;
+      if (trapEl) trapEl.textContent = item.trap;
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= TIMELINE_STEPS.length - 1;
+    }
+
+    function setNorthSouthView(view) {
+      appState.nsView = view;
+      applyNorthSouthView();
+      saveState();
+    }
+
+    function applyNorthSouthView() {
+      ['all', 'silla', 'balhae', 'lineage'].forEach(function (v) {
+        const btn = document.getElementById('ns-btn-' + v);
+        if (btn) btn.classList.toggle('is-active', appState.nsView === v);
+      });
+
+      const cardSilla = document.getElementById('ns-card-silla');
+      const cardBalhae = document.getElementById('ns-card-balhae');
+      const cardLineage = document.getElementById('ns-card-lineage');
+      const mainGrid = document.getElementById('ns-main-grid');
+
+      const v = appState.nsView;
+      if (cardSilla) cardSilla.style.display = (v === 'all' || v === 'silla') ? '' : 'none';
+      if (cardBalhae) cardBalhae.style.display = (v === 'all' || v === 'balhae') ? '' : 'none';
+      if (mainGrid) mainGrid.style.display = (v === 'lineage') ? 'none' : '';
+      if (cardLineage) cardLineage.style.display = (v === 'all' || v === 'lineage') ? '' : 'none';
+    }
+
+    function selectMonk(key) {
+      appState.selectedMonk = key;
+      applyMonkSelection();
+      saveState();
+    }
+
+    function applyMonkSelection() {
+      const keys = Object.keys(MONK_DATA);
+      keys.forEach(function (k) {
+        const btn = document.getElementById('monk-btn-' + k);
+        const row = document.getElementById('monk-row-' + k);
+        if (btn) btn.classList.toggle('is-active', appState.selectedMonk === k);
+        if (row) row.classList.toggle('is-spotlight', appState.selectedMonk === k);
+      });
+
+      const data = MONK_DATA[appState.selectedMonk] || MONK_DATA.wonhyo;
+      const nameEl = document.getElementById('monk-spot-name');
+      const eraEl = document.getElementById('monk-spot-era');
+      const worksEl = document.getElementById('monk-spot-works');
+      const trapEl = document.getElementById('monk-spot-trap');
+      if (nameEl) nameEl.textContent = data.name;
+      if (eraEl) eraEl.textContent = data.era;
+      if (worksEl) worksEl.textContent = data.works;
+      if (trapEl) trapEl.textContent = data.trap;
+    }
+
+    function filterArtifacts(dynasty) {
+      appState.artifactFilter = dynasty;
+      applyArtifactFilter();
+      saveState();
+    }
+
+    function applyArtifactFilter() {
+      ['all', 'goguryeo', 'baekje', 'silla', 'unified'].forEach(function (d) {
+        const btn = document.getElementById('art-btn-' + d);
+        if (btn) btn.classList.toggle('is-active', appState.artifactFilter === d);
+      });
+
+      const grid = document.getElementById('artifact-grid');
+      if (!grid) return;
+
+      const filtered = ARTIFACT_DATA.filter(function (item) {
+        return appState.artifactFilter === 'all' || item.dynasty === appState.artifactFilter;
+      });
+
+      grid.innerHTML = filtered.map(function (item) {
+        return (
+          '<div class="heritage-card">' +
+            '<div class="heritage-meta">' +
+              '<span class="dynasty-tag">' + item.dynastyLabel + '</span>' +
+              '<span class="index-num">' + item.type + '</span>' +
+            '</div>' +
+            '<div style="font-weight: 700; font-size: 1rem; color: var(--on-surface);">' + item.name + '</div>' +
+            '<p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant); line-height: 1.5;">' + item.desc + '</p>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function toggleSectionDone(secNum) {
+      const idx = appState.completedSections.indexOf(secNum);
+      if (idx === -1) {
+        appState.completedSections.push(secNum);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      updateReadinessUI();
+      saveState();
+    }
+
+    function answerQuiz(qId, chosenBool) {
+      appState.quizAnswers[qId] = chosenBool;
+      renderQuiz();
+      updateReadinessUI();
+      saveState();
+    }
+
+    function setQuizFilter(mode) {
+      appState.quizFilter = mode;
+      renderQuiz();
+      saveState();
+    }
+
+    function renderQuiz() {
+      ['all', 'wrong', 'todo'].forEach(function (m) {
+        const btn = document.getElementById('qfilter-' + m);
+        if (btn) btn.classList.toggle('is-active', appState.quizFilter === m);
+      });
+
+      const container = document.getElementById('quiz-list-container');
+      if (!container) return;
+
+      const visible = QUIZ_DATA.filter(function (q) {
+        const hasAns = Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id);
+        if (appState.quizFilter === 'wrong') {
+          return hasAns && appState.quizAnswers[q.id] !== q.answer;
+        }
+        if (appState.quizFilter === 'todo') {
+          return !hasAns;
+        }
+        return true;
+      });
+
+      if (visible.length === 0) {
+        container.innerHTML =
+          '<div class="figure-card" style="text-align: center; padding: var(--space-xl);">' +
+            '<p style="margin: 0 0 10px; font-weight: 600;">현재 필터에 해당하는 문항이 없습니다.</p>' +
+            '<button type="button" class="btn btn-primary" onclick="setQuizFilter(\'all\')">전체 12문항 보기</button>' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = visible.map(function (q, i) {
+        const qIndex = QUIZ_DATA.findIndex(function (item) { return item.id === q.id; }) + 1;
+        const hasAns = Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id);
+        const userAns = appState.quizAnswers[q.id];
+        const isCorrect = hasAns && userAns === q.answer;
+
+        const cardClass = hasAns ? (isCorrect ? 'quiz-item is-correct' : 'quiz-item is-wrong') : 'quiz-item';
+        const oClass = (hasAns && userAns === true) ? (isCorrect ? 'ox-btn selected-correct' : 'ox-btn selected-wrong') : 'ox-btn';
+        const xClass = (hasAns && userAns === false) ? (isCorrect ? 'ox-btn selected-correct' : 'ox-btn selected-wrong') : 'ox-btn';
+        const fbClass = hasAns ? ('quiz-feedback is-visible ' + (isCorrect ? 'ok' : 'no')) : 'quiz-feedback';
+        const statusText = hasAns ? (isCorrect ? '정답입니다' : '오답입니다 · 함정을 다시 확인하세요') : '미응답';
+
+        return (
+          '<article class="' + cardClass + '" id="card-' + q.id + '">' +
+            '<div class="quiz-top">' +
+              '<span class="index-num">Q' + (qIndex < 10 ? '0' + qIndex : qIndex) + ' · ' + q.domain + '</span>' +
+              '<span class="dossier-meta">' + statusText + '</span>' +
+            '</div>' +
+            '<p class="quiz-question">' + q.statement + '</p>' +
+            '<div class="quiz-actions">' +
+              '<button type="button" class="' + oClass + '" onclick="answerQuiz(\'' + q.id + '\', true)">O (맞는 설명)</button>' +
+              '<button type="button" class="' + xClass + '" onclick="answerQuiz(\'' + q.id + '\', false)">X (오답 함정)</button>' +
+            '</div>' +
+            '<div class="' + fbClass + '">' + q.explanation + '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function updateReadinessUI() {
+      // Sections
+      const secCount = appState.completedSections.length;
+      for (let i = 1; i <= 6; i++) {
+        const done = appState.completedSections.indexOf(i) !== -1;
+        const btn = document.getElementById('done-btn-' + i);
+        const nav = document.getElementById('nav-sec-' + i);
+        if (btn) {
+          btn.classList.toggle('is-completed', done);
+          btn.textContent = done ? '학습 완료됨 (다시 눌러 해제)' : '이 단원 학습 완료 표시';
+        }
+        if (nav) {
+          nav.classList.toggle('is-done', done);
+        }
+      }
+
+      const secValEl = document.getElementById('kpi-sections-val');
+      const secBarEl = document.getElementById('kpi-sections-bar');
+      if (secValEl) secValEl.textContent = secCount + ' / 6 단원';
+      if (secBarEl) secBarEl.style.width = Math.round((secCount / 6) * 100) + '%';
+
+      // Quiz stats
+      let answered = 0;
+      let correct = 0;
+      QUIZ_DATA.forEach(function (q) {
+        if (Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id)) {
+          answered += 1;
+          if (appState.quizAnswers[q.id] === q.answer) correct += 1;
+        }
+      });
+
+      const qValEl = document.getElementById('kpi-quiz-val');
+      const qBarEl = document.getElementById('kpi-quiz-bar');
+      const qAccEl = document.getElementById('kpi-quiz-acc');
+      const headerMeta = document.getElementById('header-readiness-meta');
+
+      if (qValEl) qValEl.textContent = answered + ' / 12 문항';
+      if (qBarEl) qBarEl.style.width = Math.round((answered / 12) * 100) + '%';
+      if (qAccEl) {
+        qAccEl.textContent = answered === 0
+          ? '기출 오답 함정 12문항 판별 대기 중'
+          : ('정답 ' + correct + '문항 · 정답률 ' + Math.round((correct / answered) * 100) + '%');
+      }
+      if (headerMeta) {
+        headerMeta.textContent = '단원 점검 ' + secCount + '/6 · 오답 판별 ' + answered + '/12';
+      }
+
+      // Domain breakdown bars
+      const domains = ['왕별 발전', '통일 전쟁', '남북국·후삼국', '문화·유물 오답'];
+      const domainContainer = document.getElementById('domain-bars-container');
+      if (domainContainer) {
+        domainContainer.innerHTML = domains.map(function (dom) {
+          const items = QUIZ_DATA.filter(function (q) { return q.domain === dom; });
+          let domAns = 0;
+          let domCor = 0;
+          items.forEach(function (q) {
+            if (Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id)) {
+              domAns += 1;
+              if (appState.quizAnswers[q.id] === q.answer) domCor += 1;
+            }
+          });
+          const pct = items.length ? Math.round((domCor / items.length) * 100) : 0;
+          return (
+            '<div>' +
+              '<div class="domain-stat-label">' +
+                '<span>' + dom + '</span>' +
+                '<span class="index-num">' + domCor + '/' + items.length + ' 정답 (' + domAns + '응답)</span>' +
+              '</div>' +
+              '<div class="progress-track" aria-hidden="true">' +
+                '<div class="progress-fill" style="width: ' + pct + '%;"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+    }
+
+    function handleResetProgress(btn) {
+      const statusEl = document.getElementById('quiz-action-status');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '한 번 더 누르면 초기화됩니다';
+        if (statusEl) statusEl.textContent = '정말 모든 단원 체크와 퀴즈 답안을 지우려면 버튼을 한 번 더 누르세요.';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '학습 기록 초기화';
+      appState.completedSections = [];
+      appState.quizAnswers = {};
+      appState.quizFilter = 'all';
+      renderQuiz();
+      updateReadinessUI();
+      saveState();
+      if (statusEl) statusEl.textContent = '학습 완료 체크와 12문항 판별 기록을 초기화했습니다.';
+    }
+
+    function exportStudyNotes() {
+      const statusEl = document.getElementById('quiz-action-status');
+      const lines = [
+        '삼국·남북국 한국사 1급 마스터 브리핑 — 개인 학습 및 오답 요약',
+        '============================================================',
+        '단원 완료 현황: ' + appState.completedSections.length + ' / 6 단원',
+        ''
+      ];
+
+      let wrongCount = 0;
+      QUIZ_DATA.forEach(function (q, idx) {
+        const hasAns = Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id);
+        const userAns = appState.quizAnswers[q.id];
+        const status = !hasAns ? '미응답' : (userAns === q.answer ? '정답' : '오답');
+        if (hasAns && userAns !== q.answer) wrongCount += 1;
+        lines.push('[' + (idx + 1) + '] (' + q.domain + ' / ' + status + ') ' + q.statement);
+        lines.push(' -> 해설: ' + q.explanation);
+        lines.push('');
+      });
+
+      lines.push('총 오답 문항 수: ' + wrongCount + '문항');
+      const content = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: '삼국남북국_1급_오답요약.txt'
+        });
+        if (statusEl) statusEl.textContent = '개인 학습 및 오답 요약 파일(.txt)을 내보냈습니다.';
+      } else {
+        if (statusEl) statusEl.textContent = '미리보기 환경에서는 파일 내보내기가 호스트 뷰어에서 지원됩니다.';
+      }
+    }
+
+    // =========================================================
+    // 4. INITIALIZATION & PERSISTENCE RESTORATION
+    // =========================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.centuryFilter === 'string') appState.centuryFilter = saved.centuryFilter;
+            if (typeof saved.timelineStep === 'number') appState.timelineStep = saved.timelineStep;
+            if (typeof saved.nsView === 'string') appState.nsView = saved.nsView;
+            if (typeof saved.selectedMonk === 'string') appState.selectedMonk = saved.selectedMonk;
+            if (typeof saved.artifactFilter === 'string') appState.artifactFilter = saved.artifactFilter;
+            if (typeof saved.quizFilter === 'string') appState.quizFilter = saved.quizFilter;
+            if (Array.isArray(saved.completedSections)) appState.completedSections = saved.completedSections;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults if getAppState fails
+      }
+
+      applyCenturyFilter();
+      applyTimelineStep();
+      applyNorthSouthView();
+      applyMonkSelection();
+      applyArtifactFilter();
+      renderQuiz();
+      updateReadinessUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

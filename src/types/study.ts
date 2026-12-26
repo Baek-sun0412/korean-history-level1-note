@@ -54,6 +54,8 @@ export interface EraMeta {
   barClass: string
   dotClass: string
   description: string
+  briefingPath: string
+  briefingTitle: string
 }
 
 export interface StudyCard {

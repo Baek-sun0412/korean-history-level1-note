@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>선사·초기국가 한국사 1급 실전 브리핑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --input-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e4eef2;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --error-container: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e3f0ea;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Fonts (Korean first for non-Latin coverage) */
+      --font-headline: 'Noto Serif KR', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans KR', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    a { color: var(--secondary); }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.3;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .dossier-index {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 65ch;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 68ch;
+    }
+
+    /* Jump index strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* KPI / Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Buttons and Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--input-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-outline {
+      background-color: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline[data-armed="true"] {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+      line-height: 1.4;
+    }
+    .tag-secondary {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Section 01: Era Stepper & Detail */
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .era-card {
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .era-card:hover {
+      background-color: var(--surface-container);
+    }
+    .era-card[aria-pressed="true"] {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 0 4px 0 0 var(--primary-container), 0 0 0 1.5px var(--outline);
+    }
+    .era-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .era-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+    .era-sub {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .era-mini {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .era-detail-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .era-detail-block h3 {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-sm);
+    }
+    .detail-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-title {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .trap-box {
+      background-color: var(--error-container);
+      border-left: 3px solid var(--error);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+    }
+    .trap-box strong {
+      color: var(--error);
+    }
+
+    /* Section 02: Artifact & Site Filter + Specimen Grid */
+    .controls-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 220px;
+      flex: 0 1 280px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+    .text-input:focus {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .specimen-wrapper { container-type: inline-size; }
+    .specimen-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .specimen-card.is-trap {
+      box-shadow: inset 3px 0 0 0 var(--error);
+    }
+    .specimen-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .specimen-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+    }
+    .specimen-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .specimen-clue {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: auto;
+    }
+
+    /* Trap Pairs Matrix */
+    .trap-pairs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .pair-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .pair-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+    .pair-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .pair-side {
+      background-color: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+    }
+    .pair-side strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 03: Gojoseon & 8-Article Law Decoder */
+    .gojoseon-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .timeline-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .timeline-era {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      background-color: var(--secondary-container);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--rounded);
+      text-align: center;
+    }
+    .timeline-body h4 {
+      margin: 0 0 var(--space-xs);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .timeline-body p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .law-decoder {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .law-decoder h3 {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .law-clauses {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .law-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .law-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .law-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .law-traits {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .trait-chip {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--background);
+      font-size: 0.875rem;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .trait-chip.is-active {
+      background-color: var(--tertiary-container);
+      box-shadow: inset 0 0 0 1.5px var(--tertiary);
+    }
+    .trait-chip strong {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: 2px;
+    }
+    .trait-chip span {
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    /* Section 04: Early States Comparison Table & Cross-Traps */
+    .state-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .table-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9375rem;
+    }
+    .briefing-table thead th {
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .briefing-table tbody td,
+    .briefing-table tbody th {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      text-align: left;
+    }
+    .briefing-table tbody tr:last-child td,
+    .briefing-table tbody tr:last-child th {
+      border-bottom: none;
+    }
+    .briefing-table tbody tr.is-highlighted {
+      background-color: var(--tertiary-container);
+    }
+    .briefing-table tbody tr.is-dimmed {
+      opacity: 0.45;
+    }
+    .state-name-cell {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cross-trap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 05: Quiz & Persistent Mastery Checklist */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-stem {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .opt-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-correct {
+      background-color: var(--positive-container);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background-color: var(--error-container);
+      border-left: 3px solid var(--error);
+    }
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .quiz-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--input-border);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-dot[aria-current="true"] {
+      box-shadow: 0 0 0 2px var(--outline);
+    }
+    .q-dot.dot-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .q-dot.dot-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Checklist sidebar */
+    .checklist-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .checklist-items {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-row-text {
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+    .checklist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .status-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+      min-height: 1.3em;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .era-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .era-detail-panel,
+      .gojoseon-layout,
+      .quiz-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .era-grid,
+      .pair-split,
+      .law-traits { grid-template-columns: minmax(0, 1fr); }
+      .timeline-item { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e89'/%3E%3Cpath d='M18 20h12c3.3 0 6 2.7 6 6v20c0-2.2-1.8-4-4-4H18V20zm28 0H34c-3.3 0-6 2.7-6 6v20c0-2.2 1.8-4 4-4h14V20z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="./site-bridge.js" data-era="01-prehistoric"></script>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">한국사 1급 실전 브리핑</span>
+          <span class="dossier-meta">선사 시대 · 고조선 · 초기 국가 5국</span>
+        </div>
+        <span class="dossier-index">DOSSIER 01 / 05</span>
+      </div>
+
+      <h1 class="title">선사·초기국가 한국사 1급 핵심 브리핑</h1>
+      <p class="standfirst">유적지와 출토 유물로 시대를 특정하고, 신석기·청동기 오답 함정과 초기 국가(부여·고구려·옥저·동예·삼한)의 교차 선지를 단번에 가르는 구조화 학습 가이드.</p>
+
+      <nav class="toc-strip" aria-label="섹션 바로가기">
+        <a class="toc-link" href="#sec-eras"><span class="toc-num">01</span> 시대 전환 흐름</a>
+        <a class="toc-link" href="#sec-artifacts"><span class="toc-num">02</span> 유물·유적 판별기</a>
+        <a class="toc-link" href="#sec-gojoseon"><span class="toc-num">03</span> 고조선·8조법</a>
+        <a class="toc-link" href="#sec-states"><span class="toc-num">04</span> 초기 5국 비교</a>
+        <a class="toc-link" href="#sec-quiz"><span class="toc-num">05</span> 실전 함정 퀴즈</a>
+      </nav>
+    </header>
+
+    <!-- TOP KPI SUMMARY -->
+    <section aria-label="핵심 학습 지표">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-card-top">
+            <span class="figure-label">시대 발전 축</span>
+            <span class="index-num">01</span>
+          </div>
+          <div class="figure-value">구석기 → 철기</div>
+          <p class="figure-note">이동·평등 → 정착·농경 → 벼농사·계급 → 연맹왕국</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-top">
+            <span class="figure-label">고조선 핵심 분기</span>
+            <span class="index-num">02</span>
+          </div>
+          <div class="figure-value">BC 194 / BC 108</div>
+          <p class="figure-note">위만 조선 성립(중계 무역) 및 한 무제 침략 멸망</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-top">
+            <span class="figure-label">초기 국가 비교 대상</span>
+            <span class="index-num">03</span>
+          </div>
+          <div class="figure-value">5개국 교차 출제</div>
+          <p class="figure-note">부여·고구려(연맹왕국) vs 옥저·동예·삼한(군장국가)</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-top">
+            <span class="figure-label">실전 진단 달성도</span>
+            <span class="index-num">04</span>
+          </div>
+          <div class="figure-value" id="kpi-mastery">0 / 8 문항</div>
+          <p class="figure-note" id="kpi-checklist">오답 체크리스트 0 / 6 완료</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: CHRONOLOGICAL ERA PROGRESSION -->
+    <section id="sec-eras" aria-labelledby="heading-eras">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 시대 흐름</span>
+          <span class="dossier-meta">도구와 경제의 변화가 주거·사회 구조를 결정한다</span>
+        </div>
+        <span class="dossier-index">4 STAGES</span>
+      </div>
+      <h2 class="section-heading" id="heading-eras">구석기에서 철기까지: 시대별 핵심 단서</h2>
+      <p class="section-lede">한국사 1급 1~2번 문항은 유물이나 유적지 단서 하나로 시대를 묻습니다. 각 시대를 선택해 주거·경제·사회·함정 포인트를 확인하세요.</p>
+
+      <div class="era-grid" role="group" aria-label="선사 및 금속기 시대 선택">
+        <button type="button" class="era-card" data-era="paleo" aria-pressed="true" onclick="selectEra('paleo')">
+          <div class="era-card-head">
+            <span class="era-title">구석기 시대</span>
+            <span class="index-num">STAGE 01</span>
+          </div>
+          <span class="era-sub">뗀석기 · 이동 생활</span>
+          <p class="era-mini">연천 전곡리, 공주 석장리 / 동굴·막집 / 평등 사회</p>
+        </button>
+
+        <button type="button" class="era-card" data-era="neo" aria-pressed="false" onclick="selectEra('neo')">
+          <div class="era-card-head">
+            <span class="era-title">신석기 시대</span>
+            <span class="index-num">STAGE 02</span>
+          </div>
+          <span class="era-sub">간석기 · 농경·정착</span>
+          <p class="era-mini">서울 암사동, 부산 동삼동, 제주 고산리 / 빗살무늬 토기</p>
+        </button>
+
+        <button type="button" class="era-card" data-era="bronze" aria-pressed="false" onclick="selectEra('bronze')">
+          <div class="era-card-head">
+            <span class="era-title">청동기 시대</span>
+            <span class="index-num">STAGE 03</span>
+          </div>
+          <span class="era-sub">벼농사 · 계급 발생</span>
+          <p class="era-mini">부여 송국리, 여주 흔암리 / 반달 돌칼·고인돌·비파형 동검</p>
+        </button>
+
+        <button type="button" class="era-card" data-era="iron" aria-pressed="false" onclick="selectEra('iron')">
+          <div class="era-card-head">
+            <span class="era-title">철기 시대</span>
+            <span class="index-num">STAGE 04</span>
+          </div>
+          <span class="era-sub">철제 농기구 · 독자 청동기</span>
+          <p class="era-mini">창원 다호리 / 세형 동검·거푸집·명도전·널무덤</p>
+        </button>
+      </div>
+
+      <div class="era-detail-panel" id="era-detail-panel" aria-live="polite">
+        <div class="era-detail-block">
+          <h3 id="era-detail-title">구석기 시대: 사냥·채집과 이동 생활</h3>
+          <ul class="detail-list" id="era-detail-list">
+            <li><strong>대표 도구(뗀석기)</strong>: 주먹도끼, 찍개, 후기 슴베찌르개</li>
+            <li><strong>주거와 사회</strong>: 동굴이나 강가의 막집에 거주하며 무리를 지어 이동하는 평등 사회</li>
+            <li><strong>대표 유적지</strong>: 연천 전곡리(아슐리안형 주먹도끼), 공주 석장리</li>
+          </ul>
+          <div class="trap-box" id="era-detail-trap">
+            <strong>1급 기출 함정 주의</strong>: 후기 구석기 유물인 <strong>슴베찌르개</strong>를 신석기 간석기로 착각하거나, 구석기에 토기(빗살무늬)가 사용되었다는 선지에 속지 마세요.
+          </div>
+        </div>
+        <div class="aside-box">
+          <div class="aside-title">
+            <i data-lucide="compass" width="16" height="16" aria-hidden="true"></i>
+            <span>연속 변화 요약</span>
+          </div>
+          <p id="era-detail-flow" style="margin: 0; font-size: 0.9375rem;">구석기(평등·이동·막집·뗀석기)에서 출발해 신석기 혁명(정착·움집·간석기)을 거쳐, 청동기 벼농사 확대와 함께 사유재산·계급이 등장하고 철기 보급으로 연맹왕국이 성장했습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ARTIFACT & SITE CLASSIFIER + NEOLITHIC VS BRONZE TRAPS -->
+    <section id="sec-artifacts" aria-labelledby="heading-artifacts">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 유적·유물 판별</span>
+          <span class="dossier-meta">신석기 vs 청동기 · 청동기 vs 철기 함정 집중 분류</span>
+        </div>
+        <span class="dossier-index" id="specimen-count-label">14 SPECIMENS</span>
+      </div>
+      <h2 class="section-heading" id="heading-artifacts">유적지·유물 시대 판별기와 4대 오답 함정</h2>
+      <p class="section-lede">유적지 이름과 토기·석기 조합을 짝으로 고정해야 합니다. 특히 민무늬 토기·붉은 간토기·반달 돌칼은 청동기이고, 갈돌·갈판은 신석기 간석기입니다.</p>
+
+      <div class="controls-toolbar">
+        <div class="filter-group" role="group" aria-label="유물 시대 필터">
+          <button type="button" class="btn btn-secondary filter-btn" data-filter="all" aria-pressed="true" onclick="filterSpecimens('all')">전체 14개</button>
+          <button type="button" class="btn btn-secondary filter-btn" data-filter="paleo-neo" aria-pressed="false" onclick="filterSpecimens('paleo-neo')">구석기·신석기</button>
+          <button type="button" class="btn btn-secondary filter-btn" data-filter="bronze-iron" aria-pressed="false" onclick="filterSpecimens('bronze-iron')">청동기·철기</button>
+          <button type="button" class="btn btn-secondary filter-btn" data-filter="traps" aria-pressed="false" onclick="filterSpecimens('traps')">기출 오답 함정만</button>
+        </div>
+
+        <div class="search-field">
+          <label class="field-label" for="artifact-search">유물·유적지 키워드 검색</label>
+          <input type="search" id="artifact-search" class="text-input" placeholder="예: 암사동, 반달 돌칼, 세형 동검" oninput="searchSpecimens(this.value)">
+        </div>
+      </div>
+
+      <div class="specimen-grid" id="specimen-grid"></div>
+
+      <!-- 4 Classic Trap Pairs -->
+      <div class="trap-pairs-grid" aria-label="시대 혼동 최빈출 4대 쌍">
+        <div class="pair-card">
+          <h3 class="pair-title">함정 01 · 토기 형태와 시기 구분</h3>
+          <div class="pair-split">
+            <div class="pair-side">
+              <strong>신석기: 빗살무늬 토기</strong>
+              강가에 세우기 좋은 뾰족 밑 형태. 서울 암사동 대표 출토.
+            </div>
+            <div class="pair-side">
+              <strong>청동기: 민무늬·붉은 간토기</strong>
+              미송리식 토기와 함께 모두 청동기! 신석기로 착각 주의.
+            </div>
+          </div>
+        </div>
+
+        <div class="pair-card">
+          <h3 class="pair-title">함정 02 · 간석기·석기 농기구 구분</h3>
+          <div class="pair-split">
+            <div class="pair-side">
+              <strong>신석기: 갈돌·갈판</strong>
+              조·피·수수 등 밭작물을 갈아 먹던 신석기 간석기.
+            </div>
+            <div class="pair-side">
+              <strong>청동기: 반달 돌칼</strong>
+              벼 이삭을 자르던 석기. 청동기에도 농기구는 돌·나무 사용!
+            </div>
+          </div>
+        </div>
+
+        <div class="pair-card">
+          <h3 class="pair-title">함정 03 · 동검과 청동 거울 구분</h3>
+          <div class="pair-split">
+            <div class="pair-side">
+              <strong>청동기: 비파형 동검·거친무늬 거울</strong>
+              요령~한반도에 걸쳐 광범위하게 분포.
+            </div>
+            <div class="pair-side">
+              <strong>철기: 세형 동검·잔무늬 거울</strong>
+              거푸집과 함께 출토 → 한반도 독자 청동기 제작 증거.
+            </div>
+          </div>
+        </div>
+
+        <div class="pair-card">
+          <h3 class="pair-title">함정 04 · 경제·사회 변화 구분</h3>
+          <div class="pair-split">
+            <div class="pair-side">
+              <strong>신석기: 조·피·수수·평등</strong>
+              농경·목축 시작, 가락바퀴·뼈바늘(의복), 애니미즘·토테미즘·샤머니즘.
+            </div>
+            <div class="pair-side">
+              <strong>청동기: 벼농사·계급 발생</strong>
+              잉여 생산물 증가로 사유 재산·계급·군장 국가 및 고인돌 등장.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: GOJOSEON & 8-ARTICLE LAW DECODER -->
+    <section id="sec-gojoseon" aria-labelledby="heading-gojoseon">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 고조선과 위만 조선</span>
+          <span class="dossier-meta">청동기 기반 건국 → 철기 수용과 중계 무역 → 기원전 108년 멸망</span>
+        </div>
+        <span class="dossier-index">8-ARTICLE LAW</span>
+      </div>
+      <h2 class="section-heading" id="heading-gojoseon">고조선의 성장과 8조법 사료 해독기</h2>
+      <p class="section-lede">단군 조선은 청동기 문화를 바탕으로 세워졌으며, 위만 조선 시기에 철기를 본격 수용해 한과 진(辰) 사이 중계 무역을 독점했습니다. 아래 8조법 조항을 눌러 사료가 증명하는 사회상을 연결해 보세요.</p>
+
+      <div class="gojoseon-layout">
+        <div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <span class="timeline-era">건국기<br>청동기</span>
+              <div class="timeline-body">
+                <h4>단군왕검의 고조선 건국 (제정일치)</h4>
+                <p>청동기 문화를 바탕으로 건국. 제사장(단군)과 정치 지배자(왕검)의 권력이 합쳐진 제정일치 사회였습니다.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-era">BC 3세기</span>
+              <div class="timeline-body">
+                <h4>왕위 세습과 관직 체계 정비</h4>
+                <p>부왕·준왕으로 왕위가 세습되고, 상·대부·장군 등의 관직을 두어 국가 체제를 갖추었습니다.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-era">BC 194경</span>
+              <div class="timeline-body">
+                <h4>위만 조선 성립과 중계 무역 독점</h4>
+                <p>철기 문화를 갖춘 위만이 준왕을 몰아내고 집권. 철기 본격 수용과 한·진(辰) 사이 중계 무역 독점으로 번성했습니다.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-era">BC 108</span>
+              <div class="timeline-body">
+                <h4>한 무제 침략과 왕검성 함락</h4>
+                <p>한 무제의 침략에 맞서 싸웠으나 왕검성이 함락되며 멸망했고, 옛 고조선 땅에는 한사군이 설치되었습니다.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="trap-box">
+            <strong>오답 함정 2가지</strong>: ① 고조선이 처음부터 <em>철기 문화</em>로 건국됐다는 선지는 오답(건국은 청동기). ② 위만 조선이 한의 침략을 물리치고 오래 존속했다는 선지도 오답(기원전 108년 멸망).
+          </div>
+        </div>
+
+        <div class="law-decoder">
+          <h3>현존 8조법 사료 해독기</h3>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">조항을 선택하면 해당 사료 단서가 가리키는 고조선 사회의 특징이 강조됩니다.</p>
+
+          <div class="law-clauses" role="group" aria-label="8조법 조항 선택">
+            <button type="button" class="law-btn" data-law="kill" aria-pressed="true" onclick="selectLaw('kill')">
+              <span><strong>제1조</strong> 사람을 죽인 자는 즉시 죽인다</span>
+              <span class="index-num">해독</span>
+            </button>
+            <button type="button" class="law-btn" data-law="injure" aria-pressed="false" onclick="selectLaw('injure')">
+              <span><strong>제2조</strong> 남에게 상해를 입힌 자는 곡식으로 갚는다</span>
+              <span class="index-num">해독</span>
+            </button>
+            <button type="button" class="law-btn" data-law="steal" aria-pressed="false" onclick="selectLaw('steal')">
+              <span><strong>제3조</strong> 도둑질한 자는 노비로 삼고, 속죄하려면 50만 전을 낸다</span>
+              <span class="index-num">해독</span>
+            </button>
+          </div>
+
+          <div class="law-traits" id="law-traits">
+            <div class="trait-chip is-active" data-trait="life">
+              <strong>생명 존중</strong>
+              <span>살인에 사형으로 대응해 개인 생명을 중시함</span>
+            </div>
+            <div class="trait-chip" data-trait="labor">
+              <strong>노동력·농경 중시</strong>
+              <span>상해를 노동력 손실로 보고 곡식으로 배상함</span>
+            </div>
+            <div class="trait-chip" data-trait="property">
+              <strong>사유 재산·계급 사회</strong>
+              <span>절도 처벌과 노비 전락을 통해 계급 존재 확인</span>
+            </div>
+            <div class="trait-chip" data-trait="money">
+              <strong>화폐 사용</strong>
+              <span>속죄 시 50만 전을 납부하는 화폐 유통 증거</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: EARLY STATES 5-NATION COMPARISON & CROSS-TRAPS -->
+    <section id="sec-states" aria-labelledby="heading-states">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 초기 국가 비교</span>
+          <span class="dossier-meta">부여 · 고구려 · 옥저 · 동예 · 삼한 교차 출제 대비</span>
+        </div>
+        <span class="dossier-index">5 STATES MATRIX</span>
+      </div>
+      <h2 class="section-heading" id="heading-states">사료 한 줄로 나라를 특정하는 초기 국가 5국 매트릭스</h2>
+      <p class="section-lede">초기 국가 문제는 사료 한 줄(특산물·결혼·벌금)로 나라를 특정한 뒤, 다른 선지에서 같은 나라의 제천 행사나 풍습을 고르게 출제합니다. 나라 버튼을 눌러 집중 비교해 보세요.</p>
+
+      <div class="state-controls" role="group" aria-label="초기 국가 하이라이트 선택">
+        <button type="button" class="btn btn-secondary state-btn" data-state="all" aria-pressed="true" onclick="highlightState('all')">5개국 전체 비교</button>
+        <button type="button" class="btn btn-secondary state-btn" data-state="buyeo" aria-pressed="false" onclick="highlightState('buyeo')">부여 (12월 영고)</button>
+        <button type="button" class="btn btn-secondary state-btn" data-state="goguryeo" aria-pressed="false" onclick="highlightState('goguryeo')">고구려 (10월 동맹)</button>
+        <button type="button" class="btn btn-secondary state-btn" data-state="okjeo" aria-pressed="false" onclick="highlightState('okjeo')">옥저 (제천 기록 없음)</button>
+        <button type="button" class="btn btn-secondary state-btn" data-state="dongye" aria-pressed="false" onclick="highlightState('dongye')">동예 (10월 무천)</button>
+        <button type="button" class="btn btn-secondary state-btn" data-state="samhan" aria-pressed="false" onclick="highlightState('samhan')">삼한 (5·10월 제천)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th scope="col">국가</th>
+              <th scope="col">발전·정치 체제</th>
+              <th scope="col">제천 행사</th>
+              <th scope="col">혼인·장례·법률</th>
+              <th scope="col">경제·특산물</th>
+            </tr>
+          </thead>
+          <tbody id="states-tbody">
+            <tr data-state="buyeo">
+              <th scope="row" class="state-name-cell">부여</th>
+              <td>연맹 왕국 · 왕 + 마가·우가·저가·구가(사출도 통치)</td>
+              <td><strong>12월 영고</strong><br><span class="tag">겨울 수렵 전통</span></td>
+              <td><strong>1책 12법</strong>(절도 12배), 형사취수제, 순장, 우제점복</td>
+              <td>반농반목 · 말, 주옥, 모피</td>
+            </tr>
+            <tr data-state="goguryeo">
+              <th scope="row" class="state-name-cell">고구려</th>
+              <td>연맹 왕국 · 5부족 귀족 합좌 기구(<strong>제가 회의</strong>)</td>
+              <td><strong>10월 동맹</strong></td>
+              <td><strong>서옥제</strong>(데릴사위제), 형사취수제(부여와 공통)</td>
+              <td>산악 지대 약탈 경제 · 부경(창고)</td>
+            </tr>
+            <tr data-state="okjeo">
+              <th scope="row" class="state-name-cell">옥저</th>
+              <td>군장 국가(고구려 압박) · 읍군·삼로 지배</td>
+              <td><span class="tag tag-error">교과서 기록 없음</span></td>
+              <td><strong>민며느리제</strong>, <strong>골장제</strong>(가족 공동묘)</td>
+              <td>소금·어물(해산물 공납)</td>
+            </tr>
+            <tr data-state="dongye">
+              <th scope="row" class="state-name-cell">동예</th>
+              <td>군장 국가(고구려 압박) · 읍군·삼로 지배</td>
+              <td><strong>10월 무천</strong></td>
+              <td><strong>책화</strong>(영역 침범 시 배상), 족외혼</td>
+              <td><strong>단궁·과하마·반어피</strong></td>
+            </tr>
+            <tr data-state="samhan">
+              <th scope="row" class="state-name-cell">삼한<br><small style="font-weight: 500; color: var(--on-surface-variant);">(마한·진한·변한)</small></th>
+              <td>군장 국가 · 신지·읍차(정치) + 천군·<strong>소도</strong>(제정분리)</td>
+              <td><strong>5월 수릿날 · 10월 계절제</strong></td>
+              <td>제정분리(소도는 군장 권력 불가침 지역)</td>
+              <td>벼농사 발달 · <strong>변한의 철(덩이쇠)</strong> 낙랑·왜 수출</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Cross-Trap Cards -->
+      <div class="cross-trap-grid">
+        <div class="figure-card">
+          <div class="figure-card-top">
+            <span class="tag tag-error">교차 함정 A</span>
+            <span class="index-num">법률 혼동</span>
+          </div>
+          <div class="figure-value" style="font-size: 1.1rem;">책화(동예) vs 1책 12법(부여)</div>
+          <p class="figure-note"><strong>책화</strong>는 동예의 씨족 간 영역 침범 시 소·말 등으로 배상하는 풍습이고, <strong>1책 12법</strong>은 부여의 절도 12배 배상법입니다.</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-top">
+            <span class="tag tag-error">교차 함정 B</span>
+            <span class="index-num">혼인 혼동</span>
+          </div>
+          <div class="figure-value" style="font-size: 1.1rem;">서옥제 vs 민며느리제 vs 형사취수제</div>
+          <p class="figure-note">고구려는 <strong>서옥제</strong>(데릴사위), 옥저는 <strong>민며느리제</strong>입니다. <strong>형사취수제</strong>는 부여·고구려 공통 풍습이며 옥저 풍습이 아닙니다.</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-top">
+            <span class="tag tag-error">교차 함정 C</span>
+            <span class="index-num">신앙·제천 혼동</span>
+          </div>
+          <div class="figure-value" style="font-size: 1.1rem;">소도(삼한만) · 영고(12월)</div>
+          <p class="figure-note"><strong>소도</strong>와 <strong>천군</strong>(제정분리)은 부여·고구려가 아닌 삼한에만 존재합니다. 부여 <strong>영고</strong>만 12월이고, 동맹·무천은 10월, 삼한은 5월·10월입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: INTERACTIVE QUIZ & PERSISTENT CHECKLIST -->
+    <section id="sec-quiz" aria-labelledby="heading-quiz">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 실전 진단</span>
+          <span class="dossier-meta">기출 오답 포인트 8문항 훈련 · 학습 기록 자동 저장</span>
+        </div>
+        <span class="dossier-index">DIAGNOSTIC</span>
+      </div>
+      <h2 class="section-heading" id="heading-quiz">선사·초기국가 1급 함정 실전 퀴즈</h2>
+      <p class="section-lede">사료 단서를 읽고 함정 선지를 피해 정답을 고르세요. 퀴즈 진행 현황과 오른쪽 오답 체크리스트는 브라우저 세션에 자동 저장됩니다.</p>
+
+      <div class="quiz-layout">
+        <!-- Quiz Card -->
+        <div class="quiz-card">
+          <div class="quiz-progress-row">
+            <span class="dossier-index" id="quiz-counter">문항 1 / 8</span>
+            <span class="tag tag-secondary" id="quiz-topic-tag">신석기 vs 청동기</span>
+          </div>
+
+          <div class="quiz-stem" id="quiz-stem"></div>
+          <h3 class="quiz-question" id="quiz-question"></h3>
+
+          <div class="quiz-options" id="quiz-options"></div>
+
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+
+          <div class="quiz-nav">
+            <div class="quiz-dots" id="quiz-dots" aria-label="문항 이동"></div>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" id="btn-prev-q" onclick="moveQuestion(-1)">이전</button>
+              <button type="button" class="btn btn-primary" id="btn-next-q" onclick="moveQuestion(1)">다음 문항</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mastery Checklist & Persistence Controls -->
+        <aside class="checklist-card" aria-label="기출 오답 체크리스트">
+          <div class="figure-card-top">
+            <h3 style="font-family: var(--font-headline); margin: 0; font-size: 1.15rem;">1급 함정 정복 체크리스트</h3>
+            <span class="index-num" id="checklist-ratio">0 / 6</span>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0;">헷갈리기 쉬운 6가지 교차 함정을 점검하고 완료 표시를 남기세요.</p>
+
+          <div class="checklist-items" id="checklist-items">
+            <label class="check-row">
+              <input type="checkbox" data-check-id="trap-pottery" onchange="toggleChecklist('trap-pottery', this.checked)">
+              <span class="check-row-text"><strong>빗살무늬 vs 민무늬·붉은 간토기</strong>: 뾰족 밑은 신석기, 민무늬·미송리식·붉은 간토기는 청동기</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check-id="trap-stone" onchange="toggleChecklist('trap-stone', this.checked)">
+              <span class="check-row-text"><strong>갈돌·갈판 vs 반달 돌칼</strong>: 갈돌·갈판은 신석기, 반달 돌칼과 벼농사는 청동기</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check-id="trap-dagger" onchange="toggleChecklist('trap-dagger', this.checked)">
+              <span class="check-row-text"><strong>비파형 vs 세형 동검</strong>: 비파형·거친무늬 거울은 청동기, 세형·잔무늬·거푸집은 철기</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check-id="trap-gojoseon" onchange="toggleChecklist('trap-gojoseon', this.checked)">
+              <span class="check-row-text"><strong>고조선 건국·멸망</strong>: 단군은 청동기(제정일치), 위만은 철기(BC 194), BC 108년 멸망</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check-id="trap-marriage" onchange="toggleChecklist('trap-marriage', this.checked)">
+              <span class="check-row-text"><strong>혼인·법률 교차</strong>: 고구려 서옥제 / 옥저 민며느리제 / 부여 1책 12법 / 동예 책화</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check-id="trap-festival" onchange="toggleChecklist('trap-festival', this.checked)">
+              <span class="check-row-text"><strong>제천·제정분리</strong>: 영고 12월(부여), 동맹·무천 10월, 옥저 기록 없음, 소도는 삼한만</span>
+            </label>
+          </div>
+
+          <div class="checklist-actions">
+            <button type="button" class="btn btn-secondary" onclick="exportStudyReport()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              <span>학습 기록 내보내기</span>
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-state" data-armed="false" onclick="resetStudyState(this)">
+              <span>학습 기록 초기화</span>
+            </button>
+          </div>
+          <p class="status-note" id="save-status-note" aria-live="polite">학습 기록은 자동 저장됩니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>자료 출처: 선사·초기국가 한국사 1급 학습 소스 (자체 오답 노트 및 공적 한국사 사실 기반 실전 요약)</span>
+      <span>구성: 시대 전환 · 유물 판별 · 고조선 8조법 · 초기 5국 비교 · 실전 진단</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. Source-Grounded Datasets (backtick literals throughout)
+    // =========================================================================
+    const ERA_DATA = {
+      paleo: {
+        title: `구석기 시대: 사냥·채집과 이동 생활`,
+        items: [
+          `<strong>대표 도구(뗀석기)</strong>: 주먹도끼, 찍개, 후기 슴베찌르개`,
+          `<strong>주거와 사회</strong>: 동굴이나 강가의 막집에 살며 사냥·채집으로 이동 생활(평등 사회)`,
+          `<strong>대표 유적지</strong>: 연천 전곡리(주먹도끼), 공주 석장리`
+        ],
+        trap: `<strong>1급 기출 함정 주의</strong>: 후기 구석기 사냥 도구인 <strong>슴베찌르개</strong>를 신석기 간석기로 착각하거나, 구석기 유적지에서 토기·농경이 나왔다는 선지를 고르지 마세요.`,
+        flow: `구석기(평등·이동·막집·뗀석기)에서 출발해 신석기 혁명으로 정착 생활이 열렸습니다.`
+      },
+      neo: {
+        title: `신석기 시대: 농경·목축 시작과 정착 생활`,
+        items: [
+          `<strong>대표 도구·토기</strong>: 간석기(갈돌과 갈판), 빗살무늬 토기(강가에 세우기 좋은 뾰족 밑), 가락바퀴와 뼈바늘(의복 제작)`,
+          `<strong>주거·경제·신앙</strong>: 강가·바닷가 원형 또는 모서리 둥근 반지하 움집, 조·피·수수 재배, 애니미즘·토테미즘·샤머니즘`,
+          `<strong>대표 유적지</strong>: 서울 암사동(빗살무늬 토기), 부산 동삼동(조개더미), 제주 고산리`
+        ],
+        trap: `<strong>1급 기출 함정 주의</strong>: 신석기 시대에 <strong>벼농사</strong>가 시작됐다거나 <strong>반달 돌칼·고인돌·민무늬 토기·계급</strong>이 나타났다는 선지는 모두 청동기 설명이므로 오답입니다.`,
+        flow: `신석기(평등·정착·움집·간석기)에서 생산력이 커지며 청동기 시대의 벼농사·계급 사회로 이어졌습니다.`
+      },
+      bronze: {
+        title: `청동기 시대: 벼농사 확대와 계급·군장 국가 등장`,
+        items: [
+          `<strong>대표 유물·무덤</strong>: 비파형 동검(요령~한반도 광범위), 거친무늬 거울, 미송리식 토기, 민무늬 토기, 붉은 간토기, 반달 돌칼, 고인돌·돌널무덤`,
+          `<strong>사회 변화</strong>: 벼농사 확대와 잉여 생산물 증가로 사유 재산과 계급 발생, 군장 국가(고조선 등) 등장`,
+          `<strong>대표 유적지</strong>: 부여 송국리(주거지·탄화미), 여주 흔암리, 강화·화순·고창 고인돌`
+        ],
+        trap: `<strong>1급 기출 함정 주의</strong>: 청동기 시대에도 농기구는 청동이 아니라 여전히 <strong>돌(반달 돌칼)과 나무</strong>로 만들었습니다. 비파형 동검은 청동기, 세형 동검은 철기입니다.`,
+        flow: `청동기(비파형 동검·고인돌·거친무늬 거울)의 군장 사회는 철기 보급과 함께 연맹 왕국으로 발전했습니다.`
+      },
+      iron: {
+        title: `철기 시대: 철제 농기구·무기와 독자 청동기 문화`,
+        items: [
+          `<strong>대표 유물·무덤</strong>: 세형 동검(한반도 독자 양식), 잔무늬 거울, 거푸집(청동기 자체 제작), 창원 다호리 붓, 중국 화폐(명도전·반량전·오수전), 널무덤·독무덤`,
+          `<strong>사회 변화</strong>: 철제 농기구·무기 보급으로 생산력과 정복 활동 증대, 중국과의 교역 활발`,
+          `<strong>대표 유적지</strong>: 창원 다호리 유적(붓 출토)`
+        ],
+        trap: `<strong>1급 기출 함정 주의</strong>: 세형 동검과 잔무늬 거울은 이름은 청동기 유물이지만 <strong>철기 시대(한반도 독자 제작)</strong> 유물입니다. 명도전·반량전·오수전은 중국과의 교역 단서입니다.`,
+        flow: `철기 보급 이후 만주·한반도에 위만 조선과 초기 국가(부여·고구려·옥저·동예·삼한)가 성장했습니다.`
+      }
+    };
+
+    const SPECIMENS = [
+      {
+        name: `연천 전곡리 · 공주 석장리`,
+        era: `구석기`,
+        group: `paleo-neo`,
+        isTrap: false,
+        desc: `주먹도끼 등 뗀석기가 출토된 한반도 대표 구석기 유적지입니다.`,
+        clue: `단서: 아슐리안형 주먹도끼, 막집·동굴 이동 생활`
+      },
+      {
+        name: `슴베찌르개`,
+        era: `구석기(후기)`,
+        group: `paleo-neo`,
+        isTrap: true,
+        desc: `나무 자루에 끼워 쓰던 후기 구석기의 대표 사냥용 뗀석기입니다.`,
+        clue: `오답 주의: 간석기가 아닌 후기 구석기 뗀석기`
+      },
+      {
+        name: `서울 암사동 · 부산 동삼동 · 제주 고산리`,
+        era: `신석기`,
+        group: `paleo-neo`,
+        isTrap: false,
+        desc: `암사동은 빗살무늬 토기와 움집, 동삼동은 조개더미, 고산리는 이른 신석기 유적입니다.`,
+        clue: `단서: 강가·바닷가 원형·모서리 둥근 반지하 움집`
+      },
+      {
+        name: `빗살무늬 토기`,
+        era: `신석기`,
+        group: `paleo-neo`,
+        isTrap: true,
+        desc: `강가 모래땅에 세우기 좋은 뾰족 밑 형태가 특징인 신석기 대표 토기입니다.`,
+        clue: `비교: 민무늬 토기·붉은 간토기는 청동기`
+      },
+      {
+        name: `갈돌과 갈판 · 가락바퀴·뼈바늘`,
+        era: `신석기`,
+        group: `paleo-neo`,
+        isTrap: true,
+        desc: `갈돌·갈판은 밭작물(조·피·수수) 가공용 간석기이고, 가락바퀴·뼈바늘은 의복 제작 도구입니다.`,
+        clue: `오답 주의: 갈돌·갈판은 신석기 / 반달 돌칼은 청동기`
+      },
+      {
+        name: `부여 송국리 · 여주 흔암리`,
+        era: `청동기`,
+        group: `bronze-iron`,
+        isTrap: false,
+        desc: `송국리형 주거지와 탄화미가 출토되어 벼농사 확대를 보여주는 청동기 유적입니다.`,
+        clue: `단서: 탄화미(벼농사), 송국리 주거지`
+      },
+      {
+        name: `강화·화순·고창 고인돌 · 돌널무덤`,
+        era: `청동기`,
+        group: `bronze-iron`,
+        isTrap: false,
+        desc: `사유 재산과 계급 발생, 지배층(군장)의 권위를 상징하는 청동기 대표 무덤입니다.`,
+        clue: `단서: 거대한 덮개돌(고인돌), 계급 출현`
+      },
+      {
+        name: `민무늬 토기 · 붉은 간토기 · 미송리식 토기`,
+        era: `청동기`,
+        group: `bronze-iron`,
+        isTrap: true,
+        desc: `모두 청동기 시대에 제작·사용된 대표 토기들입니다.`,
+        clue: `오답 주의: 신석기 토기로 착각하게 만드는 빈출 함정`
+      },
+      {
+        name: `반달 돌칼`,
+        era: `청동기`,
+        group: `bronze-iron`,
+        isTrap: true,
+        desc: `벼 이삭을 베어 수확하던 청동기 시대 석제 농기구입니다.`,
+        clue: `오답 주의: 돌로 만들었으나 신석기가 아닌 청동기 유물`
+      },
+      {
+        name: `비파형 동검 · 거친무늬 거울`,
+        era: `청동기`,
+        group: `bronze-iron`,
+        isTrap: true,
+        desc: `요령 지방에서 한반도까지 광범위하게 분포한 청동기 대표 유물입니다.`,
+        clue: `비교: 세형 동검·잔무늬 거울은 철기 시대`
+      },
+      {
+        name: `세형 동검 · 잔무늬 거울 · 거푸집`,
+        era: `철기`,
+        group: `bronze-iron`,
+        isTrap: true,
+        desc: `거푸집으로 한반도 내에서 청동기를 독자 제작했음을 보여주는 철기 시대 유물입니다.`,
+        clue: `오답 주의: 청동 재질이지만 시기는 철기 시대`
+      },
+      {
+        name: `창원 다호리 붓`,
+        era: `철기`,
+        group: `bronze-iron`,
+        isTrap: false,
+        desc: `한반도 남부 철기 시대에 한자 등 문자 생활과 교류가 있었음을 보여줍니다.`,
+        clue: `순서: 전곡리(구) → 암사동(신) → 송국리(청) → 다호리(철)`
+      },
+      {
+        name: `명도전 · 반량전 · 오수전`,
+        era: `철기`,
+        group: `bronze-iron`,
+        isTrap: false,
+        desc: `중국 화폐 출토를 통해 철기 시대 중국과의 활발한 교역을 증명합니다.`,
+        clue: `단서: 명도전(전국시대), 반량전(진), 오수전(한)`
+      },
+      {
+        name: `널무덤 · 독무덤`,
+        era: `철기`,
+        group: `bronze-iron`,
+        isTrap: false,
+        desc: `청동기 고인돌·돌널무덤에 이어 철기 시대에 유행한 대표 무덤 양식입니다.`,
+        clue: `비교: 고인돌·돌널무덤(청동기) → 널무덤·독무덤(철기)`
+      }
+    ];
+
+    const LAW_TRAIT_MAP = {
+      kill: [`life`],
+      injure: [`labor`],
+      steal: [`property`, `money`]
+    };
+
+    const QUIZ_DATA = [
+      {
+        topic: `신석기 vs 청동기`,
+        stem: `[사료·유적 단서] 강가나 바닷가에 원형·모서리 둥근 반지하 움집을 짓고 살았으며, 뾰족 밑 형태의 토기에 조·피·수수를 저장했다. 서울 암사동과 부산 동삼동 유적이 대표적이다.`,
+        question: `위 시대에 대한 설명으로 옳은 것은?`,
+        options: [
+          `반달 돌칼을 이용해 벼를 수확했다.`,
+          `민무늬 토기와 붉은 간토기를 제작했다.`,
+          `갈돌과 갈판, 가락바퀴와 뼈바늘을 사용했다.`,
+          `잉여 생산물이 늘어 고인돌과 계급이 등장했다.`
+        ],
+        correct: 2,
+        clue: `서울 암사동, 부산 동삼동, 뾰족 밑 토기(빗살무늬 토기), 조·피·수수는 모두 신석기 시대 단서입니다.`,
+        trap: `반달 돌칼(1번), 민무늬·붉은 간토기(2번), 고인돌·계급(4번)은 모두 청동기 시대 설명입니다.`
+      },
+      {
+        topic: `유적지·유물 짝짓기`,
+        stem: `[유적 단서] 부여 송국리 유적지에서는 탄화미와 함께 벼 이삭을 자르는 데 쓰인 석제 농기구가 출토되었으며, 여주 흔암리와 함께 이 시대의 농경 생활을 잘 보여준다.`,
+        question: `위 유적지가 속한 시대의 대표 유물로 옳은 것은?`,
+        options: [
+          `연천 전곡리 주먹도끼`,
+          `비파형 동검과 거친무늬 거울`,
+          `창원 다호리 붓과 명도전`,
+          `세형 동검과 잔무늬 거울`
+        ],
+        correct: 1,
+        clue: `부여 송국리, 탄화미, 여주 흔암리는 청동기 시대 단서입니다. 비파형 동검과 거친무늬 거울이 청동기 대표 유물입니다.`,
+        trap: `전곡리 주먹도끼(1번)는 구석기, 창원 다호리 붓·명도전(3번)과 세형 동검·잔무늬 거울(4번)은 철기 시대 유물입니다.`
+      },
+      {
+        topic: `청동기 vs 철기 구분`,
+        stem: `[유물 단서] 거푸집과 함께 한반도 독자 양식의 동검과 세밀한 무늬의 거울이 출토되었고, 명도전·반량전·오수전 등 중국 화폐도 함께 발견되었다.`,
+        question: `이 시대의 사회 모습으로 옳지 않은 것은?`,
+        options: [
+          `철제 농기구와 무기가 보급되어 생산력과 정복 활동이 커졌다.`,
+          `청동기를 한반도에서 자체 제작하였다.`,
+          `널무덤과 독무덤이 주로 만들어졌다.`,
+          `아직 사유 재산과 계급이 발생하지 않은 평등 사회였다.`
+        ],
+        correct: 3,
+        clue: `거푸집·세형 동검·잔무늬 거울·명도전은 철기 시대 단서입니다. 철기 시대는 이미 청동기를 지나 계급과 연맹 왕국이 성장한 시기입니다.`,
+        trap: `평등 사회는 구석기·신석기의 특징입니다. 사유 재산과 계급은 청동기 시대부터 발생했습니다.`
+      },
+      {
+        topic: `고조선과 위만 조선`,
+        stem: `[사료 단서] 기원전 194년경 철기 문화를 갖춘 인물이 준왕을 몰아내고 왕위에 올라 한과 진(辰) 사이에서 중계 무역을 독점하며 번성했다.`,
+        question: `이 시기 및 고조선 전반에 대한 설명으로 옳은 것은?`,
+        options: [
+          `고조선은 처음부터 철기 문화를 바탕으로 건국되었다.`,
+          `단군왕검은 정치와 제사가 분리된 제정분리 사회를 열었다.`,
+          `도둑질한 자를 노비로 삼거나 50만 전을 내게 해 사유 재산과 화폐 사용을 보여준다.`,
+          `위만 조선은 한 무제의 침략을 물리치고 오랫동안 존속하였다.`
+        ],
+        correct: 2,
+        clue: `기원전 194년 위만 조선 성립과 고조선의 8조법(절도 시 노비 또는 50만 전 배상)에 대한 설명입니다.`,
+        trap: `고조선 건국은 청동기 바탕(1번 오답)이며, 단군왕검은 제정일치(2번 오답), 위만 조선은 기원전 108년 한 무제의 침략으로 왕검성이 함락되며 멸망했습니다(4번 오답).`
+      },
+      {
+        topic: `부여의 정치와 풍습`,
+        stem: `[사료 단서] 왕 아래에 마가·우가·저가·구가 등 가(加)들이 있어 각자 사출도를 다스렸다. 겨울인 12월에 하늘에 제사를 지내며 죄수를 풀어주었다.`,
+        question: `이 나라에 대한 설명으로 옳은 것은?`,
+        options: [
+          `도둑질한 자에게 물건 값의 12배를 배상하게 하는 1책 12법이 있었다.`,
+          `5부족 귀족들이 모여 제가 회의를 열었다.`,
+          `신랑이 신부 집 뒤꼍의 서옥에서 살다가 자식을 낳아 데려갔다.`,
+          `특산물로 단궁·과하마·반어피가 유명했다.`
+        ],
+        correct: 0,
+        clue: `사출도, 12월 영고는 부여의 핵심 단서입니다. 부여에는 절도 시 12배를 물리는 1책 12법, 순장, 우제점복, 형사취수제가 있었습니다.`,
+        trap: `제가 회의(2번)와 서옥제(3번)는 고구려, 단궁·과하마·반어피(4번)는 동예의 특징입니다.`
+      },
+      {
+        topic: `고구려 vs 옥저`,
+        stem: `[사료 단서] 여자가 열 살 전후가 되면 미리 신랑 집으로 가서 자란 뒤 혼인하며, 가족이 죽으면 가매장했다가 뼈만 추려 큰 목곽에 함께 안치하였다.`,
+        question: `위 풍습을 가진 나라에 대한 설명으로 옳은 것은?`,
+        options: [
+          `10월에 동맹이라는 제천 행사를 열었다.`,
+          `소금과 어물 등 해산물을 고구려에 공납하였다.`,
+          `형사취수제라는 혼인 풍습이 있었다.`,
+          `씨족 간 영역 침범을 배상하는 책화가 있었다.`
+        ],
+        correct: 1,
+        clue: `민며느리제와 골장제(가족 공동묘)는 옥저의 핵심 사료 단서입니다. 옥저는 고구려의 압박으로 연맹 왕국으로 성장하지 못하고 소금·어물을 공납했습니다.`,
+        trap: `동맹(1번)은 고구려, 형사취수제(3번)는 부여·고구려 공통 풍습(옥저 아님!), 책화(4번)는 동예입니다. 또한 옥저는 교과서상 제천 행사 기록이 없습니다.`
+      },
+      {
+        topic: `동예의 풍습과 특산물`,
+        stem: `[사료 단서] 산과 내를 경계로 삼아 함부로 다른 부족의 영역을 침범하면 소나 말로 배상하게 했으며, 같은 성씨끼리는 혼인하지 않았다.`,
+        question: `이 나라의 제천 행사와 특산물을 바르게 짝지은 것은?`,
+        options: [
+          `영고(12월) — 말·주옥·모피`,
+          `동맹(10월) — 부경(창고)`,
+          `무천(10월) — 단궁·과하마·반어피`,
+          `수릿날(5월) — 덩이쇠(철)`
+        ],
+        correct: 2,
+        clue: `책화(영역 침범 배상)와 족외혼은 동예의 단서입니다. 동예는 10월에 무천을 열고, 특산물로 단궁·과하마·반어피가 유명했습니다.`,
+        trap: `동예의 책화를 부여의 1책 12법과 혼동해 1번(부여)을 고르는 실수가 잦습니다.`
+      },
+      {
+        topic: `삼한의 제정분리와 경제`,
+        stem: `[사료 단서] 여러 읍락을 신지·읍차가 다스렸고, 제사를 주관하는 천군이 별읍을 관할하여 죄인이 도망쳐 들어가도 잡지 못하였다.`,
+        question: `이 사회에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `신성 지역인 소도가 존재하여 제정분리 사회였음을 보여준다.`,
+          `5월 수릿날과 10월 계절제라는 제천 행사를 열었다.`,
+          `한강 이남에 위치하며 벼농사가 발달하였다.`,
+          `마한에서 생산된 철을 낙랑과 왜에 수출하였다.`
+        ],
+        correct: 3,
+        clue: `신지·읍차, 천군, 소도는 삼한(마한·진한·변한)의 단서입니다. 철(덩이쇠)을 낙랑과 왜에 수출한 곳은 마한이 아니라 변한입니다.`,
+        trap: `소도는 삼한에만 있는 제정분리 증거이며, 철 생산·수출은 삼한 중에서도 변한의 핵심 특징입니다.`
+      }
+    ];
+
+    const CHECKLIST_IDS = [
+      `trap-pottery`,
+      `trap-stone`,
+      `trap-dagger`,
+      `trap-gojoseon`,
+      `trap-marriage`,
+      `trap-festival`
+    ];
+
+    // =========================================================================
+    // 2. App State & Persistence (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      selectedEra: `paleo`,
+      artifactFilter: `all`,
+      artifactQuery: ``,
+      selectedLaw: `kill`,
+      highlightedState: `all`,
+      currentQ: 0,
+      answers: {},
+      checkedTraps: {}
+    };
+
+    async function persistState() {
+      const noteEl = document.getElementById(`save-status-note`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          if (noteEl) noteEl.textContent = `학습 기록이 안전하게 저장되었습니다.`;
+        }
+      } catch (err) {
+        if (noteEl) noteEl.textContent = `현재 세션에 기록이 유지됩니다.`;
+      }
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.selectedEra && ERA_DATA[saved.selectedEra]) {
+        appState.selectedEra = saved.selectedEra;
+      }
+      if (typeof saved.artifactFilter === `string`) {
+        appState.artifactFilter = saved.artifactFilter;
+      }
+      if (typeof saved.artifactQuery === `string`) {
+        appState.artifactQuery = saved.artifactQuery;
+      }
+      if (saved.selectedLaw && LAW_TRAIT_MAP[saved.selectedLaw]) {
+        appState.selectedLaw = saved.selectedLaw;
+      }
+      if (typeof saved.highlightedState === `string`) {
+        appState.highlightedState = saved.highlightedState;
+      }
+      if (typeof saved.currentQ === `number` && saved.currentQ >= 0 && saved.currentQ < QUIZ_DATA.length) {
+        appState.currentQ = saved.currentQ;
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        appState.answers = saved.answers;
+      }
+      if (saved.checkedTraps && typeof saved.checkedTraps === `object`) {
+        appState.checkedTraps = saved.checkedTraps;
+      }
+    }
+
+    // =========================================================================
+    // 3. Hoisted Interactive Handlers
+    // =========================================================================
+    function selectEra(eraKey) {
+      if (!ERA_DATA[eraKey]) return;
+      appState.selectedEra = eraKey;
+      renderEra();
+      persistState();
+    }
+
+    function filterSpecimens(filterKey) {
+      appState.artifactFilter = filterKey;
+      renderSpecimens();
+      persistState();
+    }
+
+    function searchSpecimens(query) {
+      appState.artifactQuery = String(query || ``);
+      renderSpecimens();
+      persistState();
+    }
+
+    function selectLaw(lawKey) {
+      if (!LAW_TRAIT_MAP[lawKey]) return;
+      appState.selectedLaw = lawKey;
+      renderLawDecoder();
+      persistState();
+    }
+
+    function highlightState(stateKey) {
+      appState.highlightedState = stateKey;
+      renderStatesTable();
+      persistState();
+    }
+
+    function selectQuestion(index) {
+      if (index < 0 || index >= QUIZ_DATA.length) return;
+      appState.currentQ = index;
+      renderQuiz();
+      persistState();
+    }
+
+    function moveQuestion(delta) {
+      const next = appState.currentQ + delta;
+      if (next < 0 || next >= QUIZ_DATA.length) return;
+      appState.currentQ = next;
+      renderQuiz();
+      persistState();
+    }
+
+    function answerQuestion(optIndex) {
+      appState.answers[String(appState.currentQ)] = optIndex;
+      renderQuiz();
+      updateMasteryKPI();
+      persistState();
+    }
+
+    function toggleChecklist(id, isChecked) {
+      appState.checkedTraps[id] = Boolean(isChecked);
+      updateMasteryKPI();
+      persistState();
+    }
+
+    function resetStudyState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `한 번 더 눌러 초기화 확정`;
+        const noteEl = document.getElementById(`save-status-note`);
+        if (noteEl) noteEl.textContent = `초기화하려면 버튼을 한 번 더 누르세요.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `학습 기록 초기화`;
+
+      appState = {
+        selectedEra: `paleo`,
+        artifactFilter: `all`,
+        artifactQuery: ``,
+        selectedLaw: `kill`,
+        highlightedState: `all`,
+        currentQ: 0,
+        answers: {},
+        checkedTraps: {}
+      };
+      const searchInput = document.getElementById(`artifact-search`);
+      if (searchInput) searchInput.value = ``;
+
+      renderAll();
+      persistState();
+      const noteEl = document.getElementById(`save-status-note`);
+      if (noteEl) noteEl.textContent = `학습 기록이 초기화되었습니다.`;
+    }
+
+    function exportStudyReport() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      const lines = [`문항번호,주제,내답변번호,정답번호,정오여부`];
+      QUIZ_DATA.forEach((q, idx) => {
+        const ans = appState.answers[String(idx)];
+        const hasAns = typeof ans === `number`;
+        if (hasAns) answeredCount += 1;
+        const isRight = hasAns && ans === q.correct;
+        if (isRight) correctCount += 1;
+        lines.push(`${idx + 1},"${q.topic}",${hasAns ? ans + 1 : `미응답`},${q.correct + 1},${hasAns ? (isRight ? `정답` : `오답`) : `미응답`}`);
+      });
+      const checkedCount = CHECKLIST_IDS.filter(id => appState.checkedTraps[id]).length;
+      lines.push(``);
+      lines.push(`요약,총응답,${answeredCount}/${QUIZ_DATA.length},정답수,${correctCount}`);
+      lines.push(`체크리스트,완료수,${checkedCount}/${CHECKLIST_IDS.length},,`);
+
+      const content = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `korean_history_early_states_report.csv`
+        });
+        const noteEl = document.getElementById(`save-status-note`);
+        if (noteEl) noteEl.textContent = `CSV 학습 기록 파일을 다운로드했습니다.`;
+      } else {
+        const noteEl = document.getElementById(`save-status-note`);
+        if (noteEl) noteEl.textContent = `현재 미리보기 환경에서는 파일 다운로드를 지원하지 않습니다.`;
+      }
+    }
+
+    // =========================================================================
+    // 4. Renderers (with strict DOM null guards)
+    // =========================================================================
+    function renderEra() {
+      const data = ERA_DATA[appState.selectedEra];
+      if (!data) return;
+
+      document.querySelectorAll(`.era-card`).forEach(btn => {
+        btn.setAttribute(`aria-pressed`, btn.dataset.era === appState.selectedEra ? `true` : `false`);
+      });
+
+      const titleEl = document.getElementById(`era-detail-title`);
+      const listEl = document.getElementById(`era-detail-list`);
+      const trapEl = document.getElementById(`era-detail-trap`);
+      const flowEl = document.getElementById(`era-detail-flow`);
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (listEl) listEl.innerHTML = data.items.map(item => `<li>${item}</li>`).join(``);
+      if (trapEl) trapEl.innerHTML = data.trap;
+      if (flowEl) flowEl.textContent = data.flow;
+    }
+
+    function renderSpecimens() {
+      const grid = document.getElementById(`specimen-grid`);
+      const countLabel = document.getElementById(`specimen-count-label`);
+      const searchInput = document.getElementById(`artifact-search`);
+      if (searchInput && searchInput.value !== appState.artifactQuery) {
+        searchInput.value = appState.artifactQuery;
+      }
+
+      document.querySelectorAll(`.filter-btn`).forEach(btn => {
+        btn.setAttribute(`aria-pressed`, btn.dataset.filter === appState.artifactFilter ? `true` : `false`);
+      });
+
+      if (!grid) return;
+      const q = appState.artifactQuery.trim().toLowerCase();
+      const filtered = SPECIMENS.filter(item => {
+        const matchFilter =
+          appState.artifactFilter === `all` ||
+          (appState.artifactFilter === `traps` && item.isTrap) ||
+          item.group === appState.artifactFilter;
+        if (!matchFilter) return false;
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.era.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.clue.toLowerCase().includes(q)
+        );
+      });
+
+      if (countLabel) countLabel.textContent = `${filtered.length} SPECIMENS`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="figure-card" style="grid-column: 1 / -1;">
+            <p style="margin: 0;">검색어와 일치하는 유물·유적지 항목이 없습니다. 필터를 초기화해 보세요.</p>
+            <div><button type="button" class="btn btn-secondary" onclick="resetSpecimenFilter()">필터 초기화</button></div>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="specimen-wrapper">
+          <article class="specimen-card ${item.isTrap ? `is-trap` : ``}">
+            <div class="specimen-header">
+              <span class="tag ${item.group === `paleo-neo` ? `tag-secondary` : ``}">${item.era}</span>
+              ${item.isTrap ? `<span class="tag tag-error">오답주의</span>` : ``}
+            </div>
+            <h3 class="specimen-name">${item.name}</h3>
+            <p class="specimen-desc">${item.desc}</p>
+            <p class="specimen-clue">${item.clue}</p>
+          </article>
+        </div>
+      `).join(``);
+    }
+
+    function resetSpecimenFilter() {
+      appState.artifactFilter = `all`;
+      appState.artifactQuery = ``;
+      const searchInput = document.getElementById(`artifact-search`);
+      if (searchInput) searchInput.value = ``;
+      renderSpecimens();
+      persistState();
+    }
+
+    function renderLawDecoder() {
+      document.querySelectorAll(`.law-btn`).forEach(btn => {
+        btn.setAttribute(`aria-pressed`, btn.dataset.law === appState.selectedLaw ? `true` : `false`);
+      });
+      const activeTraits = LAW_TRAIT_MAP[appState.selectedLaw] || [];
+      document.querySelectorAll(`.trait-chip`).forEach(chip => {
+        if (activeTraits.includes(chip.dataset.trait)) {
+          chip.classList.add(`is-active`);
+        } else {
+          chip.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function renderStatesTable() {
+      document.querySelectorAll(`.state-btn`).forEach(btn => {
+        btn.setAttribute(`aria-pressed`, btn.dataset.state === appState.highlightedState ? `true` : `false`);
+      });
+      const tbody = document.getElementById(`states-tbody`);
+      if (!tbody) return;
+      tbody.querySelectorAll(`tr`).forEach(row => {
+        row.classList.remove(`is-highlighted`, `is-dimmed`);
+        if (appState.highlightedState !== `all`) {
+          if (row.dataset.state === appState.highlightedState) {
+            row.classList.add(`is-highlighted`);
+          } else {
+            row.classList.add(`is-dimmed`);
+          }
+        }
+      });
+    }
+
+    function renderQuiz() {
+      const idx = appState.currentQ;
+      const q = QUIZ_DATA[idx];
+      if (!q) return;
+
+      const counterEl = document.getElementById(`quiz-counter`);
+      const tagEl = document.getElementById(`quiz-topic-tag`);
+      const stemEl = document.getElementById(`quiz-stem`);
+      const questionEl = document.getElementById(`quiz-question`);
+      const optionsEl = document.getElementById(`quiz-options`);
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const dotsEl = document.getElementById(`quiz-dots`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+
+      if (counterEl) counterEl.textContent = `문항 ${idx + 1} / ${QUIZ_DATA.length}`;
+      if (tagEl) tagEl.textContent = q.topic;
+      if (stemEl) stemEl.textContent = q.stem;
+      if (questionEl) questionEl.textContent = q.question;
+
+      const chosen = appState.answers[String(idx)];
+      const hasAnswered = typeof chosen === `number`;
+
+      if (optionsEl) {
+        optionsEl.innerHTML = q.options.map((opt, optIdx) => {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (optIdx === q.correct) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerQuestion(${optIdx})">
+              <span class="opt-num">0${optIdx + 1}</span>
+              <span>${opt}</span>
+            </button>`;
+        }).join(``);
+      }
+
+      if (feedbackEl) {
+        if (hasAnswered) {
+          const isCorrect = chosen === q.correct;
+          feedbackEl.className = `quiz-feedback is-visible ${isCorrect ? `is-correct` : `is-wrong`}`;
+          feedbackEl.innerHTML = `
+            <strong>${isCorrect ? `정답입니다.` : `오답 함정에 걸렸습니다. (정답: 0${q.correct + 1}번)`}</strong>
+            <p style="margin: 0.35rem 0 0;"><strong>사료 단서:</strong> ${q.clue}</p>
+            <p style="margin: 0.25rem 0 0;"><strong>오답 함정:</strong> ${q.trap}</p>
+          `;
+        } else {
+          feedbackEl.className = `quiz-feedback`;
+          feedbackEl.innerHTML = ``;
+        }
+      }
+
+      if (dotsEl) {
+        dotsEl.innerHTML = QUIZ_DATA.map((_, dIdx) => {
+          const ans = appState.answers[String(dIdx)];
+          let dotCls = `q-dot`;
+          if (typeof ans === `number`) {
+            dotCls += ans === QUIZ_DATA[dIdx].correct ? ` dot-correct` : ` dot-wrong`;
+          }
+          return `<button type="button" class="${dotCls}" aria-label="${dIdx + 1}번 문항" aria-current="${dIdx === idx ? `true` : `false`}" onclick="selectQuestion(${dIdx})">${dIdx + 1}</button>`;
+        }).join(``);
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === QUIZ_DATA.length - 1;
+    }
+
+    function renderChecklist() {
+      CHECKLIST_IDS.forEach(id => {
+        const cb = document.querySelector(`input[data-check-id="${id}"]`);
+        if (cb) cb.checked = Boolean(appState.checkedTraps[id]);
+      });
+    }
+
+    function updateMasteryKPI() {
+      let correct = 0;
+      let answered = 0;
+      QUIZ_DATA.forEach((q, idx) => {
+        const ans = appState.answers[String(idx)];
+        if (typeof ans === `number`) {
+          answered += 1;
+          if (ans === q.correct) correct += 1;
+        }
+      });
+      const checkedCount = CHECKLIST_IDS.filter(id => appState.checkedTraps[id]).length;
+
+      const masteryEl = document.getElementById(`kpi-mastery`);
+      const kpiCheckEl = document.getElementById(`kpi-checklist`);
+      const ratioEl = document.getElementById(`checklist-ratio`);
+
+      if (masteryEl) {
+        masteryEl.textContent = answered === 0 ? `0 / ${QUIZ_DATA.length} 문항` : `${correct} / ${QUIZ_DATA.length} 정답`;
+      }
+      if (kpiCheckEl) {
+        kpiCheckEl.textContent = `오답 체크리스트 ${checkedCount} / ${CHECKLIST_IDS.length} 완료`;
+      }
+      if (ratioEl) {
+        ratioEl.textContent = `${checkedCount} / ${CHECKLIST_IDS.length}`;
+      }
+    }
+
+    function renderAll() {
+      renderEra();
+      renderSpecimens();
+      renderLawDecoder();
+      renderStatesTable();
+      renderQuiz();
+      renderChecklist();
+      updateMasteryKPI();
+    }
+
+    // =========================================================================
+    // 5. Initialization
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        }
+      } catch (err) {
+        // Fallback silently to default initial state
+      }
+
+      renderAll();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

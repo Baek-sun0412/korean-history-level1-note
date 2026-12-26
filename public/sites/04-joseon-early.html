@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>조선 전기 통치 체제와 시대의 격변 — 한국사 1급 학습 편람</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette & surface tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --tertiary-container: #f2dfd9;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Korean families listed first per non-Latin rules) */
+      --font-headline: 'Noto Serif KR', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans KR', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared semantic, scale, spacing, and motion tokens */
+      --positive: #3b593f;
+      --positive-container: #dfe6dd;
+      --warning: #7c5823;
+      --warning-container: #efe5d3;
+      --focus: #9e3b2b;
+
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.24;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 60ch;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .label-ko {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--secondary);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: 0;
+    }
+
+    /* Defining Treatment 1: Vertical cinnabar seal stamp */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      flex-shrink: 0;
+      user-select: none;
+      background-color: var(--background);
+    }
+
+    /* Header / Masthead */
+    .monograph-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .header-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Defining Treatment 2: Washi-stone panels with 2px sumi left spine */
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+      background-color: var(--tertiary-container);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Navigation bar & study status */
+    .nav-strip {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+    .nav-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (Kiln 2px radius, sumi or outline) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-cinnabar {
+      background-color: var(--tertiary);
+      color: var(--on-error);
+      border-color: var(--tertiary);
+    }
+    .btn-cinnabar:hover:not(:disabled) {
+      background-color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Section Structure */
+    .chapter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+    }
+    .chapter-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chapter-kicker {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .tag--cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--tertiary-container);
+    }
+    .tag--positive {
+      border-color: var(--positive);
+      color: var(--positive);
+      background-color: var(--positive-container);
+    }
+
+    /* Tables (Kiln: 1px sumi top & bottom header, linen between rows) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      min-width: 640px;
+    }
+    table.kiln-table thead th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      background-color: var(--background);
+      white-space: nowrap;
+    }
+    table.kiln-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.kiln-table tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+    table.kiln-table tbody tr.is-highlighted {
+      background-color: var(--surface-container);
+    }
+    .td-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* King Explorer */
+    .selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .king-panel {
+      container-type: inline-size;
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .king-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .king-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 580px) {
+      .king-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .king-block {
+      background-color: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .king-block--trap {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Government Interactive SVG Schematic */
+    .gov-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-frame {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .gov-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .gov-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .gov-node rect {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .gov-node text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+    }
+    .gov-node .node-sub {
+      fill: var(--on-surface-variant);
+      font-size: 10.5px;
+    }
+    .gov-node:hover rect {
+      fill: var(--surface-container);
+    }
+    .gov-node.is-selected rect {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .gov-node.is-selected text,
+    .gov-node.is-selected .node-sub {
+      fill: var(--on-primary);
+    }
+    .gov-node--cinnabar rect {
+      stroke: var(--tertiary);
+    }
+    .gov-node--cinnabar.is-selected rect {
+      fill: var(--tertiary);
+      stroke: var(--tertiary);
+    }
+    .gov-node--moss rect {
+      stroke: var(--secondary);
+    }
+    .gov-node--moss.is-selected rect {
+      fill: var(--secondary);
+      stroke: var(--secondary);
+    }
+    .gov-detail-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Land system stepper */
+    .stepper-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .step-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-btn.is-active .label-ko,
+    .step-btn.is-active .muted {
+      color: var(--surface-container-low);
+    }
+
+    /* Timeline list */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-left: var(--rule-sumi-left);
+      padding-left: var(--space-lg);
+    }
+    .timeline-item {
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .timeline-item--focal {
+      background-color: var(--tertiary-container);
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    /* War Order Drill */
+    .drill-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .drill-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .drill-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .drill-slot {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .drill-slot.is-filled {
+      border-style: solid;
+      border-color: var(--outline);
+    }
+    .drill-slot.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .drill-slot.is-wrong {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Checklist & Quiz */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background-color: var(--surface-container);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: var(--space-xs);
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.is-done {
+      border-left: var(--rule-moss-left);
+      background-color: var(--positive-container);
+    }
+
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card.is-correct {
+      border-left: var(--rule-moss-left);
+    }
+    .quiz-card.is-wrong {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-selected-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-selected-wrong {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      font-weight: 600;
+    }
+    .quiz-opt.is-reveal-correct {
+      border: 2px solid var(--positive);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border-left: var(--rule-moss-left);
+      font-size: 0.9375rem;
+    }
+    .quiz-feedback.is-wrong {
+      border-left: var(--rule-cinnabar-left);
+      background-color: var(--tertiary-container);
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: none;
+    }
+    .status-banner.is-visible {
+      display: block;
+    }
+
+    .footer-source {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .gov-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stepper-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .monograph-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .timeline-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      .stepper-track {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e89'/%3E%3Cpath d='M18 20h12c3.3 0 6 2.7 6 6v20c0-2.2-1.8-4-4-4H18V20zm28 0H34c-3.3 0-6 2.7-6 6v20c0-2.2 1.8-4 4-4h14V20z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="./site-bridge.js" data-era="04-joseon-early"></script>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Title Block -->
+    <header class="monograph-header">
+      <div class="header-title-wrap">
+        <div class="header-meta">
+          <span class="label-mono">1392 — 1598</span>
+          <span class="tag">한국사능력검정시험 1급 핵심 편람</span>
+        </div>
+        <h1 class="display">조선 전기 통치 체제와 시대의 격변</h1>
+        <p class="lede">
+          태조의 건국과 태종의 왕권 확립에서 세종·세조·성종을 거친 『경국대전』 체제 완성, 사화와 성리학의 심화, 그리고 임진왜란 종전까지 — 핵심 흐름과 기출 오답 함정을 한 장의 편람으로 정리한다.
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="조선 전기 일급 사료">朝鮮前期 · 一級史料</div>
+    </header>
+
+    <!-- Key Metrics -->
+    <section aria-label="조선 전기 핵심 지표" class="card-grid">
+      <div class="washi-card">
+        <span class="label-mono">1392 — 1598</span>
+        <span class="value">206년</span>
+        <span class="note">건국·한양 천도(1394)부터 노량 해전 종전까지</span>
+      </div>
+      <div class="washi-card washi-card--moss">
+        <span class="label-ko">1485 · 성종</span>
+        <span class="value">경국대전 반포</span>
+        <span class="note">세조 편찬 시작 → 성종 완성·홍문관·3사 완성</span>
+      </div>
+      <div class="washi-card">
+        <span class="label-mono">1498 — 1575</span>
+        <span class="value">4대 사화 · 붕당</span>
+        <span class="note">무오·갑자·기묘·을사 → 선조 때 동인·서인 분화</span>
+      </div>
+      <div class="washi-card washi-card--cinnabar">
+        <span class="label-ko">오답 주의 포인트</span>
+        <span class="value">10대 함정</span>
+        <span class="note">왕별 편찬서 · 비변사 변천 · 한산도 vs 명량 구분</span>
+      </div>
+    </section>
+
+    <!-- Navigation & Progress Strip -->
+    <nav class="nav-strip" aria-label="단원 바로가기 및 학습 현황">
+      <div class="nav-top">
+        <div class="progress-summary">
+          <span class="progress-pill">
+            <i data-lucide="check-square" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>단원 점검: <strong id="nav-check-count" class="mono-num">0 / 8</strong></span>
+          </span>
+          <span class="progress-pill">
+            <i data-lucide="award" style="width:16px;height:16px;" aria-hidden="true"></i>
+            <span>오답 퀴즈: <strong id="nav-quiz-score" class="mono-num">0 / 10</strong></span>
+          </span>
+        </div>
+        <span id="save-indicator" class="label-ko muted">학습 기록 자동 저장 대기</span>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-sm" onclick="scrollToSection('sec-kings')">1. 왕별 통치·편찬</button>
+        <button type="button" class="btn btn-sm" onclick="scrollToSection('sec-gov')">2. 통치 기구·문화재</button>
+        <button type="button" class="btn btn-sm" onclick="scrollToSection('sec-land')">3. 토지·수취 변천</button>
+        <button type="button" class="btn btn-sm" onclick="scrollToSection('sec-sarim')">4. 대외·사화·성리학</button>
+        <button type="button" class="btn btn-sm" onclick="scrollToSection('sec-war')">5. 임진왜란·전투 순서</button>
+        <button type="button" class="btn btn-sm btn-cinnabar" onclick="scrollToSection('sec-quiz')">6. 기출 오답 퀴즈</button>
+      </div>
+    </nav>
+
+    <!-- Section 1: 왕별 통치 체제 & 편찬·과학 -->
+    <section id="sec-kings" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="chapter-kicker">
+          <span class="label-mono">PART 01</span>
+          <span class="tag">태조 · 태종 · 세종 · 세조 · 성종</span>
+        </div>
+        <h2>왕권과 신권의 교차 속에서 완성된 통치 체제</h2>
+        <p class="muted">
+          태조 때 정도전이 설계한 재상 중심 정치에서 시작해, 태종의 6조 직계제로 왕권을 다지고 세종의 의정부 서사제로 균형을 찾았다. 세조는 다시 6조 직계제와 직전법으로 왕권을 강화하며 『경국대전』 편찬을 시작했고, 성종 때 『경국대전』 반포(1485)와 홍문관 설치로 조선 전기 통치 체제가 완성되었다.
+        </p>
+      </div>
+
+      <!-- Interactive King Explorer -->
+      <div aria-label="왕별 업적 상세 탐색기">
+        <div class="selector-row" role="tablist" aria-label="왕 선택">
+          <button type="button" class="btn is-active" id="king-tab-taejo" onclick="selectKing('taejo')">태조 (1392–1398)</button>
+          <button type="button" class="btn" id="king-tab-taejong" onclick="selectKing('taejong')">태종 (1400–1418)</button>
+          <button type="button" class="btn" id="king-tab-sejong" onclick="selectKing('sejong')">세종 (1418–1450)</button>
+          <button type="button" class="btn" id="king-tab-sejo" onclick="selectKing('sejo')">세조 (1455–1468)</button>
+          <button type="button" class="btn" id="king-tab-seongjong" onclick="selectKing('seongjong')">성종 (1469–1494)</button>
+        </div>
+
+        <div id="king-detail-panel" class="king-panel" style="margin-top: var(--space-md);">
+          <!-- Populated by JS and initialized with Taejo -->
+        </div>
+      </div>
+
+      <!-- Full comparative table exposed in scroll flow -->
+      <div class="table-wrap">
+        <table class="kiln-table" aria-label="조선 전기 주요 국왕별 통치 체제 및 문화 업적 비교">
+          <thead>
+            <tr>
+              <th>국왕</th>
+              <th>권력 운영 · 정치 기구</th>
+              <th>토지 · 세제 · 대외</th>
+              <th>편찬서 · 과학 · 문화</th>
+              <th>기출 오답 포인트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-title">태조</td>
+              <td>위화도 회군 후 건국(1392), 한양 천도(1394), 정도전 재상 중심 정치</td>
+              <td>과전법(1391, 전·현직 수조권) 기반</td>
+              <td>정도전 『조선경국전』 · 『불씨잡변』</td>
+              <td>신문고·호패법은 태조가 아니라 태종 업적</td>
+            </tr>
+            <tr>
+              <td class="td-title">태종</td>
+              <td>왕자의 난 집권, 사병 혁파, <strong>6조 직계제</strong>, 사헌부·사간원 분리, 신문고</td>
+              <td>호패법(16세 이상 남자)</td>
+              <td>주자소(계미자), 세계 지도 『혼일강리역대국도지도』</td>
+              <td>신문고는 세종·정조가 아닌 <strong>태종 최초 설치</strong> (영조 부활)</td>
+            </tr>
+            <tr>
+              <td class="td-title">세종</td>
+              <td><strong>의정부 서사제</strong>, <strong>집현전</strong> 설치</td>
+              <td>전분 6등법 · 연분 9등법(공법), 4군 6진 개척(최윤덕·김종서), 쓰시마 토벌(이종무)·3포 개항·계해약조</td>
+              <td>훈민정음, 『칠정산』, 『농사직설』, 『향약집성방』, 『삼강행실도』, 측우기·앙부일구·자격루</td>
+              <td>『악학궤범』·『동국여지승람』은 세종이 아니라 <strong>성종</strong> 때 편찬</td>
+            </tr>
+            <tr>
+              <td class="td-title">세조</td>
+              <td>계유정난 집권, 집현전 폐지, <strong>6조 직계제</strong> 부활</td>
+              <td><strong>직전법</strong> (현직 관리에게만 수조권)</td>
+              <td>『경국대전』 편찬 시작</td>
+              <td>『경국대전』 편찬 <strong>시작</strong>은 세조, 완성·반포는 성종</td>
+            </tr>
+            <tr>
+              <td class="td-title">성종</td>
+              <td><strong>홍문관</strong> 설치(집현전 계승 → 3사 완성), 사림 중앙 진출(3사 장악)</td>
+              <td><strong>관수관급제</strong> (관청이 직접 거둬 지급)</td>
+              <td><strong>『경국대전』 완성·반포(1485)</strong>, 『동국통감』, 『동국여지승람』, 『악학궤범』</td>
+              <td>홍문관 설치로 3사(사헌부·사간원·홍문관) 체제 확립</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: 중앙·지방 통치 기구 & 문화재/사고 구분 -->
+    <section id="sec-gov" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="chapter-kicker">
+          <span class="label-mono">PART 02</span>
+          <span class="tag">중앙 · 지방 통치 기구 &amp; 4대 사고 · 문화재</span>
+        </div>
+        <h2>견제와 균형의 중앙 기구와 지방 행정망</h2>
+        <p class="muted">
+          조선은 의정부(합의)와 6조(실무) 외에 언론 3사로 권력을 견제하고, 왕명 출납(승정원)과 중죄인 처벌(의금부), 수도 치안(한성부), 실록 편찬(춘추관)을 분리했다. 아래 기구도에서 각 기관을 선택하면 역할과 기출 단서를 확인할 수 있다.
+        </p>
+      </div>
+
+      <div class="gov-layout">
+        <div class="svg-frame">
+          <p class="label-ko muted" style="margin-bottom: var(--space-sm);">각 기구를 누르면 오른쪽에 기능과 기출 포인트가 표시된다.</p>
+          <svg class="gov-svg" viewBox="0 0 620 430" role="img" aria-label="조선 중앙 및 지방 통치 기구 관계도">
+            <!-- Connection lines -->
+            <g stroke="var(--outline-variant)" stroke-width="1.5" fill="none">
+              <line x1="310" y1="54" x2="310" y2="95" stroke="var(--outline)" />
+              <line x1="120" y1="35" x2="245" y2="35" stroke="var(--outline)" />
+              <line x1="375" y1="35" x2="500" y2="35" stroke="var(--outline)" />
+              <!-- 6조 직계제 dashed bypass -->
+              <path d="M 340 54 C 385 85, 385 155, 345 190" stroke="var(--tertiary)" stroke-dasharray="4 3" />
+              <line x1="310" y1="138" x2="310" y2="178" stroke="var(--outline)" />
+              <!-- 3사 branch -->
+              <line x1="100" y1="175" x2="100" y2="320" />
+              <line x1="100" y1="205" x2="245" y2="205" />
+              <!-- Hanseongbu / Chunchugwan -->
+              <line x1="495" y1="145" x2="495" y2="255" />
+              <!-- Local -->
+              <line x1="310" y1="226" x2="310" y2="288" stroke="var(--outline)" />
+              <line x1="310" y1="334" x2="310" y2="365" stroke="var(--outline)" />
+            </g>
+
+            <!-- Labels on lines -->
+            <text x="372" y="122" font-size="10.5" fill="var(--tertiary)" font-family="var(--font-body)">6조 직계제(태종·세조)</text>
+            <text x="205" y="162" font-size="10.5" fill="var(--secondary)" font-family="var(--font-body)">의정부 서사제(세종)</text>
+
+            <!-- King -->
+            <g class="gov-node is-selected" id="node-king" onclick="selectGov('king')" tabindex="0" role="button" aria-label="국왕">
+              <rect x="245" y="14" width="130" height="40" rx="2" />
+              <text x="310" y="34" text-anchor="middle" font-size="14" font-weight="600">국왕</text>
+              <text x="310" y="48" text-anchor="middle" class="node-sub">통치의 정점</text>
+            </g>
+
+            <!-- Seungjeongwon & Uigeumbu -->
+            <g class="gov-node" id="node-seungjeongwon" onclick="selectGov('seungjeongwon')" tabindex="0" role="button" aria-label="승정원">
+              <rect x="18" y="14" width="130" height="44" rx="2" />
+              <text x="83" y="34" text-anchor="middle" font-size="13" font-weight="600">승정원</text>
+              <text x="83" y="49" text-anchor="middle" class="node-sub">왕명 출납 · 왕의 비서</text>
+            </g>
+            <g class="gov-node" id="node-uigeumbu" onclick="selectGov('uigeumbu')" tabindex="0" role="button" aria-label="의금부">
+              <rect x="472" y="14" width="130" height="44" rx="2" />
+              <text x="537" y="34" text-anchor="middle" font-size="13" font-weight="600">의금부</text>
+              <text x="537" y="49" text-anchor="middle" class="node-sub">왕 직속 사법 · 중죄인</text>
+            </g>
+
+            <!-- Uijeongbu & 6jo -->
+            <g class="gov-node" id="node-uijeongbu" onclick="selectGov('uijeongbu')" tabindex="0" role="button" aria-label="의정부">
+              <rect x="228" y="95" width="164" height="44" rx="2" />
+              <text x="310" y="115" text-anchor="middle" font-size="13" font-weight="600">의정부</text>
+              <text x="310" y="130" text-anchor="middle" class="node-sub">최고 합의 기구</text>
+            </g>
+            <g class="gov-node" id="node-yukjo" onclick="selectGov('yukjo')" tabindex="0" role="button" aria-label="6조">
+              <rect x="228" y="178" width="164" height="48" rx="2" />
+              <text x="310" y="199" text-anchor="middle" font-size="13" font-weight="600">6조 (이·호·예·병·형·공)</text>
+              <text x="310" y="215" text-anchor="middle" class="node-sub">국가 행정 실무 집행</text>
+            </g>
+
+            <!-- 3사 (moss border) -->
+            <text x="100" y="130" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--secondary)">언론 3사 (견제와 균형)</text>
+            <g class="gov-node gov-node--moss" id="node-saheonbu" onclick="selectGov('saheonbu')" tabindex="0" role="button" aria-label="사헌부">
+              <rect x="25" y="142" width="150" height="44" rx="2" />
+              <text x="100" y="162" text-anchor="middle" font-size="13" font-weight="600">사헌부 (상대)</text>
+              <text x="100" y="177" text-anchor="middle" class="node-sub">백관 규찰 · 탄핵</text>
+            </g>
+            <g class="gov-node gov-node--moss" id="node-saganwon" onclick="selectGov('saganwon')" tabindex="0" role="button" aria-label="사간원">
+              <rect x="25" y="198" width="150" height="44" rx="2" />
+              <text x="100" y="218" text-anchor="middle" font-size="13" font-weight="600">사간원</text>
+              <text x="100" y="233" text-anchor="middle" class="node-sub">왕에게 간쟁 · 논박</text>
+            </g>
+            <g class="gov-node gov-node--moss" id="node-hongmungwan" onclick="selectGov('hongmungwan')" tabindex="0" role="button" aria-label="홍문관">
+              <rect x="25" y="254" width="150" height="44" rx="2" />
+              <text x="100" y="274" text-anchor="middle" font-size="13" font-weight="600">홍문관 (옥당)</text>
+              <text x="100" y="289" text-anchor="middle" class="node-sub">왕 자문 · 경연 (성종)</text>
+            </g>
+
+            <!-- Hanseongbu & Chunchugwan -->
+            <g class="gov-node" id="node-hanseongbu" onclick="selectGov('hanseongbu')" tabindex="0" role="button" aria-label="한성부">
+              <rect x="430" y="128" width="150" height="44" rx="2" />
+              <text x="505" y="148" text-anchor="middle" font-size="13" font-weight="600">한성부</text>
+              <text x="505" y="163" text-anchor="middle" class="node-sub">수도 행정 · 치안</text>
+            </g>
+            <g class="gov-node gov-node--cinnabar" id="node-chunchugwan" onclick="selectGov('chunchugwan')" tabindex="0" role="button" aria-label="춘추관과 4대 사고">
+              <rect x="430" y="198" width="150" height="50" rx="2" />
+              <text x="505" y="219" text-anchor="middle" font-size="13" font-weight="600">춘추관 · 4대 사고</text>
+              <text x="505" y="235" text-anchor="middle" class="node-sub">실록 편찬 · 보관</text>
+            </g>
+
+            <!-- Local Administration -->
+            <g class="gov-node" id="node-gwanchalsa" onclick="selectGov('gwanchalsa')" tabindex="0" role="button" aria-label="8도 관찰사">
+              <rect x="220" y="288" width="180" height="46" rx="2" />
+              <text x="310" y="309" text-anchor="middle" font-size="13" font-weight="600">8도 관찰사 (감사)</text>
+              <text x="310" y="324" text-anchor="middle" class="node-sub">도 전체 행정·사법·군사 총괄</text>
+            </g>
+            <g class="gov-node" id="node-suryeong" onclick="selectGov('suryeong')" tabindex="0" role="button" aria-label="군현 수령과 향리">
+              <rect x="200" y="365" width="220" height="48" rx="2" />
+              <text x="310" y="386" text-anchor="middle" font-size="13" font-weight="600">모든 군현 수령 파견 · 향리 보좌</text>
+              <text x="310" y="402" text-anchor="middle" class="node-sub">부사·목사 등 중앙 파견 · 상피제 적용</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside id="gov-detail-box" class="gov-detail-box" aria-live="polite">
+          <!-- Populated by JS -->
+        </aside>
+      </div>
+
+      <!-- Cultural Heritage & 4대 사고 Distinction -->
+      <div class="card-grid-2">
+        <article class="washi-card washi-card--cinnabar">
+          <span class="label-ko">오답 주의 · 실록 보관소</span>
+          <h3>조선왕조실록과 4대 사고</h3>
+          <p>
+            실록은 <strong>춘추관</strong>과 지방 사고를 포함한 4대 사고(<strong>춘추관 · 전주 · 성주 · 충주</strong>)에 나누어 보관했다. 임진왜란 때 불타지 않고 유일하게 보존된 곳은 <strong>전주 사고</strong>다.
+          </p>
+        </article>
+        <article class="washi-card">
+          <span class="label-ko">전기 vs 후기 문화재 구분</span>
+          <h3>회화 · 도자기 · 세계 지도의 시기 판별</h3>
+          <p>
+            조선 전기 회화는 <strong>안견 『몽유도원도』</strong>(안평대군의 꿈)와 <strong>강희안 『고사관수도』</strong>가 대표적이다. 도자기는 <strong>분청사기(15세기) → 순백자(16세기)</strong> 흐름이며, 조선 후기의 진경산수화·풍속화·청화백자·『대동여지도』와 섞이지 않게 주의해야 한다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: 토지 제도와 수취 제도 -->
+    <section id="sec-land" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="chapter-kicker">
+          <span class="label-mono">PART 03</span>
+          <span class="tag">과전법 → 직전법 → 관수관급제 · 공납과 전세</span>
+        </div>
+        <h2>토지 수조권의 축소와 공납 방납의 폐단</h2>
+        <p class="muted">
+          신진사대부의 경제 기반이었던 과전법(1391)은 세습 증가로 지급할 땅이 부족해지자 국가가 수조권을 회수하고 녹봉만 주는 방향으로 변했다. 아래 4단계 버튼을 눌러 변화 이유와 특징을 확인하자.
+        </p>
+      </div>
+
+      <div class="stepper-track" role="tablist" aria-label="토지 제도 변천 4단계">
+        <button type="button" class="step-btn is-active" id="land-btn-0" onclick="selectLand(0)">
+          <span class="label-ko">1단계 · 1391년 (공양왕)</span>
+          <strong>과전법</strong>
+          <span class="muted" style="font-size:0.8125rem;">전·현직 관리 수조권</span>
+        </button>
+        <button type="button" class="step-btn" id="land-btn-1" onclick="selectLand(1)">
+          <span class="label-ko">2단계 · 세조</span>
+          <strong>직전법</strong>
+          <span class="muted" style="font-size:0.8125rem;">현직 관리에게만 지급</span>
+        </button>
+        <button type="button" class="step-btn" id="land-btn-2" onclick="selectLand(2)">
+          <span class="label-ko">3단계 · 성종</span>
+          <strong>관수관급제</strong>
+          <span class="muted" style="font-size:0.8125rem;">관청이 직접 거둬 지급</span>
+        </button>
+        <button type="button" class="step-btn" id="land-btn-3" onclick="selectLand(3)">
+          <span class="label-ko">4단계 · 명종</span>
+          <strong>직전법 폐지</strong>
+          <span class="muted" style="font-size:0.8125rem;">수조권 소멸 · 녹봉만</span>
+        </button>
+      </div>
+
+      <div id="land-detail-panel" class="washi-card" style="padding: var(--space-lg);">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="card-grid">
+        <div class="washi-card">
+          <span class="label-ko">전세 · 세종 공법</span>
+          <h3>전분 6등법 · 연분 9등법</h3>
+          <p>
+            토지 비옥도를 6등급(전분 6등법), 풍흉을 9등급(연분 9등법)으로 나누어 <strong>1결당 4~20두</strong>의 세금을 거두었다.
+          </p>
+        </div>
+        <div class="washi-card washi-card--cinnabar">
+          <span class="label-ko">오답 주의 · 최대 고통</span>
+          <h3>공납과 방납의 폐단</h3>
+          <p>
+            집집마다 특산물을 현물로 바치는 공납은 상인·아전이 대신 내고 폭리를 취하는 <strong>방납의 폐단</strong>으로 백성에게 가장 큰 고통이 되었다(후기 대동법으로 개편).
+          </p>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="label-ko">역(役) 제도</span>
+          <h3>군역과 요역</h3>
+          <p>
+            16~60세 양인 남자가 지는 군역(정군·보인)과 토목 공사 등에 동원되는 요역이 부과되었다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 대외 관계, 4대 사화, 붕당, 성리학 -->
+    <section id="sec-sarim" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="chapter-kicker">
+          <span class="label-mono">PART 04</span>
+          <span class="tag">사대교린 · 비변사 · 4대 사화 · 이황 vs 이이</span>
+        </div>
+        <h2>사대교린 외교, 사림의 시련, 그리고 성리학의 심화</h2>
+        <p class="muted">
+          대외적으로 명나라에는 실리적인 사대, 여진과 일본에는 강온 양면의 교린 정책을 펼쳤다. 한편 성종 때 중앙에 진출한 사림은 네 차례의 사화를 견뎌낸 뒤 서원과 향약을 바탕으로 선조 때 정권을 잡고 동인과 서인으로 갈라졌다.
+        </p>
+      </div>
+
+      <!-- Foreign Relations & Bibeonsa Evolution -->
+      <div class="washi-card washi-card--cinnabar" style="padding: var(--space-lg);">
+        <span class="label-ko">오답 함정 1순위 · 비변사 변천</span>
+        <h3>대일 관계와 비변사의 3단계 변화</h3>
+        <p>
+          비변사는 임진왜란 때 처음 생긴 기구가 아니다. <strong>세종</strong> 때 이종무의 쓰시마 섬(대마도) 토벌 후 3포 개항(부산포·내이포·염포)과 계해약조를 맺었으며, 이후 <strong>중종 삼포왜란(1510)</strong> 때 임신약조와 함께 <strong>임시 기구로 비변사가 처음 설치</strong>되었다. 이어 <strong>명종 을묘왜변(1555)</strong>을 계기로 <strong>상설 기구화</strong>되었고, 임진왜란을 거치며 최고 권력 기구로 커졌다.
+        </p>
+      </div>
+
+      <!-- 4대 사화 & 붕당 Timeline -->
+      <h3>4대 사화와 붕당 출현 연표</h3>
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <span class="mono-num"><strong>1498 · 연산군</strong></span>
+          <div>
+            <strong>무오사화</strong> — 김종직의 「조의제문」을 사초에 실은 문제로 사림이 첫 타격을 입었다.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="mono-num"><strong>1504 · 연산군</strong></span>
+          <div>
+            <strong>갑자사화</strong> — 폐비 윤씨 사사 사건에 연루된 훈구와 사림 세력이 함께 숙청되었다.
+          </div>
+        </div>
+        <div class="timeline-item timeline-item--focal">
+          <span class="mono-num"><strong>1519 · 중종</strong></span>
+          <div>
+            <strong>기묘사화</strong> — 조광조의 급진 개혁(현량과, <strong>위훈 삭제</strong>, 소격서 폐지)에 반발한 훈구파의 반격으로 조광조가 숙청되었다. (중종 때 삼포왜란 1510 발생)
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="mono-num"><strong>1545 · 명종</strong></span>
+          <div>
+            <strong>을사사화</strong> — 왕실 외척인 대윤(윤임)과 소윤(윤원형)의 권력 갈등 속에서 사림이 피해를 입었다.
+          </div>
+        </div>
+        <div class="timeline-item timeline-item--focal">
+          <span class="mono-num"><strong>1575 · 선조</strong></span>
+          <div>
+            <strong>동인과 서인 분화 (붕당 출현)</strong> — <strong>이조전랑 임명권</strong>을 둘러싸고 김효원(동인)과 심의겸(서인)으로 갈라졌다. <em>(주의: 명종이 아니라 선조 때!)</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social System, Seowon, Hyangyak & Lee Hwang vs Lee I -->
+      <div class="card-grid-2">
+        <div class="washi-card">
+          <span class="label-ko">신분제와 사림의 기반</span>
+          <h3>양천제에서 반상제로, 서원과 향약</h3>
+          <p>
+            법제적으로는 양인과 천민으로 나눈 <strong>양천제</strong>였으나, 실제 사회는 양반·중인·상민·천민의 <strong>반상제</strong>로 굳어졌다. 양반의 첩 자손인 서얼은 문과 응시가 금지되어 중인과 비슷한 제약을 받았다.
+          </p>
+          <p style="margin-top: var(--space-xs);">
+            16세기 사림은 향촌 자치 규약인 <strong>향약</strong>과 사립 교육·제사 기관인 <strong>서원</strong>을 기반으로 성장했다. 최초의 서원은 주세붕의 <strong>백운동 서원</strong>이며, 이후 이황의 건의로 <strong>소수 서원</strong>으로 사액되었다.
+          </p>
+        </div>
+
+        <div class="washi-card washi-card--moss">
+          <span class="label-ko">16세기 성리학 양대 산맥</span>
+          <h3>퇴계 이황 vs 율곡 이이 핵심 대조</h3>
+          <div class="table-wrap" style="margin-top: var(--space-xs);">
+            <table class="kiln-table" style="min-width: 360px;" aria-label="이황과 이이 비교">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>이황</th>
+                  <th>이이</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-title">학파 · 사상</td>
+                  <td>영남학파 · 주리론</td>
+                  <td>기호학파 · 주기론</td>
+                </tr>
+                <tr>
+                  <td class="td-title">대표 저서</td>
+                  <td><strong>『성학십도』</strong></td>
+                  <td><strong>『성학집요』</strong>, 『동호문답』</td>
+                </tr>
+                <tr>
+                  <td class="td-title">서원 · 정책 · 영향</td>
+                  <td>도산서원 · 일본 성리학 영향</td>
+                  <td>10만 양병설 · 수미법 주장</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 임진왜란 · 정유재란 -->
+    <section id="sec-war" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="chapter-kicker">
+          <span class="label-mono">PART 05</span>
+          <span class="tag">1592 임진왜란 ~ 1597 정유재란 ~ 1598 노량 해전</span>
+        </div>
+        <h2>임진왜란·정유재란의 전황 반전과 5대 핵심 전투</h2>
+        <p class="muted">
+          도요토미 히데요시의 침략(1592) 초기 한양과 평양이 함락되었으나, 이순신의 남해 제해권 장악과 전국 의병(곽재우·조헌·휴정·유정), 조명 연합군의 반격으로 전세를 뒤집었다. 특히 <strong>1592년 한산도 대첩</strong>과 <strong>1597년 정유재란 때 명량 대첩</strong>의 시기 구분이 중요하다.
+        </p>
+      </div>
+
+      <!-- Visual Battle Progression -->
+      <div class="card-grid">
+        <div class="washi-card">
+          <span class="label-ko">1기 · 1592 초전 패퇴</span>
+          <h3>부산진·동래성 → 탄금대 → 의주 피란</h3>
+          <p>송상현의 동래성 항전, 신립의 충주 탄금대 배수진 패배 후 선조가 의주로 피란했다.</p>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="label-ko">2기 · 1592 반격</span>
+          <h3>옥포 → 한산도 대첩 · 진주 대첩</h3>
+          <p>이순신이 한산도 대첩(학익진)으로 제해권을 장악하고, 김시민이 진주 대첩에서 승리했다.</p>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="label-ko">3기 · 1593 북진과 개편</span>
+          <h3>평양성 탈환 → 행주 대첩 → 훈련도감</h3>
+          <p>조명 연합군이 평양성을 탈환하고 권율이 행주 대첩을 거두었다. 포수·사수·살수의 삼수병으로 구성된 훈련도감이 설치되었다.</p>
+        </div>
+        <div class="washi-card washi-card--cinnabar">
+          <span class="label-ko">4기 · 1597–1598 정유재란</span>
+          <h3>명량 대첩(1597) → 노량 해전(1598)</h3>
+          <p>휴전 결렬 후 재침(정유재란)에서 이순신이 12~13척으로 명량 대첩을 거두고, 1598년 노량 해전으로 전쟁이 끝났다.</p>
+        </div>
+      </div>
+
+      <!-- Interactive War Chronology Drill -->
+      <div class="drill-box">
+        <div class="nav-top">
+          <div>
+            <span class="label-ko">전투 순서 훈련</span>
+            <h3>임진왜란·정유재란 주요 사건 시간순 배열하기</h3>
+            <p class="muted" style="font-size: 0.9375rem;">아래 사건 카드를 일어난 순서대로 눌러 1번부터 6번 칸을 채워 보자.</p>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="resetWarDrill()">배열 다시 풀기</button>
+        </div>
+
+        <div id="war-drill-pool" class="drill-pool" aria-label="선택 가능한 전투 카드">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="war-drill-slots" class="drill-slots" aria-label="순서 슬롯">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="war-drill-feedback" class="status-banner" aria-live="polite"></div>
+      </div>
+
+      <div class="washi-card">
+        <span class="label-ko">전쟁의 결과</span>
+        <h3>훈련도감 설치와 신분제 동요</h3>
+        <p>
+          전쟁 중 <strong>훈련도감(삼수병)</strong>이 설치되어 군제가 개편되었고, 국가 재정 확보와 군공 보상을 위한 <strong>납속책·공명첩</strong> 발행이 늘면서 조선의 신분제가 크게 동요하기 시작했다.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 6: 자가 점검 체크리스트 & 기출 오답 퀴즈 -->
+    <section id="sec-quiz" class="chapter reveal">
+      <div class="chapter-head">
+        <div class="chapter-kicker">
+          <span class="label-mono">PART 06</span>
+          <span class="tag tag--cinnabar">한국사 1급 실전 점검</span>
+        </div>
+        <h2>핵심 단원 자가 점검과 기출 오답 함정 10제</h2>
+        <p class="muted">
+          학습한 8개 영역을 체크하고, 실제 기출에서 자주 헷갈리는 10가지 오답 포인트를 문제로 확인해 보자. 진행 내역은 자동으로 저장된다.
+        </p>
+      </div>
+
+      <!-- 8-Topic Mastery Checklist -->
+      <div aria-label="8대 단원 자가 점검 체크리스트">
+        <h3 style="margin-bottom: var(--space-sm);">단원별 핵심 맥락 점검표</h3>
+        <div id="checklist-grid" class="checklist-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Quiz Controls -->
+      <div class="quiz-controls">
+        <div class="progress-summary">
+          <span>현재 점수: <strong id="quiz-score-banner" class="mono-num">0 / 10</strong></span>
+          <span class="muted" id="quiz-progress-text">아직 풀지 않은 문항이 10개 있습니다.</span>
+        </div>
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-sm is-active" id="filter-all" onclick="setQuizFilter('all')">전체 문항 (10)</button>
+          <button type="button" class="btn btn-sm" id="filter-review" onclick="setQuizFilter('review')">오답·미완료만 보기</button>
+          <button type="button" class="btn btn-sm" id="reset-all-btn" onclick="resetAllProgress(this)">학습 기록 초기화</button>
+        </div>
+      </div>
+
+      <div id="quiz-empty-state" class="washi-card washi-card--moss" style="display: none;">
+        <span class="label-ko">완료</span>
+        <h3>모든 문항을 맞혔습니다</h3>
+        <p>오답이나 미완료 문항이 없습니다. 전체 문항 보기로 전환하거나 학습 기록 초기화를 눌러 다시 점검할 수 있습니다.</p>
+      </div>
+
+      <div id="quiz-list" class="quiz-list">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <footer class="footer-source">
+      <strong>자료 출처</strong>
+      <span>「04_조선전기_전체자료_20261226.md」 — 조선 전기 한국사 1급 학습 소스 (자체 오답 노트 및 공적 한국사 사실 기반 요약 재구성)</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Data Definitions (backtick template literals for safe string escaping) ---
+    const KINGS_DATA = {
+      taejo: {
+        name: `태조 (이성계)`,
+        reign: `1392 — 1398`,
+        politics: `위화도 회군 후 조선 건국(1392) 및 한양 천도(1394). 개국 공신 정도전이 재상 중심의 정치를 설계했다.`,
+        economy: `공양왕 때 제정된 과전법(1391, 전·현직 관리에게 수조권 지급)을 신진사대부의 경제 기반으로 삼았다.`,
+        culture: `정도전이 『조선경국전』(통치 규범)과 『불씨잡변』(불교 비판)을 저술했다.`,
+        trap: `신문고와 호패법은 태조가 아니라 3대 태종의 업적이다. 태조 시기는 '한양 천도·정도전·조선경국전'을 단서로 잡는다.`
+      },
+      taejong: {
+        name: `태종 (이방원)`,
+        reign: `1400 — 1418`,
+        politics: `두 차례 왕자의 난으로 집권해 사병을 혁파하고, 의정부를 거치지 않고 왕에게 직보고하는 6조 직계제를 실시했다. 사헌부와 사간원을 분리하고 신문고를 설치했다.`,
+        economy: `16세 이상 남자에게 호패를 발급하는 호패법을 시행해 호구와 군역을 파악했다.`,
+        culture: `주자소를 설치해 계미자를 주조했고, 현존 동양 최고 수준의 세계 지도 『혼일강리역대국도지도』를 제작했다.`,
+        trap: `신문고는 세종이나 정조가 아니라 태종 때 처음 설치되었고, 훗날 영조 때 부활했다. 세계 지도 『혼일강리역대국도지도』도 태종 때다.`
+      },
+      sejong: {
+        name: `세종`,
+        reign: `1418 — 1450`,
+        politics: `집현전을 설치하고 의정부 서사제를 운영해 왕권과 신권의 조화를 이루었다.`,
+        economy: `전분 6등법·연분 9등법(공법)으로 조세를 정비하고, 최윤덕·김종서를 통해 4군 6진을 개척했다. 이종무의 쓰시마 섬 토벌 후 3포 개항·계해약조를 맺었다.`,
+        culture: `훈민정음 창제, 자주적 역법서 『칠정산』, 『농사직설』, 『향약집성방』, 『삼강행실도』 편찬 및 측우기·앙부일구·자격루 제작.`,
+        trap: `『동국통감』, 『동국여지승람』, 『악학궤범』은 세종이 아니라 성종 때 편찬서다. 의정부 서사제는 세종, 6조 직계제는 태종·세조다.`
+      },
+      sejo: {
+        name: `세조`,
+        reign: `1455 — 1468`,
+        politics: `계유정난으로 집권해 집현전을 폐지하고 6조 직계제를 다시 실시해 왕권을 강화했다.`,
+        economy: `퇴직·사망 관료의 토지 세습 문제를 줄이기 위해 현직 관리에게만 수조권을 주는 직전법을 시행했다.`,
+        culture: `조선 기본 법전인 『경국대전』 편찬을 시작했다.`,
+        trap: `『경국대전』 편찬을 '시작'한 왕은 세조이고, '완성·반포(1485)'한 왕은 성종이다.`
+      },
+      seongjong: {
+        name: `성종`,
+        reign: `1469 — 1494`,
+        politics: `집현전을 계승한 학술·언론 기구 홍문관을 설치해 3사(사헌부·사간원·홍문관) 체제를 완성하고, 사림을 등용해 3사를 장악하게 했다.`,
+        economy: `관청이 직접 조세를 거둬 관리에게 나누어 주는 관수관급제를 실시해 지주의 과다 수취를 막았다.`,
+        culture: `『경국대전』 완성·반포(1485), 『동국통감』(역사), 『동국여지승람』(지리), 『악학궤범』(음악) 편찬.`,
+        trap: `홍문관 설치는 세종이 아니라 성종 때다. 성종 때 3사가 완성되면서 사림의 언론 활동이 본격화되었다.`
+      }
+    };
+
+    const GOV_DATA = {
+      king: {
+        title: `국왕`,
+        role: `조선 통치 체제의 정점`,
+        desc: `의정부 서사제(세종) 때는 재상의 합의를 거쳐 결재했고, 6조 직계제(태종·세조) 때는 의정부를 거치지 않고 6조의 보고를 직접 받았다.`,
+        tip: `기출 단서: 6조 직계제는 태종·세조, 의정부 서사제는 세종이다.`
+      },
+      seungjeongwon: {
+        title: `승정원`,
+        role: `왕명 출납 · 국왕 비서 기구`,
+        desc: `왕의 비서 기관으로서 왕명을 출납하고 신하들의 상소와 보고를 왕에게 전달하는 핵심 측근 기구다.`,
+        tip: `기출 단서: 사법 기구인 의금부나 언론 3사와 구별해 '왕명 출납·비서'로 출제된다.`
+      },
+      uigeumbu: {
+        title: `의금부`,
+        role: `국왕 직속 사법 기구`,
+        desc: `반역죄나 강상죄 등 국가의 중죄인을 국왕의 명령에 따라 심문·처벌하는 특별 사법 기구다.`,
+        tip: `기출 단서: 일반 관료 감찰·탄핵은 사헌부, 반역·중죄인은 의금부다.`
+      },
+      uijeongbu: {
+        title: `의정부`,
+        role: `최고 행정 합의 기구`,
+        desc: `영의정·좌의정·우의정 3정승이 모여 국정을 총괄하고 합의하는 최고 의결 기구다.`,
+        tip: `기출 단서: 태종·세조의 6조 직계제 하에서는 권한이 약화되었다.`
+      },
+      yukjo: {
+        title: `6조 (이·호·예·병·형·공)`,
+        role: `국가 행정 실무 집행 기구`,
+        desc: `인사(이조), 재정(호조), 의례·외교·교육(예조), 국방(병조), 사법(형조), 토목·공업(공조)을 나누어 실무를 집행했다.`,
+        tip: `기출 단서: 이조 내부의 '이조전랑' 임명권 갈등이 선조 때 동인·서인 붕당 분화의 계기가 되었다.`
+      },
+      saheonbu: {
+        title: `사헌부 (상대)`,
+        role: `언론 3사 · 백관 규찰 및 탄핵`,
+        desc: `관료들의 비리를 감찰하고 잘못을 탄핵하며 시정(정치의 잘잘못)을 논하고 풍속을 바로잡았다.`,
+        tip: `기출 단서: 태종 때 사간원과 분리되었으며, 성종 때 홍문관과 함께 3사를 이루었다.`
+      },
+      saganwon: {
+        title: `사간원`,
+        role: `언론 3사 · 국왕에게 간쟁과 논박`,
+        desc: `임금의 잘못된 정책이나 처사에 대해 직접 옳고 그름을 따져 간언(간쟁·논박)하는 기구다.`,
+        tip: `기출 단서: 신하 감찰은 사헌부, 왕에게 직언·간쟁은 사간원이다.`
+      },
+      hongmungwan: {
+        title: `홍문관 (옥당)`,
+        role: `언론 3사 · 왕 자문과 경연`,
+        desc: `성종 때 집현전을 계승해 설치되었다. 궁중 서적을 관리하고 국왕의 자문과 경연(학문 토론)을 담당하며 언론 기능도 수행했다.`,
+        tip: `기출 단서: 집현전(세종 설치, 세조 폐지)을 계승해 성종 때 설치되면서 3사가 완성되었다.`
+      },
+      hanseongbu: {
+        title: `한성부`,
+        role: `수도(한양) 행정 및 치안 전담`,
+        desc: `수도 한양의 호적, 조세, 소송, 치안, 시장 관리 등 행정 전반을 전담한 기구다.`,
+        tip: `기출 단서: 8도 지방에 속하지 않고 독립적으로 수도 행정을 맡았다.`
+      },
+      chunchugwan: {
+        title: `춘추관 · 4대 사고`,
+        role: `역사서·실록 편찬 및 보관`,
+        desc: `시정기와 사초를 모아 조선왕조실록을 편찬하고, 춘추관과 4대 사고(춘추관·전주·성주·충주)에 분산 보관했다.`,
+        tip: `기출 함정: 임진왜란 때 4대 사고 중 오직 전주 사고의 실록만 온전히 보존되었다.`
+      },
+      gwanchalsa: {
+        title: `8도 관찰사 (감사)`,
+        role: `도(道) 전체 행정·사법·군사 총괄`,
+        desc: `전국 8도에 파견되어 관할 군현의 수령을 지휘·감독하고 도의 행정·사법·군사를 총괄했다.`,
+        tip: `기출 단서: 고려의 안찰사보다 권한과 임기가 강화되었으나, 출신지 부임 금지는 수령과 마찬가지로 주의해야 한다.`
+      },
+      suryeong: {
+        title: `군현 수령과 향리`,
+        role: `모든 군현에 중앙 관료(부사·목사 등) 파견`,
+        desc: `고려와 달리 속현이 사라지고 전국 모든 군현에 중앙에서 수령이 파견되었다. 향리는 수령을 보좌하는 실무 아전으로 격하되었고, 수령은 출신지에 부임할 수 없는 상피제가 적용되었다.`,
+        tip: `기출 단서: 조선은 모든 군현에 수령을 파견했고, 상피제(출신지 부임 금지)로 향촌 토착 세력화를 막았다.`
+      }
+    };
+
+    const LAND_STEPS = [
+      {
+        title: `1단계 · 과전법 (1391, 공양왕)`,
+        target: `전·현직 관리에게 수조권 지급 (원칙상 경기 지방 한정)`,
+        reason: `위화도 회군 이후 신진사대부의 경제적 기반을 마련하고 구세력 권문세족의 농장을 혁파하기 위해 제정되었다.`,
+        detail: `관리의 등급에 따라 토지의 세금을 거둘 권리(수조권)를 주었다. 그러나 퇴직·사망 관료의 땅이 수신전·휼양전 명목으로 세습되면서 새로 임명되는 관리에게 줄 토지가 부족해졌다.`
+      },
+      {
+        title: `2단계 · 직전법 (세조)`,
+        target: `현직 관리에게만 수조권 지급`,
+        reason: `과전법의 세습으로 토지가 부족해지자 퇴직·사망 관리의 수조권을 회수하기 위해 시행했다.`,
+        detail: `현직에 있는 동안에만 수조권을 주도록 축소했으나, 관리들이 퇴직 전에 농민에게 과도하게 세금을 뜯어내는 폐단이 새롭게 나타났다.`
+      },
+      {
+        title: `3단계 · 관수관급제 (성종)`,
+        target: `관청이 직접 조세를 거둬 관리에게 지급`,
+        reason: `직전법 하에서 관리가 농민을 직접 수탈하는 폐단을 막고 국가의 토지 지배력을 높이기 위해 도입했다.`,
+        detail: `관리가 개인적으로 전조를 걷지 못하게 하고, 지방 관청이 거둔 뒤 관리에게 나누어 주어 사실상 녹봉제에 가까워졌다.`
+      },
+      {
+        title: `4단계 · 직전법 폐지 (명종)`,
+        target: `수조권 지급 소멸, 녹봉만 지급`,
+        reason: `관수관급제를 거쳐 관리의 토지 수조권 자체가 불필요해지면서 명종 때 직전법이 완전히 폐지되었다.`,
+        detail: `이후 관료는 수조권 대신 국가로부터 현물 급여(녹봉)만 받게 되었으며, 양반 지주 중심의 사적 지주전호제가 확대되었다.`
+      }
+    ];
+
+    const WAR_EVENTS = [
+      { id: `e1`, year: `1592.04`, title: `충주 탄금대 전투 (신립 패배) · 선조 의주 피란` },
+      { id: `e2`, year: `1592.07`, title: `한산도 대첩 (이순신 학익진) · 진주 대첩 (김시민)` },
+      { id: `e3`, year: `1593.01`, title: `조명 연합군 평양성 탈환` },
+      { id: `e4`, year: `1593.02`, title: `행주 대첩 (권율) · 훈련도감 설치` },
+      { id: `e5`, year: `1597.09`, title: `정유재란 · 명량 대첩 (12~13척 승전)` },
+      { id: `e6`, year: `1598.11`, title: `노량 해전 (전쟁 종결)` }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk1`, title: `태조(정도전·조선경국전) vs 태종(6조 직계제·호패법·신문고·혼일강리역대국도지도) 구분` },
+      { id: `chk2`, title: `세종(의정부 서사제·집현전·공법·4군6진·칠정산) vs 세조(직전법·경국대전 시작) vs 성종(경국대전 반포·홍문관)` },
+      { id: `chk3`, title: `언론 3사(사헌부·사간원·홍문관)와 승정원·의금부·한성부·춘추관(4대 사고 중 전주 보존) 구별` },
+      { id: `chk4`, title: `토지 제도 변천(과전법 → 직전법 → 관수관급제 → 직전법 폐지)과 공납의 방납 폐단 이해` },
+      { id: `chk5`, title: `비변사 변천(중종 삼포왜란 임시 → 명종 을묘왜변 상설 → 임진왜란 최고 기구)` },
+      { id: `chk6`, title: `4대 사화(무오·갑자·기묘 조광조·을사) 순서와 선조 때 동인·서인 붕당 출현 구분` },
+      { id: `chk7`, title: `이황(주리론·성학십도·도산서원) vs 이이(주기론·성학집요·동호문답·수미법·10만 양병설) 대조` },
+      { id: `chk8`, title: `임진왜란(한산도·진주 1592 → 평양·행주 1593)과 정유재란(명량 1597 → 노량 1598) 및 문화재 구분` }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        topic: `태종 · 신문고 함정`,
+        question: `백성이 억울한 일을 알릴 수 있도록 '신문고'를 처음 설치한 왕은 누구인가?`,
+        options: [`태조 (이성계)`, `태종 (이방원)`, `세종`, `정조`],
+        answerIndex: 1,
+        explanation: `신문고는 세종이나 정조가 아니라 태종 때 처음 설치되었으며, 이후 영조 때 부활했다. 태종은 사병 혁파, 6조 직계제, 호패법, 주자소(계미자) 설치도 함께 추진했다.`
+      },
+      {
+        id: `q2`,
+        topic: `경국대전과 홍문관`,
+        question: `『경국대전』의 편찬을 '시작'한 왕과 이를 '완성·반포(1485)'하고 홍문관을 설치한 왕이 순서대로 바르게 짝지어진 것은?`,
+        options: [`태종 — 세종`, `세종 — 세조`, `세조 — 성종`, `성종 — 중종`],
+        answerIndex: 2,
+        explanation: `『경국대전』 편찬 시작은 세조, 완성·반포(1485)는 성종이다. 성종은 집현전을 계승한 홍문관을 설치해 3사를 완성하고 『동국통감』·『악학궤범』을 편찬했다.`
+      },
+      {
+        id: `q3`,
+        topic: `비변사의 변천 함정`,
+        question: `조선의 기구 '비변사'에 대한 설명으로 옳은 것은?`,
+        options: [
+          `임진왜란 때 처음 임시 기구로 설치되었다.`,
+          `세종 때 쓰시마 섬 토벌을 계기로 상설 기구화되었다.`,
+          `중종 삼포왜란(1510) 때 임시 설치되고 명종 을묘왜변(1555) 때 상설화되었다.`,
+          `성종 때 3사 언론 기능을 강화하기 위해 신설되었다.`
+        ],
+        answerIndex: 2,
+        explanation: `비변사는 임진왜란 때 처음 생긴 것이 아니라 중종 때 삼포왜란(1510)으로 임시 설치되었고, 명종 때 을묘왜변(1555)을 거쳐 상설 기구화되었다.`
+      },
+      {
+        id: `q4`,
+        topic: `4대 사고와 실록 보존`,
+        question: `조선 전기 『조선왕조실록』을 보관한 4대 사고 중 임진왜란의 병화 속에서도 유일하게 온전히 보존된 사고는?`,
+        options: [`춘추관 사고`, `충주 사고`, `성주 사고`, `전주 사고`],
+        answerIndex: 3,
+        explanation: `실록은 춘추관·전주·성주·충주 4대 사고에 보관했으나, 임진왜란 때 춘추관·충주·성주 사고는 소실되고 전주 사고만 보존되었다.`
+      },
+      {
+        id: `q5`,
+        topic: `기묘사화와 붕당 출현 시기`,
+        question: `4대 사화와 붕당의 출현에 대한 연결이 옳지 않은 것은?`,
+        options: [
+          `무오사화 — 연산군, 김종직의 「조의제문」 사초 문제`,
+          `기묘사화 — 중종, 현량과·위훈 삭제를 추진한 조광조 숙청`,
+          `을사사화 — 명종, 외척 대윤과 소윤의 갈등`,
+          `동인과 서인 분화 — 명종, 이조전랑 임명권 둘러싼 김효원·심의겸 갈등`
+        ],
+        answerIndex: 3,
+        explanation: `동인과 서인의 붕당 출현(1575)은 명종이 아니라 선조 때다. 이조전랑 임명권을 둘러싸고 김효원(동인)과 심의겸(서인)으로 나뉘었다.`
+      },
+      {
+        id: `q6`,
+        topic: `이황 vs 이이 구분`,
+        question: `율곡 이이의 사상·저서·주장을 바르게 묶은 것은?`,
+        options: [
+          `주리론 · 『성학십도』 · 소수서원 사액 건의`,
+          `주기론 · 『성학집요』 · 수미법 및 10만 양병설 주장`,
+          `주리론 · 『동호문답』 · 일본 성리학에 영향`,
+          `주기론 · 『성학십도』 · 도산서원 건립`
+        ],
+        answerIndex: 1,
+        explanation: `『성학십도』·주리론·도산서원·일본 성리학 영향은 이황이며, 『성학집요』·『동호문답』·주기론·10만 양병설·수미법 주장은 이이다.`
+      },
+      {
+        id: `q7`,
+        topic: `임진왜란 vs 정유재란 전투`,
+        question: `1597년 정유재란 때 이순신이 12~13척의 배로 승리를 거둔 해전은 무엇인가?`,
+        options: [`한산도 대첩`, `옥포 해전`, `명량 대첩`, `행주 대첩`],
+        answerIndex: 2,
+        explanation: `한산도 대첩과 진주 대첩은 임진왜란 첫해인 1592년, 평양성 탈환과 행주 대첩은 1593년이며, 명량 대첩은 정유재란(1597) 때, 노량 해전은 1598년이다.`
+      },
+      {
+        id: `q8`,
+        topic: `수취 제도와 방납의 폐단`,
+        question: `조선 전기 수취 제도 중 방납의 폐단이 심화되어 백성에게 가장 큰 고통이 되었던 항목은?`,
+        options: [`전세 (전분 6등법·연분 9등법)`, `공납 (집집마다 특산물 현물 납부)`, `군역 (16~60세 양인 남자)`, `관수관급제`],
+        answerIndex: 1,
+        explanation: `전세는 세종 때 공법으로 1결당 4~20두로 정비된 반면, 각 집 특산물 현물 납부인 공납은 방납의 폐단이 심해 조선 전기 백성에게 가장 큰 고통이 되었다.`
+      },
+      {
+        id: `q9`,
+        topic: `왕별 편찬서·과학 기구`,
+        question: `왕과 대표 편찬서·문화 업적의 연결이 바르게 짝지어진 것은?`,
+        options: [
+          `태종 — 『혼일강리역대국도지도』`,
+          `세종 — 『악학궤범』, 『동국여지승람』`,
+          `성종 — 『칠정산』, 『농사직설』, 측우기`,
+          `세조 — 『삼강행실도』, 앙부일구`
+        ],
+        answerIndex: 0,
+        explanation: `『혼일강리역대국도지도』는 태종 때다. 『칠정산』·『농사직설』·『삼강행실도』·측우기·앙부일구는 세종, 『동국통감』·『동국여지승람』·『악학궤범』은 성종 때다.`
+      },
+      {
+        id: `q10`,
+        topic: `조선 전기 vs 후기 문화재`,
+        question: `조선 전기 문화유산으로만 올바르게 묶인 것은?`,
+        options: [
+          `안견 『몽유도원도』, 분청사기(15세기), 강희안 『고사관수도』`,
+          `안견 『몽유도원도』, 청화백자, 김정호 『대동여지도』`,
+          `강희안 『고사관수도』, 진경산수화, 순백자(16세기)`,
+          `분청사기(15세기), 풍속화, 『혼일강리역대국도지도』`
+        ],
+        answerIndex: 0,
+        explanation: `조선 전기에는 안견 『몽유도원도』, 강희안 『고사관수도』, 15세기 분청사기 → 16세기 순백자가 대표적이다. 진경산수화·풍속화·청화백자·『대동여지도』는 조선 후기다.`
+      }
+    ];
+
+    // --- State Management (Persisted via notebookAppApi) ---
+    const DEFAULT_STATE = {
+      selectedKing: `taejo`,
+      selectedGov: `king`,
+      selectedLand: 0,
+      checkedIds: [],
+      quizAnswers: {},
+      quizFilter: `all`,
+      warSelection: []
+    };
+
+    let appState = Object.assign({}, DEFAULT_STATE);
+    let warPoolShuffled = [];
+
+    function initWarPool() {
+      // Deterministic educational display order (not chronological, so the user orders them)
+      warPoolShuffled = [
+        WAR_EVENTS[1],
+        WAR_EVENTS[4],
+        WAR_EVENTS[0],
+        WAR_EVENTS[3],
+        WAR_EVENTS[5],
+        WAR_EVENTS[2]
+      ];
+    }
+
+    async function persistState() {
+      const indicator = document.getElementById(`save-indicator`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (indicator) indicator.textContent = `학습 기록 저장됨`;
+        } catch (err) {
+          if (indicator) indicator.textContent = `현재 세션 유지 중`;
+        }
+      }
+    }
+
+    // --- Navigation ---
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    // --- Section 1: King Explorer ---
+    function selectKing(key) {
+      if (!KINGS_DATA[key]) return;
+      appState.selectedKing = key;
+
+      Object.keys(KINGS_DATA).forEach(function (k) {
+        const btn = document.getElementById(`king-tab-${k}`);
+        if (btn) {
+          if (k === key) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+
+      const d = KINGS_DATA[key];
+      const panel = document.getElementById(`king-detail-panel`);
+      if (panel) {
+        panel.innerHTML = `
+          <div class="king-panel-header">
+            <h3>${d.name}</h3>
+            <span class="label-mono">${d.reign}</span>
+          </div>
+          <div class="king-grid">
+            <div class="king-block">
+              <span class="label-ko">정치 · 통치 기구</span>
+              <p>${d.politics}</p>
+            </div>
+            <div class="king-block">
+              <span class="label-ko">경제 · 토지 · 대외</span>
+              <p>${d.economy}</p>
+            </div>
+            <div class="king-block">
+              <span class="label-ko">편찬서 · 과학 · 문화</span>
+              <p>${d.culture}</p>
+            </div>
+            <div class="king-block king-block--trap">
+              <span class="label-ko" style="color: var(--tertiary);">기출 오답 함정</span>
+              <p>${d.trap}</p>
+            </div>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    // --- Section 2: Gov Interactive Schematic ---
+    function selectGov(key) {
+      if (!GOV_DATA[key]) return;
+      appState.selectedGov = key;
+
+      Object.keys(GOV_DATA).forEach(function (k) {
+        const node = document.getElementById(`node-${k}`);
+        if (node) {
+          if (k === key) node.classList.add(`is-selected`);
+          else node.classList.remove(`is-selected`);
+        }
+      });
+
+      const d = GOV_DATA[key];
+      const box = document.getElementById(`gov-detail-box`);
+      if (box) {
+        box.innerHTML = `
+          <span class="label-ko">${d.role}</span>
+          <h3>${d.title}</h3>
+          <p>${d.desc}</p>
+          <div class="washi-card washi-card--cinnabar" style="padding: var(--space-md);">
+            <span class="label-ko" style="color: var(--tertiary);">핵심 정리 · 오답 포인트</span>
+            <p style="font-size: 0.9375rem;">${d.tip}</p>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    // --- Section 3: Land Stepper ---
+    function selectLand(idx) {
+      const i = Number(idx);
+      if (Number.isNaN(i) || !LAND_STEPS[i]) return;
+      appState.selectedLand = i;
+
+      for (let j = 0; j < LAND_STEPS.length; j += 1) {
+        const btn = document.getElementById(`land-btn-${j}`);
+        if (btn) {
+          if (j === i) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      }
+
+      const step = LAND_STEPS[i];
+      const panel = document.getElementById(`land-detail-panel`);
+      if (panel) {
+        panel.innerHTML = `
+          <span class="label-ko">${step.title}</span>
+          <h3 style="margin-top: var(--space-xs);">${step.target}</h3>
+          <p style="margin-top: var(--space-sm);"><strong>변화 배경:</strong> ${step.reason}</p>
+          <p style="margin-top: var(--space-xs);">${step.detail}</p>
+        `;
+      }
+      persistState();
+    }
+
+    // --- Section 5: War Chronology Drill ---
+    function renderWarDrill() {
+      const poolEl = document.getElementById(`war-drill-pool`);
+      const slotsEl = document.getElementById(`war-drill-slots`);
+      const fbEl = document.getElementById(`war-drill-feedback`);
+      if (!poolEl || !slotsEl || !fbEl) return;
+
+      const selected = Array.isArray(appState.warSelection) ? appState.warSelection : [];
+
+      poolEl.innerHTML = warPoolShuffled.map(function (ev) {
+        const used = selected.indexOf(ev.id) !== -1;
+        return `<button type="button" class="btn btn-sm" ${used ? `disabled` : ``} onclick="pickWarEvent('${ev.id}')">${ev.title}</button>`;
+      }).join(``);
+
+      let correctCount = 0;
+      const slotHtml = [];
+      for (let i = 0; i < WAR_EVENTS.length; i += 1) {
+        const pickedId = selected[i];
+        const pickedObj = pickedId ? WAR_EVENTS.find(function (x) { return x.id === pickedId; }) : null;
+        let cls = `drill-slot`;
+        let statusTag = ``;
+        if (pickedObj) {
+          cls += ` is-filled`;
+          if (pickedObj.id === WAR_EVENTS[i].id) {
+            cls += ` is-correct`;
+            statusTag = `<span class="label-ko" style="color: var(--positive);">정답 (${pickedObj.year})</span>`;
+            correctCount += 1;
+          } else {
+            cls += ` is-wrong`;
+            statusTag = `<span class="label-ko" style="color: var(--tertiary);">순서 재확인 (${pickedObj.year})</span>`;
+          }
+        }
+        slotHtml.push(`
+          <div class="${cls}">
+            <span class="label-ko">${i + 1}단계</span>
+            ${pickedObj ? `<strong>${pickedObj.title}</strong>${statusTag}` : `<span class="muted" style="font-size:0.8125rem;">사건 선택 대기</span>`}
+          </div>
+        `);
+      }
+      slotsEl.innerHTML = slotHtml.join(``);
+
+      if (selected.length === WAR_EVENTS.length) {
+        fbEl.classList.add(`is-visible`);
+        if (correctCount === WAR_EVENTS.length) {
+          fbEl.textContent = `완벽합니다! 1592년 탄금대 → 한산도·진주 → 1593년 평양성 탈환 → 행주 대첩 → 1597년 정유재란 명량 대첩 → 1598년 노량 해전까지 모든 순서를 정확히 맞혔습니다.`;
+        } else {
+          fbEl.textContent = `6개 중 ${correctCount}개 위치가 맞았습니다. 한산도·진주(1592) → 평양·행주(1593) → 명량(1597) → 노량(1598) 흐름을 확인한 뒤 '배열 다시 풀기'를 눌러 재도전해 보세요.`;
+        }
+      } else {
+        fbEl.classList.remove(`is-visible`);
+        fbEl.textContent = ``;
+      }
+    }
+
+    function pickWarEvent(id) {
+      if (!Array.isArray(appState.warSelection)) appState.warSelection = [];
+      if (appState.warSelection.length >= WAR_EVENTS.length) return;
+      if (appState.warSelection.indexOf(id) !== -1) return;
+      appState.warSelection.push(id);
+      renderWarDrill();
+      persistState();
+    }
+
+    function resetWarDrill() {
+      appState.warSelection = [];
+      renderWarDrill();
+      persistState();
+    }
+
+    // --- Section 6: Checklist & Quiz ---
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-grid`);
+      if (!container) return;
+      const checked = Array.isArray(appState.checkedIds) ? appState.checkedIds : [];
+
+      container.innerHTML = CHECKLIST_ITEMS.map(function (item) {
+        const isDone = checked.indexOf(item.id) !== -1;
+        return `
+          <label class="check-item ${isDone ? `is-done` : ``}" for="inp-${item.id}">
+            <input type="checkbox" id="inp-${item.id}" ${isDone ? `checked` : ``} onchange="toggleCheck('${item.id}', this.checked)">
+            <span style="font-size: 0.9375rem;">${item.title}</span>
+          </label>
+        `;
+      }).join(``);
+
+      const navCheck = document.getElementById(`nav-check-count`);
+      if (navCheck) navCheck.textContent = `${checked.length} / ${CHECKLIST_ITEMS.length}`;
+    }
+
+    function toggleCheck(id, isChecked) {
+      if (!Array.isArray(appState.checkedIds)) appState.checkedIds = [];
+      const idx = appState.checkedIds.indexOf(id);
+      if (isChecked && idx === -1) appState.checkedIds.push(id);
+      if (!isChecked && idx !== -1) appState.checkedIds.splice(idx, 1);
+      renderChecklist();
+      persistState();
+    }
+
+    function setQuizFilter(mode) {
+      appState.quizFilter = mode === `review` ? `review` : `all`;
+      const btnAll = document.getElementById(`filter-all`);
+      const btnRev = document.getElementById(`filter-review`);
+      if (btnAll && btnRev) {
+        if (appState.quizFilter === `all`) {
+          btnAll.classList.add(`is-active`);
+          btnRev.classList.remove(`is-active`);
+        } else {
+          btnAll.classList.remove(`is-active`);
+          btnRev.classList.add(`is-active`);
+        }
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (!appState.quizAnswers || typeof appState.quizAnswers !== `object`) {
+        appState.quizAnswers = {};
+      }
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const listEl = document.getElementById(`quiz-list`);
+      const emptyEl = document.getElementById(`quiz-empty-state`);
+      const bannerScore = document.getElementById(`quiz-score-banner`);
+      const progressText = document.getElementById(`quiz-progress-text`);
+      const navQuizScore = document.getElementById(`nav-quiz-score`);
+      if (!listEl || !emptyEl) return;
+
+      const answers = appState.quizAnswers || {};
+      let solvedCount = 0;
+      let correctCount = 0;
+
+      QUIZ_DATA.forEach(function (q) {
+        if (typeof answers[q.id] === `number`) {
+          solvedCount += 1;
+          if (answers[q.id] === q.answerIndex) correctCount += 1;
+        }
+      });
+
+      if (bannerScore) bannerScore.textContent = `${correctCount} / ${QUIZ_DATA.length}`;
+      if (navQuizScore) navQuizScore.textContent = `${correctCount} / ${QUIZ_DATA.length}`;
+      if (progressText) {
+        const remaining = QUIZ_DATA.length - solvedCount;
+        progressText.textContent = remaining === 0
+          ? `10문항 모두 풀이를 마쳤습니다.`
+          : `아직 풀지 않은 문항이 ${remaining}개 있습니다.`;
+      }
+
+      const visibleQuestions = QUIZ_DATA.filter(function (q) {
+        if (appState.quizFilter !== `review`) return true;
+        const userAns = answers[q.id];
+        return typeof userAns !== `number` || userAns !== q.answerIndex;
+      });
+
+      if (visibleQuestions.length === 0) {
+        emptyEl.style.display = `flex`;
+        listEl.innerHTML = ``;
+        return;
+      }
+      emptyEl.style.display = `none`;
+
+      listEl.innerHTML = visibleQuestions.map(function (q) {
+        const qNum = QUIZ_DATA.indexOf(q) + 1;
+        const userAns = answers[q.id];
+        const hasAnswered = typeof userAns === `number`;
+        const isCorrect = hasAnswered && userAns === q.answerIndex;
+        let cardCls = `quiz-card`;
+        if (hasAnswered) cardCls += isCorrect ? ` is-correct` : ` is-wrong`;
+
+        const optionsHtml = q.options.map(function (optText, idx) {
+          let optCls = `quiz-opt`;
+          if (hasAnswered) {
+            if (idx === userAns && isCorrect) optCls += ` is-selected-correct`;
+            else if (idx === userAns && !isCorrect) optCls += ` is-selected-wrong`;
+            else if (idx === q.answerIndex) optCls += ` is-reveal-correct`;
+          }
+          return `
+            <button type="button" class="${optCls}" onclick="answerQuiz('${q.id}', ${idx})">
+              <span class="mono-num" style="font-weight:600;">${idx + 1}.</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="quiz-feedback ${isCorrect ? `` : `is-wrong`}">
+               <strong>${isCorrect ? `정답입니다.` : `오답입니다 (정답: ${q.answerIndex + 1}번).`}</strong>
+               <p style="margin-top: var(--space-xs);">${q.explanation}</p>
+             </div>`
+          : ``;
+
+        return `
+          <article class="${cardCls}">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); align-items:center;">
+              <span class="label-ko">Q${qNum < 10 ? `0` + qNum : qNum} · ${q.topic}</span>
+              ${hasAnswered
+                ? `<span class="tag ${isCorrect ? `tag--positive` : `tag--cinnabar`}">${isCorrect ? `정답` : `오답 복습 필요`}</span>`
+                : `<span class="tag">미풀이</span>`}
+            </div>
+            <h3>${q.question}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `한 번 더 누르면 초기화`;
+        btn.classList.add(`btn-cinnabar`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `학습 기록 초기화`;
+      btn.classList.remove(`btn-cinnabar`);
+
+      appState = Object.assign({}, DEFAULT_STATE);
+      selectKing(appState.selectedKing);
+      selectGov(appState.selectedGov);
+      selectLand(appState.selectedLand);
+      renderWarDrill();
+      renderChecklist();
+      setQuizFilter(`all`);
+      persistState();
+    }
+
+    // --- Keyboard support on SVG nodes ---
+    function bindSvgKeyboard() {
+      const nodes = document.querySelectorAll(`.gov-node`);
+      nodes.forEach(function (node) {
+        node.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            const rawId = node.id ? node.id.replace(`node-`, ``) : ``;
+            if (rawId) selectGov(rawId);
+          }
+        });
+      });
+    }
+
+    // --- Scroll reveal ---
+    function initReveal() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    // --- App Boot ---
+    async function initApp() {
+      initWarPool();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+          }
+        } catch (err) {
+          // Proceed with default state if host read fails
+        }
+      }
+
+      selectKing(appState.selectedKing || `taejo`);
+      selectGov(appState.selectedGov || `king`);
+      selectLand(typeof appState.selectedLand === `number` ? appState.selectedLand : 0);
+      renderWarDrill();
+      renderChecklist();
+      setQuizFilter(appState.quizFilter || `all`);
+      bindSvgKeyboard();
+      initReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

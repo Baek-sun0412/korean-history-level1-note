@@ -50,6 +50,8 @@ export const ERAS: EraMeta[] = [
     barClass: 'bg-[#8d6b43]',
     dotClass: 'bg-[#8d6b43]',
     description: '구석기~철기 유물, 고조선 8조법, 부여·고구려·옥저·동예·삼한',
+    briefingPath: 'sites/01-prehistoric.html',
+    briefingTitle: '선사·초기국가 실전 브리핑',
   },
   {
     id: 'three-kingdoms',
@@ -64,6 +66,8 @@ export const ERAS: EraMeta[] = [
     barClass: 'bg-[#2c6288]',
     dotClass: 'bg-[#2c6288]',
     description: '삼국 전성기 왕 업적, 삼국 통일, 통일신라·발해 제도 및 문화',
+    briefingPath: 'sites/02-three-kingdoms.html',
+    briefingTitle: '삼국·남북국 마스터 브리핑',
   },
   {
     id: 'goryeo',
@@ -78,6 +82,8 @@ export const ERAS: EraMeta[] = [
     barClass: 'bg-[#1f6a52]',
     dotClass: 'bg-[#1f6a52]',
     description: '태조~공민왕 개혁, 거란·여진·몽골 항쟁, 무신정권, 불교·인쇄문화',
+    briefingPath: 'sites/03-goryeo.html',
+    briefingTitle: '고려 474년 실전 연대기',
   },
   {
     id: 'joseon-early',
@@ -92,6 +98,8 @@ export const ERAS: EraMeta[] = [
     barClass: 'bg-[#1d4e89]',
     dotClass: 'bg-[#1d4e89]',
     description: '통치 체제·경국대전, 세종 문화, 사화·붕당, 임진왜란 전개',
+    briefingPath: 'sites/04-joseon-early.html',
+    briefingTitle: '조선 전기 학습 편람',
   },
   {
     id: 'joseon-late',
@@ -106,6 +114,8 @@ export const ERAS: EraMeta[] = [
     barClass: 'bg-[#b36c15]',
     dotClass: 'bg-[#b36c15]',
     description: '호란, 수취제도 개편(대동·균역법), 영·정조 탕평, 실학·서민문화',
+    briefingPath: 'sites/05-joseon-late.html',
+    briefingTitle: '조선 후기 정복 연대기',
   },
   {
     id: 'modern-transition',
@@ -120,6 +130,8 @@ export const ERAS: EraMeta[] = [
     barClass: 'bg-[#a63a32]',
     dotClass: 'bg-[#a63a32]',
     description: '개항~대한제국 연표(약 16%), 일제 통치 방식·독립운동(약 14%)',
+    briefingPath: 'sites/06-modern-transition.html',
+    briefingTitle: '개항기·일제강점기 브리핑',
   },
   {
     id: 'contemporary',
@@ -134,8 +146,14 @@ export const ERAS: EraMeta[] = [
     barClass: 'bg-[#46556b]',
     dotClass: 'bg-[#46556b]',
     description: '정부 수립, 6·25 전쟁, 민주화 운동·개헌사, 남북 통일 노력',
+    briefingPath: 'sites/07-contemporary.html',
+    briefingTitle: '대한민국 현대사 실전 브리핑',
   },
 ]
+
+export function getBriefingUrl(era: EraMeta): string {
+  return `${import.meta.env.BASE_URL}${era.briefingPath}`
+}
 
 export const ERA_MAP: Record<EraId, EraMeta> = ERAS.reduce(
   (acc, era) => {

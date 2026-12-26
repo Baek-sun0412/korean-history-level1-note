@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>대한민국 현대사 1급 실전 브리핑 — 연표·개헌·통일·통합 오답 완벽 정리</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Briefing warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --input-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --tertiary-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdecec;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --info-bg: #e8f1f5;
+      --focus: #1f4e5f;
+
+      /* Fonts (Korean primary + Briefing serif/sans/mono pairing) */
+      --font-headline: 'Noto Serif KR', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans KR', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --subtle-border: 1px solid var(--input-border);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0;
+
+      /* Type scale (Narrative, tuned for Korean readability) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--on-surface); }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Briefing Dossier Header & Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+    }
+    .dossier-pill.secondary-pill {
+      background: var(--tertiary-bg);
+      color: var(--tertiary);
+    }
+    .dossier-pill.trap-pill {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .masthead {
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--card-border);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.5;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+
+    /* KPI / Summary Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .figure-card .kpi-sub {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress bar inside KPI */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Jump Navigation */
+    .toc-strip {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .toc-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 36px;
+      padding: 0.25rem 0.6rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .toc-link .index-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .toc-link.done-unit {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    /* Part Banner */
+    .part-divider {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) 0 var(--space-xs) 0;
+      border-bottom: 2px solid var(--secondary);
+    }
+    .part-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .part-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.5rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section Styling */
+    .study-section {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Keywords row */
+    .keyword-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .kw-chip {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+    }
+
+    /* Warm Stone Aside Callout (Briefing Treatment 5) */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .aside-col-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--error);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .aside-col-title.clue {
+      color: var(--secondary);
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Adaptive Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-dense {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Step Cards / Timeline Flow */
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-card.highlight-card {
+      border-left: 3px solid var(--primary-container);
+    }
+    .step-date {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .step-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.active-row td { background: var(--tertiary-bg); }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--subtle-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tertiary-bg);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-done {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    /* Interactive Panels */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Chronology Ordering Lab */
+    .order-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .order-pool, .order-slots {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pool-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .event-pick-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0.65rem 0.9rem;
+      min-height: 44px;
+      background: var(--background);
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .event-pick-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .event-pick-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .slot-item {
+      padding: 0.6rem 0.9rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px dashed var(--input-border);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+    }
+    .slot-item.filled {
+      border-style: solid;
+      background: var(--surface-container-low);
+      border-color: var(--secondary);
+    }
+    .slot-item.correct {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .slot-item.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+    .slot-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--secondary);
+      min-width: 1.5rem;
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+    }
+    .feedback-box.ok {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+    .feedback-box.err {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    /* Quiz Styling */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0.7rem 1rem;
+      min-height: 44px;
+      background: var(--background);
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-opt.reveal-correct {
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+
+    /* SVG diagram container */
+    .svg-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .svg-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Input group with always-visible label */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      min-width: 220px;
+    }
+
+    /* Reveal animation */
+    .fade-in {
+      animation: fadeIn var(--dur-short) var(--ease-out) both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer.source-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-xl) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .lab-panel, .quiz-card, .figure-card, .aside-box {
+        padding: var(--space-md);
+      }
+      .text-input {
+        min-width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e89'/%3E%3Cpath d='M18 20h12c3.3 0 6 2.7 6 6v20c0-2.2-1.8-4-4-4H18V20zm28 0H34c-3.3 0-6 2.7-6 6v20c0-2.2 1.8-4 4-4h14V20z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="./site-bridge.js" data-era="07-contemporary"></script>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">한국사 1급 핵심 브리핑</span>
+          <span class="dossier-meta">1945–2007 현대사 전 범위 · 기출 오답 9대 테마</span>
+        </div>
+        <span class="dossier-meta mono-num" id="save-status-badge">진도 동기화 준비</span>
+      </div>
+
+      <h1 class="title">대한민국 현대사 1급 실전 브리핑</h1>
+      <p class="standfirst">광복 직후 좌우 대립부터 제헌 국회, 6·25 전쟁, 1차~9차 개헌, 경제 성장과 남북 합의, 전 범위 통합 오답까지 — 시험장에서 반드시 헷갈리는 순서와 사료 단서를 한 흐름으로 정리합니다.</p>
+
+      <!-- Top Summary KPIs -->
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="kpi-label">핵심 학습 단원</div>
+          <div class="value mono-num">09</div>
+          <div class="kpi-sub">현대사 7단원 + 기출 오답 2단원</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">개헌사 맥락</div>
+          <div class="value mono-num">1차 → 9차</div>
+          <div class="kpi-sub">발췌·사사오입·내각제·유신·5년 직선</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">남북 통일 합의</div>
+          <div class="value mono-num">7·4 → 10·4</div>
+          <div class="kpi-sub">박정희·노태우·김대중·노무현 비교</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">내 학습 진도 &amp; 실전 진단</div>
+          <div class="value mono-num" id="kpi-progress-val">0 / 9 완료</div>
+          <div class="kpi-sub" id="kpi-quiz-sub">실전 10선: 미응시</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jump Navigation -->
+      <nav class="toc-strip" aria-label="단원 바로가기">
+        <div class="toc-title">브리핑 목차 (클릭하여 해당 단원으로 이동)</div>
+        <div class="toc-links" id="toc-links">
+          <a class="toc-link" href="#sec-01" data-unit-link="u1"><span class="index-num">01</span>광복 직후·5·10 총선</a>
+          <a class="toc-link" href="#sec-02" data-unit-link="u2"><span class="index-num">02</span>제헌 국회·농지개혁</a>
+          <a class="toc-link" href="#sec-03" data-unit-link="u3"><span class="index-num">03</span>6·25 전쟁 전개</a>
+          <a class="toc-link" href="#lab-order"><span class="index-num">훈련</span>순서 배열 Lab</a>
+          <a class="toc-link" href="#sec-04" data-unit-link="u4"><span class="index-num">04</span>이승만 개헌·4·19</a>
+          <a class="toc-link" href="#sec-05" data-unit-link="u5"><span class="index-num">05</span>박정희·유신 체제</a>
+          <a class="toc-link" href="#sec-06" data-unit-link="u6"><span class="index-num">06</span>5·18·6월 항쟁·9차 개헌</a>
+          <a class="toc-link" href="#sec-07" data-unit-link="u7"><span class="index-num">07</span>경제 성장·노태우~노무현</a>
+          <a class="toc-link" href="#sec-08" data-unit-link="u8"><span class="index-num">08</span>남북 통일 합의 비교</a>
+          <a class="toc-link" href="#sec-09" data-unit-link="u9"><span class="index-num">09</span>지역사·유네스코·풍속</a>
+          <a class="toc-link" href="#sec-quiz"><span class="index-num">실전</span>기출 오답 10선</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- PART I -->
+    <div class="part-divider">
+      <div class="part-kicker">PART I · 1945–1949</div>
+      <h2 class="part-title">분단의 문턱과 대한민국 정부 수립</h2>
+    </div>
+
+    <!-- 01 -->
+    <section class="study-section" id="sec-01">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">핵심요약</span>
+          <span class="dossier-meta"><span class="index-num">01</span> · 광복 직후 좌우 대립과 정부 수립 이전 연표 (1945.8~1948.5)</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-done-u1" onclick="toggleUnitDone('u1')">학습 완료 체크</button>
+      </div>
+
+      <h3 class="section-title">신탁 통치 갈등과 미·소 공위 결렬이 5·10 총선거로 이어지다</h3>
+      <p class="prose">광복 직후 여운형·안재홍의 <strong>조선 건국 준비 위원회(건준)</strong>가 치안과 행정을 맡았으나, 미·소 군정의 분할 점령 이후 신탁 통치 찬반 갈등과 냉전 격화 속에서 통일 임시 정부 수립 시도는 잇달아 좌절되고 남북 단독 정부 수립으로 기울었습니다.</p>
+
+      <div class="keyword-row">
+        <span class="kw-chip">조선 건국 준비 위원회</span>
+        <span class="kw-chip">모스크바 3국 외상 회의</span>
+        <span class="kw-chip">미소 공동 위원회</span>
+        <span class="kw-chip">좌우 합작 위원회</span>
+        <span class="kw-chip">남북 협상</span>
+        <span class="kw-chip">5·10 총선거</span>
+      </div>
+
+      <div class="card-grid-dense">
+        <div class="step-card">
+          <span class="step-date">1945.08</span>
+          <div class="step-name">조선 건국 준비 위원회(건준)</div>
+          <p class="step-desc">여운형·안재홍 중심 결성, 이후 조선 인민 공화국 선포.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-date">1945.12</span>
+          <div class="step-name">모스크바 3국 외상 회의</div>
+          <p class="step-desc">임시 정부 수립 · 미소 공동 위원회 설치 · 최대 5년 신탁 통치 결정.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-date">1946.03~05</span>
+          <div class="step-name">1차 미소 공동 위원회 결렬</div>
+          <p class="step-desc">참여 정당·사회단체 자격(신탁 통치 반대 세력 배제) 대립으로 무기 휴회.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-date">1946.06</span>
+          <div class="step-name">이승만 정읍 발언</div>
+          <p class="step-desc">남한만의 단독 정부 수립 가능성을 공개적으로 시사.</p>
+        </div>
+        <div class="step-card highlight-card">
+          <span class="step-date">1946.07</span>
+          <div class="step-name">좌우 합작 위원회 (7원칙)</div>
+          <p class="step-desc">여운형·김규식 중심의 중도 세력이 통일 임시 정부 수립을 모색.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-date">1947.05~11</span>
+          <div class="step-name">2차 미소 공위 결렬 · 유엔 이관</div>
+          <p class="step-desc">한반도 문제가 유엔으로 넘어가고 유엔 한국 임시 위원단 파견·남한 단독 선거 결정.</p>
+        </div>
+        <div class="step-card highlight-card">
+          <span class="step-date">1948.04</span>
+          <div class="step-name">제주 4·3 사건 · 남북 협상</div>
+          <p class="step-desc">단독 선거 반대 투쟁과 김구·김규식의 평양 남북 협상 전개.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-date">1948.05.10</span>
+          <div class="step-name">5·10 총선거 실시</div>
+          <p class="step-desc">제주 일부 지역을 제외한 남한 총선으로 제헌 국회 구성.</p>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <div>
+          <div class="aside-col-title clue">사료 단서 &amp; 출제 패턴</div>
+          <p><strong>1945~1948년 사건 순서 배열</strong>이 고정 출제됩니다. 모스크바 3국 외상 회의 → 1차 미소 공위 → 정읍 발언 → 좌우 합작 7원칙 → 2차 미소 공위 → 남북 협상 → 5·10 총선거의 연결 고리를 날짜와 함께 기억하세요.</p>
+        </div>
+        <div>
+          <div class="aside-col-title">오답 함정 주의</div>
+          <p><strong>좌우 합작 위원회(여운형·김규식)</strong>는 1차 미소 공위 결렬 <strong>이후</strong>이자 2차 미소 공위 <strong>이전</strong>(1946.7)이며, <strong>김구·김규식 남북 협상</strong>은 5·10 총선거 직전(1948.4)입니다. 두 사건의 주도 인물과 시점을 바꾸어 내는 선지를 경계하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="study-section" id="sec-02">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">핵심요약</span>
+          <span class="dossier-meta"><span class="index-num">02</span> · 제헌 국회·정부 수립·반민특위·농지 개혁법 (1948–1949)</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-done-u2" onclick="toggleUnitDone('u2')">학습 완료 체크</button>
+      </div>
+
+      <h3 class="section-title">제헌 헌법 공포와 친일 청산·농지 개혁의 명암</h3>
+      <p class="prose">5·10 총선거로 구성된 제헌 국회는 임기 2년, 국회 간접 선거 대통령 중심제인 <strong>제헌 헌법(1948.7.17)</strong>을 제정하고 <strong>8월 15일 대한민국 정부</strong>를 수립했습니다. 이어 친일파 청산과 토지 개혁, 귀속 재산 처리를 핵심 과제로 입법에 나섰습니다.</p>
+
+      <div class="keyword-row">
+        <span class="kw-chip">제헌 헌법</span>
+        <span class="kw-chip">반민법·반민특위</span>
+        <span class="kw-chip">농지 개혁법</span>
+        <span class="kw-chip">유상 매수·유상 분배</span>
+        <span class="kw-chip">귀속 재산 처리법</span>
+        <span class="kw-chip">여수·순천 10·19 사건</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="kpi-label">친일파 청산 과제 (1948.09)</div>
+          <div class="value" style="font-size:1.2rem; margin-bottom:0.5rem;">반민족 행위 처벌법 &amp; 반민특위</div>
+          <p class="step-desc">제헌 국회가 반민법을 제정하고 특별조사위원회를 설치했으나, 이승만 정부의 소극적 태도와 국회 프락치 사건, 경찰의 반민특위 습격으로 활동이 위축되어 미흡한 성과에 그쳤습니다.</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">안보 갈등과 법 제정 (1948.10)</div>
+          <div class="value" style="font-size:1.2rem; margin-bottom:0.5rem;">여수·순천 10·19 사건 · 국가 보안법</div>
+          <p class="step-desc">제주 4·3 사건 진압 출동을 거부한 여수 주둔 국군 일부의 봉기로 시작된 여수·순천 10·19 사건 직후, 정부는 <strong>국가 보안법</strong>을 제정해 반공 체제를 강화했습니다.</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">경제 자립 기반 (1949.06)</div>
+          <div class="value" style="font-size:1.2rem; margin-bottom:0.5rem;">농지 개혁법 &amp; 귀속 재산 처리법</div>
+          <p class="step-desc">경자유전 원칙 아래 가구당 <strong>3정보 상한</strong>, 5년 분할 상환의 <strong>유상 매수·유상 분배</strong>로 농지를 분배해 자작농을 육성하고, 일본인 소유 귀속 재산 처리법을 제정했습니다.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>제정 시기</th>
+              <th>매수·분배 원칙</th>
+              <th>핵심 조건 및 결과</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>남한 농지 개혁법</strong></td>
+              <td class="mono-num">1949.06</td>
+              <td><strong>유상 매수 · 유상 분배</strong></td>
+              <td>지주 보상(지가 증권), 가구당 3정보 상한, 5년 분할 상환 → 지주·소작제 해체, 자작농 중심 농업 구조 확립</td>
+            </tr>
+            <tr>
+              <td><strong>북한 토지 개혁</strong></td>
+              <td class="mono-num">1946.03</td>
+              <td><strong>무상 몰수 · 무상 분배</strong></td>
+              <td>북조선 임시 인민 위원회 주도, 5정보 초과 토지 무상 몰수·소작인 무상 분배(매매·소작 금지)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="aside-box">
+        <div>
+          <div class="aside-col-title clue">연표 순서 단서</div>
+          <p><strong>제헌 헌법(1948.7) → 정부 수립(1948.8) → 반민법(1948.9) → 여수·순천 사건(1948.10) → 농지 개혁법(1949.6)</strong> 순으로 제헌 국회의 핵심 법안들이 통과되었습니다.</p>
+        </div>
+        <div>
+          <div class="aside-col-title">오답 함정 주의</div>
+          <p>남한의 농지 개혁법은 지주에게 보상하는 <strong>유상 매수·유상 분배</strong>이며, <strong>무상 몰수·무상 분배</strong>는 북한의 토지 개혁(1946.3)입니다. 제헌 헌법의 대통령 선출 방식이 <strong>국회 간접 선거</strong>(직선제 아님!)였다는 점도 함께 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART II -->
+    <div class="part-divider">
+      <div class="part-kicker">PART II · 1950–1960</div>
+      <h2 class="part-title">6·25 전쟁과 이승만 정부의 장기 집권·4·19 혁명</h2>
+    </div>
+
+    <!-- 03 -->
+    <section class="study-section" id="sec-03">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">핵심요약</span>
+          <span class="dossier-meta"><span class="index-num">03</span> · 6·25 전쟁 전개 순서와 정전 협정 이후 (1950–1953)</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-done-u3" onclick="toggleUnitDone('u3')">학습 완료 체크</button>
+      </div>
+
+      <h3 class="section-title">전선의 급격한 이동과 정전 협정·한미 상호 방위 조약</h3>
+      <p class="prose">미국의 태평양 방위선에서 한국과 대만을 제외한 <strong>애치슨 선언(1950.1)</strong> 이후 북한의 남침(1950.6.25)으로 시작된 전쟁은 유엔군과 중국군의 개입으로 3년간 장기화되었으며, 1953년 7월 정전 협정과 10월 한미 상호 방위 조약으로 분단이 고착되었습니다.</p>
+
+      <div class="keyword-row">
+        <span class="kw-chip">애치슨 선언</span>
+        <span class="kw-chip">인천 상륙 작전</span>
+        <span class="kw-chip">1·4 후퇴</span>
+        <span class="kw-chip">흥남 철수</span>
+        <span class="kw-chip">정전 협정</span>
+        <span class="kw-chip">한미 상호 방위 조약</span>
+      </div>
+
+      <!-- Custom Editorial SVG Timeline of Korean War -->
+      <div class="svg-frame">
+        <svg viewBox="0 0 920 210" width="100%" style="min-width:680px; display:block;" role="img" aria-label="6·25 전쟁 전개 및 정치 변곡점 흐름도">
+          <line x1="36" y1="95" x2="884" y2="95" stroke="var(--outline-variant)" stroke-width="3" />
+          <!-- Phase markers -->
+          <g>
+            <circle cx="55" cy="95" r="7" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="55" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">1950.01</text>
+            <text x="55" y="124" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">애치슨 선언</text>
+            <text x="55" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">한국·대만 제외</text>
+          </g>
+          <g>
+            <circle cx="165" cy="95" r="8" fill="var(--error)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="165" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--error)">1950.06.25</text>
+            <text x="165" y="124" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">북한 남침</text>
+            <text x="165" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">낙동강 방어선</text>
+          </g>
+          <g>
+            <circle cx="285" cy="95" r="9" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="285" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">1950.09.15</text>
+            <text x="285" y="124" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">인천 상륙 작전</text>
+            <text x="285" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">서울 수복·압록강</text>
+          </g>
+          <g>
+            <circle cx="410" cy="95" r="8" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="410" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-4)">1951.01</text>
+            <text x="410" y="124" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">흥남 철수·1·4 후퇴</text>
+            <text x="410" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">중국군 개입 직후</text>
+          </g>
+          <g>
+            <rect x="495" y="84" width="90" height="22" rx="3" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="540" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">1952.07</text>
+            <text x="540" y="99" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">1차 발췌 개헌</text>
+            <text x="540" y="124" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">전선 교착 중 통과</text>
+            <text x="540" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">부산 임시 수도</text>
+          </g>
+          <g>
+            <circle cx="660" cy="95" r="7" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="660" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">1953.06</text>
+            <text x="660" y="124" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">반공 포로 석방</text>
+            <text x="660" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">이승만 주도</text>
+          </g>
+          <g>
+            <circle cx="765" cy="95" r="8" fill="var(--positive)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="765" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--positive)">1953.07.27</text>
+            <text x="765" y="124" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">정전 협정</text>
+            <text x="765" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">군사분계선·DMZ</text>
+          </g>
+          <g>
+            <circle cx="868" cy="95" r="8" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="868" y="72" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">1953.10</text>
+            <text x="868" y="124" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">한미 방위 조약</text>
+            <text x="868" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">정전 직후 체결</text>
+          </g>
+          <text x="36" y="186" font-family="Noto Sans KR, sans-serif" font-size="11" fill="var(--on-surface-variant)">핵심 오답 포인트: 1차 발췌 개헌(1952.7)은 6·25 전쟁 중 부산 임시 수도에서 통과되었고, 한미 상호 방위 조약(1953.10)은 정전 협정 직후입니다.</text>
+        </svg>
+        <div class="svg-caption">6·25 전쟁 군사 전개와 전시 정치 일정(발췌 개헌)의 동시 타임라인</div>
+      </div>
+
+      <div class="aside-box">
+        <div>
+          <div class="aside-col-title clue">전개 순서 요약</div>
+          <p>남침(50.6) → 인천 상륙(50.9) → 1·4 후퇴(51.1) → 발췌 개헌(52.7) → 정전 협정(53.7) → 한미 상호 방위 조약(53.10).</p>
+        </div>
+        <div>
+          <div class="aside-col-title">오답 함정 주의</div>
+          <p><strong>한미 상호 방위 조약</strong>은 전쟁 중이나 6·25 직전이 아니라 <strong>정전 협정 직후(1953.10)</strong> 체결되었습니다. 또한 이승만 정부의 <strong>1차 발췌 개헌(1952)</strong>은 전선 교착 상태였던 <strong>전쟁 중 부산 임시 수도</strong>에서 통과되었습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Interactive Lab 1: Chronology Ordering Lab -->
+    <section class="lab-panel" id="lab-order" aria-label="현대사 순서 배열 훈련기">
+      <div class="lab-header">
+        <div>
+          <span class="dossier-pill">기출 1순위 훈련</span>
+          <h3 class="lab-title" style="margin-top:0.35rem;">현대사 사건 순서 배열 훈련기 (Chronology Lab)</h3>
+        </div>
+        <div class="control-row">
+          <button type="button" class="btn btn-sm is-active" id="ord-tab-0" onclick="selectOrderDeck(0)">광복 직후~5·10 총선</button>
+          <button type="button" class="btn btn-sm" id="ord-tab-1" onclick="selectOrderDeck(1)">6·25 전쟁 전개</button>
+          <button type="button" class="btn btn-sm" id="ord-tab-2" onclick="selectOrderDeck(2)">박정희~10·26</button>
+          <button type="button" class="btn btn-sm" id="ord-tab-3" onclick="selectOrderDeck(3)">남북 합의 흐름</button>
+        </div>
+      </div>
+
+      <p class="prose" id="ord-deck-desc" style="font-size:0.9375rem;">왼쪽의 섞인 사건 카드를 <strong>가장 이른 시기부터 순서대로</strong> 클릭해 오른쪽 타임라인 슬롯을 채우세요.</p>
+
+      <div class="order-split">
+        <div class="order-pool">
+          <div class="pool-label">보기 사건 (클릭하여 순서에 추가)</div>
+          <div id="ord-pool-list" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+        </div>
+        <div class="order-slots">
+          <div class="pool-label">내가 배열한 연표 (<span id="ord-count-label" class="mono-num">0 / 6</span>)</div>
+          <div id="ord-slot-list" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <button type="button" class="btn btn-primary" id="btn-ord-check" onclick="checkOrderResult()">순서 정답 확인</button>
+        <button type="button" class="btn" onclick="undoOrderStep()">한 단계 되돌리기</button>
+        <button type="button" class="btn" onclick="resetOrderDeck()">다시 섞기</button>
+      </div>
+
+      <div id="ord-feedback" class="feedback-box" style="display:none;"></div>
+    </section>
+
+    <!-- 04 -->
+    <section class="study-section" id="sec-04">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">핵심요약</span>
+          <span class="dossier-meta"><span class="index-num">04</span> · 이승만 정부 개헌(발췌·사사오입)과 4·19 혁명 (1952–1960)</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-done-u4" onclick="toggleUnitDone('u4')">학습 완료 체크</button>
+      </div>
+
+      <h3 class="section-title">두 차례의 무리한 개헌과 4·19 혁명에 의한 장면 내각 출범</h3>
+      <p class="prose">이승만 정부는 장기 집권을 위해 발췌 개헌(1차)과 사사오입 개헌(2차)을 강행하고 진보당 사건·경향신문 폐간 등 야당 탄압을 벌였으나, 1960년 3·15 부정 선거에 항거한 <strong>4·19 혁명</strong>으로 무너졌습니다.</p>
+
+      <div class="keyword-row">
+        <span class="kw-chip">발췌 개헌</span>
+        <span class="kw-chip">사사오입 개헌</span>
+        <span class="kw-chip">진보당 사건</span>
+        <span class="kw-chip">3·15 부정 선거</span>
+        <span class="kw-chip">4·19 혁명</span>
+        <span class="kw-chip">내각 책임제</span>
+      </div>
+
+      <div class="card-grid-dense">
+        <div class="step-card">
+          <span class="step-date">1952 · 1차 개헌</span>
+          <div class="step-name">발췌 개헌 (대통령 직선제)</div>
+          <p class="step-desc">전쟁 중 부산 임시 수도에서 국회 간선제로는 재선이 어렵자 직선제로 개헌.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-date">1954 · 2차 개헌</span>
+          <div class="step-name">사사오입 개헌 (중임 제한 철폐)</div>
+          <p class="step-desc">초대 대통령에 한해 중임 제한을 철폐하여 장기 집권 기반 마련.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-date">1958–1959</span>
+          <div class="step-name">진보당 사건 · 경향신문 폐간</div>
+          <p class="step-desc">평화 통일론을 내세운 조봉암 처형 및 비판 언론 탄압.</p>
+        </div>
+        <div class="step-card highlight-card">
+          <span class="step-date">1960.03~04</span>
+          <div class="step-name">3·15 부정 선거 · 4·19 혁명</div>
+          <p class="step-desc">마산 김주열 시신 발견으로 전국 확산, 대학생·시민·대학교수단 시국선언 → 이승만 하야.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-date">1960.06~08</span>
+          <div class="step-name">허정 과도정부 → 3차 개헌·장면 내각</div>
+          <p class="step-desc">3차 개헌으로 양원제·내각 책임제를 채택하고 제2공화국 장면 내각 출범.</p>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <div>
+          <div class="aside-col-title clue">핵심 순서</div>
+          <p>발췌(52, 직선) → 사사오입(54, 중임 철폐) → 진보당 사건(58) → 3·15 부정·4·19 혁명(60) → 3차 개헌·장면 내각.</p>
+        </div>
+        <div>
+          <div class="aside-col-title">오답 함정 주의</div>
+          <p><strong>장면 내각</strong>은 4·19 혁명 직후 실시된 <strong>3차 개헌(양원제·내각 책임제)</strong>으로 출범했습니다. 4·19 직전의 발췌·사사오입 개헌이 각각 1차·2차 개헌임을 헷갈리지 마세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART III -->
+    <div class="part-divider">
+      <div class="part-kicker">PART III · 1961–1987</div>
+      <h2 class="part-title">박정희 유신 체제와 5·18·6월 민주 항쟁, 그리고 9차 개헌</h2>
+    </div>
+
+    <!-- 05 -->
+    <section class="study-section" id="sec-05">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">핵심요약</span>
+          <span class="dossier-meta"><span class="index-num">05</span> · 박정희 정부 정치·외교와 유신 체제 (1961–1979)</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-done-u5" onclick="toggleUnitDone('u5')">학습 완료 체크</button>
+      </div>
+
+      <h3 class="section-title">한일 협정·베트남 파병에서 유신 헌법과 부마 민주 항쟁까지</h3>
+      <p class="prose">5·16 군사 정변(1961)으로 집권한 박정희 정부는 경제 개발과 한일 국교 정상화, 베트남 파병을 추진했으나, 3선 개헌(1969)과 <strong>유신 헌법(1972)</strong>으로 독재를 강화하다 YH 무역 사건과 부마 민주 항쟁 직후 <strong>10·26 사태(1979)</strong>로 막을 내렸습니다.</p>
+
+      <div class="keyword-row">
+        <span class="kw-chip">5·16 군사 정변</span>
+        <span class="kw-chip">6·3 시위</span>
+        <span class="kw-chip">베트남 파병</span>
+        <span class="kw-chip">3선 개헌</span>
+        <span class="kw-chip">유신 헌법</span>
+        <span class="kw-chip">부마 민주 항쟁</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="kpi-label">1961–1965 · 집권 초기와 대외 협정</div>
+          <p class="step-desc" style="color:var(--on-surface); margin:0;"><strong>5·16 군사 정변(1961)</strong> 후 <strong>5차 개헌</strong>(대통령 직선·단원제)으로 제3공화국 출범. 굴욕적 한일 회담에 반대하는 <strong>6·3 시위(1964)</strong>를 진압하고 <strong>1965년 한일 국교 정상화</strong>를 체결했으며, <strong>브라운 각서</strong>에 기반한 <strong>베트남 파병</strong>으로 경제 개발 자금을 확보했습니다.</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">1969–1972 · 장기 집권과 유신 체제</div>
+          <p class="step-desc" style="color:var(--on-surface); margin:0;"><strong>6차 3선 개헌(1969)</strong>과 노동 인권의 분수령인 <strong>전태일 분신(1970)</strong>을 거쳐, <strong>7차 유신 헌법(1972)</strong>을 선포했습니다. <strong>통일주체국민회의</strong> 간접 선거, 대통령 긴급조치권, 국회의원 1/3 추천권으로 삼권 분립이 무력화되었습니다.</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">1976–1979 · 유신 반대와 붕괴</div>
+          <p class="step-desc" style="color:var(--on-surface); margin:0;">함석헌·윤보선·김대중 등이 참여한 <strong>3·1 민주구국선언(1976)</strong>, 여성 노동자 탄압에 맞선 <strong>YH 무역 사건(1979)</strong>, 부산·마산 시민 항쟁인 <strong>부마 민주 항쟁(1979.10)</strong>이 연달아 일어나며 결국 <strong>10·26 사태(1979)</strong>로 유신 체제가 붕괴했습니다.</p>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <div>
+          <div class="aside-col-title clue">핵심 순서</div>
+          <p>5·16(61) → 한일 협정(65) → 3선 개헌(69) → 전태일 분신(70) → 유신(72) → YH 무역 사건·부마 민주 항쟁·10·26(79).</p>
+        </div>
+        <div>
+          <div class="aside-col-title">오답 함정 주의</div>
+          <p><strong>전태일 분신(1970)</strong>은 유신 체제(1972) <strong>이전</strong>입니다! 반대로 <strong>부마 민주 항쟁(1979.10)</strong>은 유신 말기이며 10·26 사태 직전입니다. <strong>통일주체국민회의</strong>는 7차 유신 헌법 기구(전두환 8차 개헌의 '대통령 선거인단'과 구분!)입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="study-section" id="sec-06">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">노트북LM 핵심</span>
+          <span class="dossier-meta"><span class="index-num">06</span> · 5·18·6월 민주 항쟁과 9차 개헌사 정리 (1980–1987)</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-done-u6" onclick="toggleUnitDone('u6')">학습 완료 체크</button>
+      </div>
+
+      <h3 class="section-title">서울의 봄을 짓밟은 신군부와 9차 개헌(5년 단임 직선제)의 쟁취</h3>
+      <p class="prose">10·26 이후 찾아온 서울의 봄을 짓밟은 신군부(12·12 사태)에 맞선 <strong>5·18 민주화 운동(1980)</strong>과, 전두환 정부의 4·13 호헌 조치에 저항한 <strong>6월 민주 항쟁(1987)</strong>을 거쳐 오늘날의 <strong>5년 단임 대통령 직선제(9차 개헌)</strong> 헌법이 세워졌습니다.</p>
+
+      <div class="keyword-row">
+        <span class="kw-chip">4·19 혁명</span>
+        <span class="kw-chip">5·18 민주화 운동</span>
+        <span class="kw-chip">6월 민주 항쟁</span>
+        <span class="kw-chip">박종철</span>
+        <span class="kw-chip">6·29 민주화 선언</span>
+        <span class="kw-chip">9차 개헌</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="kpi-label">1980 · 5·18 민주화 운동 &amp; 8차 개헌</div>
+          <p class="step-desc" style="color:var(--on-surface); margin:0;">신군부의 비상계엄 전국 확대에 맞서 광주에서 시민군이 결성된 <strong>5·18 민주화 운동</strong>이 일어났으며(관련 기록물은 <strong>유네스코 세계 기록 유산</strong> 등재), 이후 전두환 정권은 <strong>8차 개헌(1980)</strong>으로 <strong>대통령 선거인단 간선·7년 단임제</strong>를 도입했습니다.</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">1987 · 6월 민주 항쟁 &amp; 9차 개헌</div>
+          <p class="step-desc" style="color:var(--on-surface); margin:0;"><strong>박종철 고문 치사 사건</strong> 은폐 규탄과 <strong>4·13 호헌 조치</strong> 반대, <strong>이한열 피격</strong>으로 이어진 6월 민주 항쟁("호헌 철폐 독재 타도")의 결과 <strong>6·29 민주화 선언</strong>이 발표되고, 여야 합의로 <strong>9차 개헌(1987, 5년 단임 대통령 직선제)</strong>이 이루어졌습니다.</p>
+        </div>
+      </div>
+
+      <!-- Embedded Interactive Lab 2: Constitutional Revision Explorer -->
+      <div class="lab-panel" id="lab-const">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill">개헌사 한눈에 보기</span>
+            <h4 class="lab-title" style="margin-top:0.35rem;">대한민국 주요 개헌 비교 탐색기 (제헌 ~ 9차 개헌)</h4>
+          </div>
+          <span class="dossier-meta">버튼을 눌러 차수별 선출 방식과 오답 포인트를 확인하세요</span>
+        </div>
+
+        <div class="control-row" id="const-btn-row">
+          <button type="button" class="btn btn-sm is-active" onclick="selectConst(0)" id="const-btn-0">제헌 (1948)</button>
+          <button type="button" class="btn btn-sm" onclick="selectConst(1)" id="const-btn-1">1차 발췌 (1952)</button>
+          <button type="button" class="btn btn-sm" onclick="selectConst(2)" id="const-btn-2">2차 사사오입 (1954)</button>
+          <button type="button" class="btn btn-sm" onclick="selectConst(3)" id="const-btn-3">3차 내각제 (1960)</button>
+          <button type="button" class="btn btn-sm" onclick="selectConst(4)" id="const-btn-4">5차 직선제 (1962)</button>
+          <button type="button" class="btn btn-sm" onclick="selectConst(5)" id="const-btn-5">6차 3선 (1969)</button>
+          <button type="button" class="btn btn-sm" onclick="selectConst(6)" id="const-btn-6">7차 유신 (1972)</button>
+          <button type="button" class="btn btn-sm" onclick="selectConst(7)" id="const-btn-7">8차 7년 간선 (1980)</button>
+          <button type="button" class="btn btn-sm" onclick="selectConst(8)" id="const-btn-8">9차 5년 직선 (1987)</button>
+        </div>
+
+        <div class="figure-card" id="const-detail-card" style="background:var(--background);"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>차수 (연도)</th>
+                <th>정부 / 배경</th>
+                <th>권력 구조 · 선출 방식</th>
+                <th>임기 / 특징</th>
+              </tr>
+            </thead>
+            <tbody id="const-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <div>
+          <div class="aside-col-title clue">핵심 대조</div>
+          <p>4·19 혁명 → <strong>3차 개헌(내각 책임제)</strong> · 박정희 유신 → <strong>7차 개헌(통일주체국민회의 간선)</strong> · 5·18·전두환 → <strong>8차 개헌(대통령 선거인단 7년 단임 간선)</strong> · 6월 항쟁·6·29 → <strong>9차 개헌(5년 단임 직선)</strong>.</p>
+        </div>
+        <div>
+          <div class="aside-col-title">오답 함정 주의</div>
+          <p>8차 개헌(7년 단임 간선)의 대통령 선거인단과 7차 유신 헌법(임기 6년, 연임 제한 없음)의 통일주체국민회의 간선을 혼동하지 마세요. 현행 헌법은 <strong>9차 개헌(1987, 5년 단임 직선제)</strong>입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART IV -->
+    <div class="part-divider">
+      <div class="part-kicker">PART IV · 1960s–2007 &amp; 전 범위</div>
+      <h2 class="part-title">경제 성장, 남북 합의, 그리고 기출 오답 3대 고비</h2>
+    </div>
+
+    <!-- 07 -->
+    <section class="study-section" id="sec-07">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">핵심요약</span>
+          <span class="dossier-meta"><span class="index-num">07</span> · 경제 성장(새마을·IMF)과 노태우~노무현 주요 정책</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-done-u7" onclick="toggleUnitDone('u7')">학습 완료 체크</button>
+      </div>
+
+      <h3 class="section-title">수출 주도 성장에서 3저 호황·OECD 가입·IMF 극복까지</h3>
+      <p class="prose">1960~70년대 경공업·중화학 공업 수출 주도 성장과 1980년대 3저 호황을 거쳐, 1990년대에는 민주화 심화와 개방화(금융 실명제·지방 자치제 전면 실시·OECD 가입), 그리고 1997년 외환 위기 극복이 이어졌습니다.</p>
+
+      <div class="keyword-row">
+        <span class="kw-chip">경부 고속 도로</span>
+        <span class="kw-chip">3저 호황</span>
+        <span class="kw-chip">금융 실명제</span>
+        <span class="kw-chip">OECD 가입</span>
+        <span class="kw-chip">IMF 외환 위기</span>
+        <span class="kw-chip">지방 자치제</span>
+      </div>
+
+      <!-- Interactive Policy Filter -->
+      <div class="lab-panel" id="lab-policy">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill">정부별 정책 비교</span>
+            <h4 class="lab-title" style="margin-top:0.35rem;">박정희~노무현 주요 경제·민주화·대외 정책 탐색기</h4>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-sm is-active" id="pol-cat-all" onclick="filterPolicy('all')">전체</button>
+            <button type="button" class="btn btn-sm" id="pol-cat-econ" onclick="filterPolicy('econ')">경제·IMF</button>
+            <button type="button" class="btn btn-sm" id="pol-cat-demo" onclick="filterPolicy('demo')">민주화·지방자치</button>
+            <button type="button" class="btn btn-sm" id="pol-cat-dipl" onclick="filterPolicy('dipl')">대외·통일</button>
+          </div>
+        </div>
+        <div class="card-grid" id="policy-card-grid"></div>
+      </div>
+
+      <div class="aside-box">
+        <div>
+          <div class="aside-col-title clue">비교 요약</div>
+          <p>경부고속도로(1970, 박정희) → 3저 호황(1980년대 중반, 전두환) → 금융 실명제·지방 자치 전면 실시·OECD(김영삼) → 금 모으기·IMF 조기 상환·국민 기초 생활 보장법(김대중).</p>
+        </div>
+        <div>
+          <div class="aside-col-title">오답 함정 주의</div>
+          <p><strong>OECD 가입(1996)과 IMF 구제 금융 신청(1997)</strong>은 <strong>김영삼 정부</strong>이고, <strong>금 모으기 운동·IMF 조기 상환(2001)·국민 기초 생활 보장법·6·15 선언</strong>은 <strong>김대중 정부</strong>입니다. 지방 의회 부활(노태우)과 지방 자치제 전면 실시(김영삼)도 구별하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="study-section" id="sec-08">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill trap-pill">오답주의 · 기출오답</span>
+          <span class="dossier-meta"><span class="index-num">08</span> · 남북 통일 합의 비교 (7·4 ~ 10·4 선언)</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-done-u8" onclick="toggleUnitDone('u8')">학습 완료 체크</button>
+      </div>
+
+      <h3 class="section-title">정부별 남북 합의 문구와 순서를 정확히 매칭하라</h3>
+      <p class="prose">정부별 남북 합의 문구와 발표 순서를 섞어 출제하는 문제는 현대사의 <strong>고정 1문항</strong>입니다. 특히 1991~1992년 노태우 정부의 합의와 2000년 김대중 정부의 6·15 선언을 정확히 분리해야 합니다.</p>
+
+      <div class="keyword-row">
+        <span class="kw-chip">7·4 남북 공동 성명</span>
+        <span class="kw-chip">남북 기본 합의서</span>
+        <span class="kw-chip">한반도 비핵화 공동 선언</span>
+        <span class="kw-chip">6·15 남북 공동 선언</span>
+        <span class="kw-chip">10·4 남북 공동 선언</span>
+        <span class="kw-chip">금강산 관광</span>
+      </div>
+
+      <div class="lab-panel" id="lab-nk">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill secondary-pill">사료 문구 비교</span>
+            <h4 class="lab-title" style="margin-top:0.35rem;">남북 통일 합의 4대 시기 인터랙티브 비교기</h4>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-sm is-active" id="nk-btn-0" onclick="selectNk(0)">7·4 성명 (1972)</button>
+            <button type="button" class="btn btn-sm" id="nk-btn-1" onclick="selectNk(1)">기본합의·비핵화 (1991)</button>
+            <button type="button" class="btn btn-sm" id="nk-btn-2" onclick="selectNk(2)">6·15 선언 (2000)</button>
+            <button type="button" class="btn btn-sm" id="nk-btn-3" onclick="selectNk(3)">10·4 선언 (2007)</button>
+          </div>
+        </div>
+        <div class="figure-card" id="nk-detail-card" style="background:var(--background);"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>합의 명칭</th>
+                <th>시기 / 정부</th>
+                <th>사료 핵심 문구 &amp; 성과</th>
+                <th>자주 나오는 오답 함정</th>
+              </tr>
+            </thead>
+            <tbody id="nk-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <div>
+          <div class="aside-col-title clue">기출 순서 공식</div>
+          <p>7·4 성명(박정희, 3대 원칙) → 유엔 동시 가입·남북 기본 합의서·한반도 비핵화 공동 선언(노태우) → 금강산 관광(1998)·6·15 선언(김대중, 첫 정상회담) → 10·4 선언(노무현, 서해 평화 협력 특별 지대).</p>
+        </div>
+        <div>
+          <div class="aside-col-title">최빈출 오답 함정</div>
+          <p><strong>한반도 비핵화 공동 선언과 남북 기본 합의서</strong>는 김대중 정부가 아니라 <strong>노태우 정부(1991~1992)</strong> 때 체결되었습니다! 또한 <strong>최초의 남북 정상 회담</strong>은 6·15 남북 공동 선언(2000)입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="study-section" id="sec-09">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill trap-pill">오답주의 · 기출오답</span>
+          <span class="dossier-meta"><span class="index-num">09</span> · 전 범위 지역사·유네스코·궁궐·세시풍속 통합 정리</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-done-u9" onclick="toggleUnitDone('u9')">학습 완료 체크</button>
+      </div>
+
+      <h3 class="section-title">특정 지역·궁궐·유네스코 유산을 한 번에 묻는 통합형 고비</h3>
+      <p class="prose">한국사 1급 시험에서는 특정 지역(강화·경주·전주 등)에 얽힌 여러 시대의 사건을 한 문제에 묶거나, 유네스코 세계 유산·궁궐·세시풍속의 헷갈리는 포인트를 집중적으로 출제합니다.</p>
+
+      <div class="keyword-row">
+        <span class="kw-chip">강화도</span>
+        <span class="kw-chip">경주</span>
+        <span class="kw-chip">전주</span>
+        <span class="kw-chip">수원 화성</span>
+        <span class="kw-chip">창덕궁</span>
+        <span class="kw-chip">단오</span>
+      </div>
+
+      <div class="lab-panel" id="lab-heritage">
+        <div class="lab-header">
+          <div>
+            <span class="dossier-pill secondary-pill">통합 암기 매트릭스</span>
+            <h4 class="lab-title" style="margin-top:0.35rem;">지역사 · 유네스코 · 궁궐 · 세시풍속 분류 탐색기</h4>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-sm is-active" id="her-cat-all" onclick="filterHeritage('all')">전체</button>
+            <button type="button" class="btn btn-sm" id="her-cat-region" onclick="filterHeritage('region')">지역사 (강화·경주·전주)</button>
+            <button type="button" class="btn btn-sm" id="her-cat-palace" onclick="filterHeritage('palace')">궁궐 &amp; 세계유산</button>
+            <button type="button" class="btn btn-sm" id="her-cat-folk" onclick="filterHeritage('folk')">세시풍속</button>
+          </div>
+        </div>
+        <div class="card-grid" id="heritage-grid"></div>
+      </div>
+
+      <div class="aside-box">
+        <div>
+          <div class="aside-col-title clue">단골 출제 키워드</div>
+          <p>강화도(고인돌~강화도 조약) / 전주(후백제·전주사고·전주화약) / 창덕궁(후원·세계유산) / 단오(음력 5.5·창포·그네뛰기·씨름).</p>
+        </div>
+        <div>
+          <div class="aside-col-title">최빈출 오답 함정</div>
+          <p><strong>유네스코 세계 문화 유산</strong>으로 등재된 조선 궁궐은 법궁인 경복궁이 아니라 <strong>창덕궁(비원/후원)</strong>입니다! 수원 화성·종묘·석굴암/불국사·조선왕릉도 세계 문화 유산이며, 훈민정음·조선왕조실록·직지·팔만대장경·승정원일기·5·18 기록물은 <strong>세계 기록 유산</strong>입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical Exam Trap Quiz -->
+    <section class="study-section" id="sec-quiz">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">실전 자가 진단</span>
+          <span class="dossier-meta">기출 오답 10선 · 전 단원 핵심 함정 돌파 테스트</span>
+        </div>
+        <div class="control-row">
+          <span class="dossier-meta mono-num" id="quiz-score-badge">0 / 10 풀이</span>
+          <button type="button" class="btn btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">학습 기록 초기화</button>
+        </div>
+      </div>
+
+      <h3 class="section-title">시험장에서 가장 많이 틀리는 현대사·통합 오답 10선</h3>
+      <p class="prose">위 01~09단원의 <strong>사료 단서</strong>와 <strong>오답 함정</strong>을 바탕으로 구성된 실전 진단입니다. 선지를 선택하면 즉시 정답 여부와 오답 함정 해설이 표시되며, 진행 상태는 자동 저장됩니다.</p>
+
+      <div id="quiz-list" style="display:flex; flex-direction:column; gap:var(--space-md);"></div>
+    </section>
+
+    <footer class="source-footer">
+      <div>
+        <strong>자료 출처</strong> · 현대사 한국사 1급 학습 소스 (07_현대사_전체자료_20261226.md — 자체 실전 요약 및 기출 빈출 혼동 오답 노트 기반)
+      </div>
+      <div class="mono-num">한국사 1급 현대사 브리핑</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // Data Definitions (backtick literals everywhere for safe escaping)
+    // =========================================================================
+    const UNIT_IDS = ['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8', 'u9'];
+
+    const ORDER_DECKS = [
+      {
+        title: `광복 직후~5·10 총선`,
+        desc: `좌우 대립과 미소 공위 결렬을 거쳐 5·10 총선거에 이르는 7단계를 시간순으로 배열하세요.`,
+        items: [
+          { id: `o1-1`, date: `1945.08`, text: `여운형·안재홍의 조선 건국 준비 위원회(건준) 활동` },
+          { id: `o1-2`, date: `1945.12`, text: `모스크바 3국 외상 회의 (임시정부·미소공위·최대 5년 신탁통치)` },
+          { id: `o1-3`, date: `1946.03~05`, text: `1차 미소 공동 위원회 결렬` },
+          { id: `o1-4`, date: `1946.06`, text: `이승만 정읍 발언 (남한 단독 정부 수립 시사)` },
+          { id: `o1-5`, date: `1946.07`, text: `여운형·김규식 좌우 합작 위원회 (좌우 합작 7원칙)` },
+          { id: `o1-6`, date: `1948.04`, text: `김구·김규식 남북 협상 (제주 4·3 사건과 같은 달)` },
+          { id: `o1-7`, date: `1948.05`, text: `5·10 총선거 실시 (제헌 국회 구성)` }
+        ]
+      },
+      {
+        title: `6·25 전쟁 전개`,
+        desc: `남침부터 인천 상륙, 전시 개헌, 정전 협정과 한미 방위 조약까지의 6단계를 배열하세요.`,
+        items: [
+          { id: `o2-1`, date: `1950.06`, text: `북한의 남침과 낙동강 방어선 형성` },
+          { id: `o2-2`, date: `1950.09`, text: `인천 상륙 작전 및 서울 수복·북진` },
+          { id: `o2-3`, date: `1951.01`, text: `중국군 개입 이후 흥남 철수·1·4 후퇴` },
+          { id: `o2-4`, date: `1952.07`, text: `전선 교착 속 부산 임시 수도에서 1차 발췌 개헌 통과` },
+          { id: `o2-5`, date: `1953.07`, text: `정전 협정 체결 (군사분계선·비무장지대 설정)` },
+          { id: `o2-6`, date: `1953.10`, text: `한미 상호 방위 조약 체결` }
+        ]
+      },
+      {
+        title: `박정희~10·26`,
+        desc: `5·16 군사 정변부터 전태일 분신, 유신 체제, 부마 민주 항쟁까지의 6단계를 배열하세요.`,
+        items: [
+          { id: `o3-1`, date: `1961.05`, text: `5·16 군사 정변` },
+          { id: `o3-2`, date: `1965.06`, text: `6·3 시위 진압 후 한일 국교 정상화` },
+          { id: `o3-3`, date: `1969`, text: `6차 3선 개헌 통과` },
+          { id: `o3-4`, date: `1970.11`, text: `전태일 분신 사건 (유신 선포 이전)` },
+          { id: `o3-5`, date: `1972.10`, text: `7차 유신 헌법 (통일주체국민회의·긴급조치)` },
+          { id: `o3-6`, date: `1979.10`, text: `YH 무역 사건 이후 부마 민주 항쟁 및 10·26 사태` }
+        ]
+      },
+      {
+        title: `남북 합의 흐름`,
+        desc: `1972년 7·4 성명부터 2007년 10·4 선언까지의 주요 남북 합의를 시간순으로 배열하세요.`,
+        items: [
+          { id: `o4-1`, date: `1972.07`, text: `7·4 남북 공동 성명 (박정희, 자주·평화·민족 대단결 3대 원칙)` },
+          { id: `o4-2`, date: `1991.09`, text: `남북 유엔 동시 가입 (노태우)` },
+          { id: `o4-3`, date: `1991.12`, text: `남북 기본 합의서 및 한반도 비핵화 공동 선언 (노태우)` },
+          { id: `o4-4`, date: `1998`, text: `금강산 관광 시작 (김대중 정부 초기)` },
+          { id: `o4-5`, date: `2000.06`, text: `6·15 남북 공동 선언 (김대중, 최초 남북 정상 회담)` },
+          { id: `o4-6`, date: `2007.10`, text: `10·4 남북 공동 선언 (노무현, 서해 평화 협력 특별 지대)` }
+        ]
+      }
+    ];
+
+    const CONST_DATA = [
+      {
+        step: `제헌 헌법`,
+        year: `1948.07`,
+        regime: `제헌 국회 · 제1공화국 출범`,
+        method: `국회 간접 선거 (대통령 중심제)`,
+        term: `임기 4년 (중임 제한) · 제헌 국회 임기 2년`,
+        feature: `국회에서 대통령을 간접 선출했으며, 8월 15일 대한민국 정부 수립의 토대가 되었습니다.`,
+        trap: `제헌 헌법은 대통령 직선제가 아니라 국회 간선제였습니다.`
+      },
+      {
+        step: `1차 발췌 개헌`,
+        year: `1952.07`,
+        regime: `이승만 정부 (6·25 전쟁 중)`,
+        method: `대통령 직선제`,
+        term: `임기 4년 · 양원제 규정`,
+        feature: `전쟁 중 부산 임시 수도에서 통과. 정부안과 국회안을 발췌하여 대통령 직선제를 도입했습니다.`,
+        trap: `6·25 전쟁 중(1952.7)에 통과되었으며, 직선제 개헌이라는 점이 핵심입니다.`
+      },
+      {
+        step: `2차 사사오입 개헌`,
+        year: `1954.11`,
+        regime: `이승만 정부`,
+        method: `대통령 직선제 유지`,
+        term: `초대 대통령에 한해 중임 제한 철폐`,
+        feature: `개헌 정족수(135.33표→135표)를 사사오입 논리로 통과시켜 이승만의 종신 집권 길을 열었습니다.`,
+        trap: `4·19 혁명 직전의 이승만 정부 개헌은 1차(발췌)·2차(사사오입)입니다.`
+      },
+      {
+        step: `3차 개헌`,
+        year: `1960.06`,
+        regime: `4·19 혁명 직후 · 장면 내각 (제2공화국)`,
+        method: `양원제 국회 · 내각 책임제`,
+        term: `국무총리 중심 내각제 (대통령은 국회 간선)`,
+        feature: `4·19 혁명으로 이승만 하야 후 허정 과도정부 아래 통과되어 장면 내각이 출범했습니다.`,
+        trap: `장면 내각은 4·19 직후 3차 개헌(내각 책임제)으로 출범했습니다.`
+      },
+      {
+        step: `5차 개헌`,
+        year: `1962.12`,
+        regime: `5·16 군사 정변 이후 · 박정희 정부 (제3공화국)`,
+        method: `대통령 직선제 · 단원제`,
+        term: `임기 4년 (1차 중임 허용)`,
+        feature: `5·16 군사 정변 이후 다시 대통령 중심제 직선제와 단원제 국회로 복귀했습니다.`,
+        trap: `5차 개헌은 직선제·단원제입니다. (통일주체국민회의는 7차 유신!)`
+      },
+      {
+        step: `6차 3선 개헌`,
+        year: `1969`,
+        regime: `박정희 정부`,
+        method: `대통령 직선제 유지`,
+        term: `대통령 3선 연임 허용`,
+        feature: `박정희 대통령의 장기 집권을 위해 3선 연임을 허용하도록 개헌했습니다.`,
+        trap: `전태일 분신(1970) 직전인 1969년에 통과되었습니다.`
+      },
+      {
+        step: `7차 유신 헌법`,
+        year: `1972.10`,
+        regime: `박정희 유신 체제 (제4공화국)`,
+        method: `통일주체국민회의 간접 선거`,
+        term: `임기 6년 · 연임 제한 철폐`,
+        feature: `대통령에게 긴급조치권, 국회 해산권, 국회의원 1/3 추천권을 부여해 독재를 제도화했습니다.`,
+        trap: `통일주체국민회의 간선은 7차 유신 헌법 기구입니다. (8차 대통령 선거인단과 구분!)`
+      },
+      {
+        step: `8차 개헌`,
+        year: `1980.10`,
+        regime: `5·18 이후 · 전두환 정부 (제5공화국)`,
+        method: `대통령 선거인단 간접 선거`,
+        term: `7년 단임제`,
+        feature: `12·12 사태와 5·18 민주화 운동 이후 신군부가 집권하며 7년 단임 간선제 헌법을 제정했습니다.`,
+        trap: `8차 개헌은 7년 단임 간선(대통령 선거인단)이며, 6월 민주 항쟁의 타도 대상(4·13 호헌 조치)이었습니다.`
+      },
+      {
+        step: `9차 개헌 (현행)`,
+        year: `1987.10`,
+        regime: `6월 민주 항쟁 · 6·29 민주화 선언 이후`,
+        method: `대통령 직선제`,
+        term: `5년 단임제`,
+        feature: `박종철 고문 치사, 4·13 호헌 조치 반대, 이한열 피격으로 폭발한 6월 민주 항쟁이 이끌어낸 현행 헌법입니다.`,
+        trap: `6월 민주 항쟁의 직접적 결실은 9차 개헌(5년 단임 직선제)입니다.`
+      }
+    ];
+
+    const POLICY_DATA = [
+      {
+        pres: `박정희 정부`,
+        period: `1961–1979`,
+        cats: [`econ`, `dipl`],
+        items: [
+          `경제 개발 5개년 계획 추진 (경공업 → 중화학 공업 수출 주도 성장)`,
+          `경부 고속 도로 개통(1970) · 새마을 운동 · 100억 달러 수출 달성(1977) · 오일쇼크 위기`,
+          `한일 국교 정상화(1965) · 브라운 각서와 베트남 파병 · 7·4 남북 공동 성명(1972)`
+        ],
+        trap: `전태일 분신(1970)은 유신(1972) 이전, 7·4 남북 공동 성명(1972)은 박정희 정부 시기입니다.`
+      },
+      {
+        pres: `전두환 정부`,
+        period: `1980–1988`,
+        cats: [`econ`, `demo`],
+        items: [
+          `3저 호황(저유가·저금리·저달러)에 힘입은 물가 안정 및 수출 급증`,
+          `8차 개헌(7년 단임 대통령 선거인단 간선) · 4·13 호헌 조치(1987)`
+        ],
+        trap: `3저 호황은 1980년대 중반 전두환 정부 시기의 경제 호황입니다.`
+      },
+      {
+        pres: `노태우 정부`,
+        period: `1988–1993`,
+        cats: [`demo`, `dipl`],
+        items: [
+          `지방 의회 부활 (1991 지방 의회 선거)`,
+          `북방 외교 추진 (소련·중국 등 공산권 수교)`,
+          `남북 유엔 동시 가입(1991.9) · 남북 기본 합의서(1991.12) · 한반도 비핵화 공동 선언(1991.12)`
+        ],
+        trap: `남북 기본 합의서와 한반도 비핵화 공동 선언은 김대중이 아니라 노태우 정부(1991)입니다!`
+      },
+      {
+        pres: `김영삼 정부`,
+        period: `1993–1998`,
+        cats: [`econ`, `demo`, `dipl`],
+        items: [
+          `금융 실명제 전면 실시 · 조선 총독부 건물(구 중앙청) 철거 · 역사 바로 세우기`,
+          `지방 자치제 전면 실시 (1995, 단체장까지 직선)`,
+          `OECD 가입(1996) 및 외환 위기로 IMF 구제 금융 신청(1997)`
+        ],
+        trap: `OECD 가입과 IMF 구제 금융 신청(1997)은 김영삼 정부 때의 일입니다.`
+      },
+      {
+        pres: `김대중 정부`,
+        period: `1998–2003`,
+        cats: [`econ`, `demo`, `dipl`],
+        items: [
+          `금 모으기 운동 · 구조 조정으로 IMF 외환 위기 조기 극복(2001 조기 상환)`,
+          `국민 기초 생활 보장법 제정 (사회 안전망 강화)`,
+          `금강산 관광 시작(1998) · 6·15 남북 공동 선언(2000, 최초 남북 정상 회담)`
+        ],
+        trap: `IMF 조기 상환·금 모으기·국민 기초 생활 보장법·6·15 선언은 김대중 정부입니다.`
+      },
+      {
+        pres: `노무현 정부`,
+        period: `2003–2008`,
+        cats: [`dipl`],
+        items: [
+          `10·4 남북 공동 선언 발표 (2007, 제2차 남북 정상 회담)`,
+          `서해 평화 협력 특별 지대 설치 등 남북 교류 확대 합의`
+        ],
+        trap: `서해 평화 협력 특별 지대는 6·15(김대중)가 아니라 10·4 선언(노무현)입니다.`
+      }
+    ];
+
+    const NK_DATA = [
+      {
+        name: `7·4 남북 공동 성명`,
+        date: `1972.07`,
+        gov: `박정희 정부`,
+        keywords: `자주·평화·민족 대단결 통일 3대 원칙, 남북 조절 위원회 설치`,
+        detail: `최초로 남북이 합의해 발표한 통일 원칙 성명입니다. 자주·평화·민족 대단결의 3대 원칙을 천명하고 합의 이행을 위해 남북 조절 위원회를 구성했습니다.`,
+        trap: `정상 회담이 아니라 당국 간 비밀 접촉(이후락 평양 방문)으로 발표되었습니다.`
+      },
+      {
+        name: `남북 기본 합의서 · 한반도 비핵화 공동 선언`,
+        date: `1991.09 ~ 12`,
+        gov: `노태우 정부`,
+        keywords: `유엔 동시 가입(1991.9) → 남북 기본 합의서(1991.12, 상호 불가침·교류 협력) → 한반도 비핵화 공동 선언(1991.12)`,
+        detail: `남북 유엔 동시 가입(1991.9) 직후, 남북 고위급 회담을 통해 상호 체제 인정·불가침·교류 협력을 규정한 남북 기본 합의서(1991.12)와 한반도 비핵화 공동 선언(1991.12)을 채택했습니다.`,
+        trap: `김대중 정부(6·15 선언)로 착각하기 가장 쉬운 함정! 1991~1992년 노태우 정부 업적입니다.`
+      },
+      {
+        name: `6·15 남북 공동 선언`,
+        date: `2000.06`,
+        gov: `김대중 정부`,
+        keywords: `최초 남북 정상 회담, 연합제/낮은 단계 연방제 공통성 인정, 개성 공단·이산가족 상봉·경의선 연결 (앞서 금강산 관광 1998)`,
+        detail: `분단 이후 최초의 남북 정상 회담 결과 발표되었습니다. 남측의 연합제안과 북측의 낮은 단계 연방제안의 공통성을 인정하고, 개성 공단 조성·이산가족 상봉·경의선 철도 연결 등 실질적 교류로 이어졌습니다.`,
+        trap: `금강산 관광(1998)은 6·15 선언(2000)보다 앞서 김대중 정부 초기에 시작되었습니다.`
+      },
+      {
+        name: `10·4 남북 공동 선언`,
+        date: `2007.10`,
+        gov: `노무현 정부`,
+        keywords: `제2차 남북 정상 회담, 서해 평화 협력 특별 지대 설치`,
+        detail: `6·15 공동 선언의 이행을 다짐하며 서해 평화 협력 특별 지대 설치, 남북 경제 협력 확대, 종전 선언 추진 등을 합의했습니다.`,
+        trap: `서해 평화 협력 특별 지대는 6·15(김대중)가 아닌 10·4 선언(노무현) 키워드입니다.`
+      }
+    ];
+
+    const HERITAGE_DATA = [
+      {
+        cat: `region`,
+        tag: `지역사`,
+        title: `강화도`,
+        items: `고인돌 · 대몽항쟁 천도(1232) · 팔만대장경 판각 · 병인양요(1866)·신미양요(1871) · 강화도 조약(1876)`,
+        trap: `고대(고인돌)~고려(대몽항쟁·팔만대장경)~개항기(양요·조약)까지 전 시대가 한 문제에 통합 출제됩니다.`
+      },
+      {
+        cat: `region`,
+        tag: `지역사`,
+        title: `경주`,
+        items: `천마총 · 첨성대 · 불국사 · 석굴암 · 황룡사지`,
+        trap: `신라 천년의 수도로 불국사·석굴암·경주역사유적지구가 유네스코 세계 문화 유산입니다.`
+      },
+      {
+        cat: `region`,
+        tag: `지역사`,
+        title: `전주`,
+        items: `후백제 도읍(견훤) · 전주 사고(조선왕조실록 보관) · 전주 화약(1894 동학 농민 운동)`,
+        trap: `고대 말(후백제)~조선(전주 사고)~근대(전주 화약)를 연결하는 대표 지역사 테마입니다.`
+      },
+      {
+        cat: `palace`,
+        tag: `궁궐 · 세계문화유산`,
+        title: `조선 궁궐 (경복궁 vs 창덕궁 vs 덕수궁)`,
+        items: `경복궁(법궁, 정궁) · 창덕궁(비원/후원, 유네스코 세계 문화 유산) · 덕수궁(석조전, 대한제국 중심)`,
+        trap: `유네스코 세계 문화 유산에 등재된 궁궐은 경복궁이 아니라 창덕궁입니다!`
+      },
+      {
+        cat: `palace`,
+        tag: `유네스코 유산`,
+        title: `유네스코 세계 문화 유산 & 세계 기록 유산`,
+        items: `세계 문화 유산: 창덕궁 · 수원 화성 · 종묘 · 석굴암/불국사 · 조선왕릉\n세계 기록 유산: 훈민정음 · 조선왕조실록 · 직지 · 팔만대장경 · 승정원일기 · 5·18 기록물`,
+        trap: `수원 화성·종묘·조선왕릉은 세계 문화 유산, 5·18 민주화 운동 기록물·승정원일기 등은 세계 기록 유산입니다.`
+      },
+      {
+        cat: `folk`,
+        tag: `세시풍속`,
+        title: `단오 · 정월 대보름 · 한식 · 추석`,
+        items: `정월 대보름(음력 1.15: 달집태우기·부럼 깨기) · 단오(음력 5.5: 창포물 머리 감기·씨름·그네뛰기) · 한식·추석`,
+        trap: `창포물·씨름·그네뛰기는 음력 5월 5일 단오의 세시풍속이며, 달집태우기·부럼은 정월 대보름입니다.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: `광복 직후 다음 사건들을 시간순으로 바르게 나열한 것은?`,
+        opts: [
+          `모스크바 3국 외상 회의 → 1차 미소 공위 결렬 → 정읍 발언 → 좌우 합작 7원칙 → 남북 협상 → 5·10 총선거`,
+          `모스크바 3국 외상 회의 → 좌우 합작 7원칙 → 1차 미소 공위 결렬 → 정읍 발언 → 5·10 총선거 → 남북 협상`,
+          `1차 미소 공위 결렬 → 모스크바 3국 외상 회의 → 좌우 합작 7원칙 → 남북 협상 → 정읍 발언 → 5·10 총선거`,
+          `모스크바 3국 외상 회의 → 정읍 발언 → 남북 협상 → 좌우 합작 7원칙 → 1차 미소 공위 결렬 → 5·10 총선거`
+        ],
+        ans: 0,
+        clue: `모스크바 회의(1945.12) → 1차 공위 결렬(1946.3~5) → 정읍 발언(1946.6) → 좌우 합작 7원칙(1946.7) → 2차 공위 결렬 → 남북 협상(1948.4) → 5·10 총선거(1948.5) 순입니다.`,
+        trap: `좌우 합작 위원회(1946.7)는 1차 미소 공위 결렬 이후·2차 이전이고, 남북 협상(1948.4)은 5·10 총선 직전입니다.`
+      },
+      {
+        q: `제헌 국회가 제정한 농지 개혁법(1949)의 원칙으로 옳은 것은?`,
+        opts: [
+          `무상 몰수 · 무상 분배 원칙으로 5정보 초과 토지를 몰수하였다.`,
+          `유상 매수 · 유상 분배 원칙 아래 가구당 3정보 상한으로 분배하였다.`,
+          `소작인의 경작권을 폐지하고 지주 중심의 대농장을 장려하였다.`,
+          `귀속 재산 처리법과 함께 북한 임시 인민 위원회가 시행하였다.`
+        ],
+        ans: 1,
+        clue: `남한 제헌 국회의 농지 개혁법(1949)은 가구당 3정보 상한, 5년 분할 상환, 지주 보상의 유상 매수·유상 분배 원칙을 따랐습니다.`,
+        trap: `무상 몰수·무상 분배(5정보 초과 몰수)는 북한의 토지 개혁(1946.3)입니다.`
+      },
+      {
+        q: `6·25 전쟁과 그 전후에 일어난 사실에 대한 설명으로 옳은 것은?`,
+        opts: [
+          `한미 상호 방위 조약은 6·25 전쟁 발발 직전인 1950년 1월에 체결되었다.`,
+          `이승만 정부의 1차 발췌 개헌은 정전 협정 이후 서울에서 통과되었다.`,
+          `흥남 철수와 1·4 후퇴는 인천 상륙 작전보다 먼저 일어났다.`,
+          `한미 상호 방위 조약은 정전 협정(1953.7) 직후인 1953년 10월에 체결되었다.`
+        ],
+        ans: 3,
+        clue: `인천 상륙 작전(1950.9) → 중국군 개입·1·4 후퇴(1951.1) → 발췌 개헌(1952.7, 부산 임시 수도) → 정전 협정(1953.7) → 한미 상호 방위 조약(1953.10) 순입니다.`,
+        trap: `1950년 1월은 애치슨 선언이며, 1차 발췌 개헌(1952)은 전쟁 중 부산 임시 수도에서 통과되었습니다.`
+      },
+      {
+        q: `4·19 혁명과 개헌사에 관한 설명으로 옳지 않은 것은?`,
+        opts: [
+          `1차 발췌 개헌(1952)은 대통령 직선제, 2차 사사오입 개헌(1954)은 초대 대통령 중임 제한 철폐를 담았다.`,
+          `4·19 혁명 직후 3차 개헌을 통해 양원제와 내각 책임제가 채택되어 장면 내각이 출범하였다.`,
+          `이승만 정부의 3·15 부정 선거와 마산 김주열 시신 발견이 4·19 혁명의 기폭제가 되었다.`,
+          `장면 내각은 2차 사사오입 개헌을 통해 출범한 대통령 중심제 정부였다.`
+        ],
+        ans: 3,
+        clue: `4·19 혁명 이후 허정 과도정부를 거쳐 실시된 3차 개헌(양원제·내각 책임제)에 의해 장면 내각(제2공화국)이 출범했습니다.`,
+        trap: `발췌(1차)·사사오입(2차)은 4·19 직전 이승만 정부의 개헌이며, 장면 내각은 3차 개헌(내각 책임제)으로 출범했습니다.`
+      },
+      {
+        q: `박정희 정부 시기(1961~1979)의 사건 중 7차 유신 헌법(1972) 선포 '이전'에 일어난 일은?`,
+        opts: [
+          `통일주체국민회의를 통한 대통령 간접 선거`,
+          `전태일 분신 사건 (1970)`,
+          `YH 무역 사건 및 부마 민주 항쟁 (1979)`,
+          `3·1 민주구국선언 발표 (1976)`
+        ],
+        ans: 1,
+        clue: `5·16(61) → 한일 협정(65) → 3선 개헌(69) → 전태일 분신(70) → 유신 헌법(72) → 3·1 민주구국선언(76) → YH·부마 항쟁·10·26(79) 순입니다.`,
+        trap: `전태일 분신(1970)은 유신(1972) 이전이고, 부마 민주 항쟁(1979.10)은 유신 말기·10·26 직전입니다.`
+      },
+      {
+        q: `5·18 민주화 운동과 6월 민주 항쟁 이후 개헌에 관한 연결이 바른 것은?`,
+        opts: [
+          `5·18 이후 전두환 정권(8차 개헌) — 대통령 선거인단 간선 · 7년 단임 / 6월 항쟁(9차 개헌) — 5년 단임 직선제`,
+          `5·18 이후 전두환 정권(8차 개헌) — 통일주체국민회의 간선 · 6년 / 6월 항쟁(9차 개헌) — 내각 책임제`,
+          `5·18 이후 전두환 정권(7차 개헌) — 5년 단임 직선 / 6월 항쟁(8차 개헌) — 7년 단임 간선`,
+          `4·19 혁명(3차 개헌) — 5년 단임 직선 / 6월 항쟁(9차 개헌) — 7년 단임 간선`
+        ],
+        ans: 0,
+        clue: `4·19(3차 내각제) → 유신(7차 통일주체국민회의) → 5·18·전두환(8차 대통령 선거인단 7년 간선) → 6월 항쟁·6·29(9차 5년 직선)입니다.`,
+        trap: `통일주체국민회의(7차)와 대통령 선거인단(8차), 그리고 5년 단임 직선(9차)을 정확히 구분해야 합니다.`
+      },
+      {
+        q: `김영삼 정부와 김대중 정부의 주요 정책을 바르게 구분한 것은?`,
+        opts: [
+          `김영삼 정부: 금 모으기 운동 · 국민 기초 생활 보장법 / 김대중 정부: OECD 가입 · 금융 실명제`,
+          `김영삼 정부: 금융 실명제 · 지방 자치제 전면 실시 · OECD 가입 · IMF 신청 / 김대중 정부: 금 모으기 · IMF 조기 상환 · 국민 기초 생활 보장법`,
+          `김영삼 정부: 지방 의회 부활 · 남북 유엔 동시 가입 / 김대중 정부: 3저 호황 · 경부 고속 도로`,
+          `김영삼 정부: IMF 조기 상환 · 6·15 선언 / 김대중 정부: 조선 총독부 건물 철거 · IMF 신청`
+        ],
+        ans: 1,
+        clue: `금융 실명제·조선 총독부 철거·지방 자치 전면 실시·OECD 가입(1996)·IMF 구제 금융 신청(1997)은 김영삼 정부, 금 모으기·IMF 조기 상환(2001)·국민 기초 생활 보장법·6·15 선언은 김대중 정부입니다.`,
+        trap: `OECD 가입과 IMF 신청은 김영삼 정부, 금 모으기와 IMF 조기 상환은 김대중 정부라는 점을 자주 뒤바꿔 출제합니다.`
+      },
+      {
+        q: `다음 중 '노태우 정부' 시기에 체결된 남북 합의에 해당하는 것을 모두 고르면?`,
+        opts: [
+          `7·4 남북 공동 성명, 6·15 남북 공동 선언`,
+          `남북 기본 합의서, 한반도 비핵화 공동 선언`,
+          `한반도 비핵화 공동 선언, 10·4 남북 공동 선언`,
+          `남북 기본 합의서, 금강산 관광 시작`
+        ],
+        ans: 1,
+        clue: `노태우 정부 때 남북 유엔 동시 가입(1991.9) → 남북 기본 합의서(1991.12, 상호 불가침·교류 협력) → 한반도 비핵화 공동 선언(1991.12)이 이루어졌습니다.`,
+        trap: `남북 기본 합의서와 한반도 비핵화 공동 선언을 김대중 정부 업적으로 오해하게 만드는 함정이 빈출됩니다.`
+      },
+      {
+        q: `6·15 남북 공동 선언(2000)과 10·4 남북 공동 선언(2007)에 대한 설명으로 옳은 것은?`,
+        opts: [
+          `6·15 선언은 최초의 남북 정상 회담으로 서해 평화 협력 특별 지대 설치를 합의하였다.`,
+          `10·4 선언은 연합제와 낮은 단계 연방제의 공통성을 처음 인정하고 남북 조절 위원회를 설치하였다.`,
+          `6·15 선언은 최초의 남북 정상 회담 결과로 연합제·낮은 단계 연방제 공통성 및 개성 공단·경의선 연결로 이어졌다.`,
+          `금강산 관광은 10·4 선언 이후 노무현 정부 시기에 처음 시작되었다.`
+        ],
+        ans: 2,
+        clue: `김대중 정부의 6·15 선언(2000)은 최초 정상 회담·연합제/낮은 단계 연방제 공통성·개성 공단·이산가족·경의선(앞서 금강산 관광 1998), 노무현 정부의 10·4 선언(2007)은 서해 평화 협력 특별 지대가 핵심입니다.`,
+        trap: `서해 평화 협력 특별 지대는 10·4 선언(2007), 남북 조절 위원회는 7·4 성명(1972)입니다.`
+      },
+      {
+        q: `전 범위 통합형(유네스코 유산·궁궐·지역사·세시풍속) 설명으로 옳은 것은?`,
+        opts: [
+          `조선의 법궁인 경복궁은 유네스코 세계 문화 유산으로 등재되어 있다.`,
+          `단오는 음력 1월 15일로 달집태우기와 부럼 깨기를 하는 세시풍속이다.`,
+          `강화도는 고인돌, 대몽항쟁 천도, 팔만대장경 판각, 병인·신미양요, 강화도 조약과 관련이 깊다.`,
+          `훈민정음, 조선왕조실록, 수원 화성, 5·18 기록물은 모두 유네스코 세계 기록 유산이다.`
+        ],
+        ans: 2,
+        clue: `유네스코 세계 문화 유산 궁궐은 창덕궁(비원/후원)이며, 수원 화성·종묘·석굴암/불국사·조선왕릉도 세계 문화 유산입니다. 단오는 음력 5월 5일(창포·씨름·그네뛰기)입니다.`,
+        trap: `경복궁이 아니라 창덕궁이 세계 문화 유산이며, 수원 화성은 기록 유산이 아니라 세계 문화 유산입니다.`
+      }
+    ];
+
+    // =========================================================================
+    // Application State (persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      doneUnits: {},
+      quizAnswers: {},
+      activeOrderDeck: 0,
+      activeConstIdx: 0,
+      activeNkIdx: 0,
+      policyFilter: `all`,
+      heritageFilter: `all`
+    };
+
+    // Ephemeral state for the Chronology Ordering Lab
+    let orderShuffled = [];
+    let orderPickedIds = [];
+    let orderChecked = false;
+
+    async function persistState() {
+      const badge = document.getElementById('save-status-badge');
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (badge) badge.textContent = `학습 진도 저장됨`;
+        } catch (err) {
+          if (badge) badge.textContent = `로컬 세션 모드`;
+        }
+      }
+    }
+
+    function updateKPIs() {
+      let doneCount = 0;
+      for (let i = 0; i < UNIT_IDS.length; i++) {
+        const uid = UNIT_IDS[i];
+        const isDone = Boolean(appState.doneUnits[uid]);
+        if (isDone) doneCount++;
+
+        const btn = document.getElementById(`btn-done-${uid}`);
+        if (btn) {
+          if (isDone) {
+            btn.classList.add('is-done');
+            btn.textContent = `완료됨 (취소)`;
+          } else {
+            btn.classList.remove('is-done');
+            btn.textContent = `학습 완료 체크`;
+          }
+        }
+        const link = document.querySelector(`[data-unit-link="${uid}"]`);
+        if (link) {
+          if (isDone) link.classList.add('done-unit');
+          else link.classList.remove('done-unit');
+        }
+      }
+
+      const kpiVal = document.getElementById('kpi-progress-val');
+      if (kpiVal) kpiVal.textContent = `${doneCount} / ${UNIT_IDS.length} 완료`;
+
+      const bar = document.getElementById('kpi-progress-bar');
+      if (bar) {
+        const pct = Math.round((doneCount / UNIT_IDS.length) * 100);
+        bar.style.width = `${pct}%`;
+      }
+
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      for (let j = 0; j < answeredKeys.length; j++) {
+        const qIdx = Number(answeredKeys[j]);
+        if (QUIZ_DATA[qIdx] && appState.quizAnswers[answeredKeys[j]] === QUIZ_DATA[qIdx].ans) {
+          correctCount++;
+        }
+      }
+
+      const kpiQuiz = document.getElementById('kpi-quiz-sub');
+      if (kpiQuiz) {
+        if (answeredKeys.length === 0) {
+          kpiQuiz.textContent = `실전 10선: 미응시`;
+        } else {
+          const acc = Math.round((correctCount / answeredKeys.length) * 100);
+          kpiQuiz.textContent = `실전 10선: ${answeredKeys.length}/10 풀이 (정답률 ${acc}%)`;
+        }
+      }
+
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      if (scoreBadge) {
+        scoreBadge.textContent = `${answeredKeys.length} / ${QUIZ_DATA.length} 풀이 · 정답 ${correctCount}개`;
+      }
+    }
+
+    // Hoisted handlers for inline onclick
+    function toggleUnitDone(uid) {
+      appState.doneUnits[uid] = !appState.doneUnits[uid];
+      updateKPIs();
+      persistState();
+    }
+
+    // =========================================================================
+    // Lab 1: Chronology Ordering Lab
+    // =========================================================================
+    function shuffleCopy(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      // Guarantee it is not already in exact sorted order
+      if (copy.length > 2 && copy.every((it, idx) => it.id === arr[idx].id)) {
+        const first = copy[0];
+        copy[0] = copy[1];
+        copy[1] = first;
+      }
+      return copy;
+    }
+
+    function selectOrderDeck(deckIdx) {
+      appState.activeOrderDeck = deckIdx;
+      for (let i = 0; i < ORDER_DECKS.length; i++) {
+        const tab = document.getElementById(`ord-tab-${i}`);
+        if (tab) {
+          if (i === deckIdx) tab.classList.add('is-active');
+          else tab.classList.remove('is-active');
+        }
+      }
+      resetOrderDeck();
+      persistState();
+    }
+
+    function resetOrderDeck() {
+      const deck = ORDER_DECKS[appState.activeOrderDeck] || ORDER_DECKS[0];
+      orderShuffled = shuffleCopy(deck.items);
+      orderPickedIds = [];
+      orderChecked = false;
+      const desc = document.getElementById('ord-deck-desc');
+      if (desc) {
+        desc.innerHTML = `${deck.desc}`;
+      }
+      const fb = document.getElementById('ord-feedback');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.className = 'feedback-box';
+      }
+      renderOrderLab();
+    }
+
+    function pickOrderItem(itemId) {
+      if (orderChecked) return;
+      if (orderPickedIds.indexOf(itemId) !== -1) return;
+      orderPickedIds.push(itemId);
+      renderOrderLab();
+    }
+
+    function undoOrderStep() {
+      if (orderChecked) {
+        orderChecked = false;
+        const fb = document.getElementById('ord-feedback');
+        if (fb) fb.style.display = 'none';
+      }
+      if (orderPickedIds.length > 0) {
+        orderPickedIds.pop();
+        renderOrderLab();
+      }
+    }
+
+    function checkOrderResult() {
+      const deck = ORDER_DECKS[appState.activeOrderDeck] || ORDER_DECKS[0];
+      const fb = document.getElementById('ord-feedback');
+      if (orderPickedIds.length < deck.items.length) {
+        if (fb) {
+          fb.style.display = 'block';
+          fb.className = 'feedback-box err';
+          fb.innerHTML = `<strong>모든 사건을 배치해 주세요.</strong> 현재 ${orderPickedIds.length} / ${deck.items.length}개만 선택되었습니다.`;
+        }
+        return;
+      }
+
+      orderChecked = true;
+      let matchCount = 0;
+      for (let i = 0; i < deck.items.length; i++) {
+        if (orderPickedIds[i] === deck.items[i].id) matchCount++;
+      }
+      renderOrderLab();
+
+      if (fb) {
+        fb.style.display = 'block';
+        if (matchCount === deck.items.length) {
+          fb.className = 'feedback-box ok';
+          fb.innerHTML = `<strong>완벽합니다! (${matchCount}/${deck.items.length})</strong> 이 단원의 핵심 연표를 한 치의 오차도 없이 정확히 배열했습니다.`;
+        } else {
+          const answerLine = deck.items.map((it, idx) => `${idx + 1}) [${it.date}] ${it.text}`).join('<br>');
+          fb.className = 'feedback-box err';
+          fb.innerHTML = `<strong>${matchCount} / ${deck.items.length}개 위치가 일치합니다.</strong> 아래 정확한 연표 순서를 확인하고 다시 섞어 도전해 보세요.<div style="margin-top:0.5rem; font-size:0.875rem;">${answerLine}</div>`;
+        }
+      }
+    }
+
+    function renderOrderLab() {
+      const deck = ORDER_DECKS[appState.activeOrderDeck] || ORDER_DECKS[0];
+      const poolEl = document.getElementById('ord-pool-list');
+      const slotEl = document.getElementById('ord-slot-list');
+      const countEl = document.getElementById('ord-count-label');
+
+      if (countEl) countEl.textContent = `${orderPickedIds.length} / ${deck.items.length}`;
+
+      if (poolEl) {
+        poolEl.innerHTML = orderShuffled.map((item) => {
+          const used = orderPickedIds.indexOf(item.id) !== -1;
+          return `<button type="button" class="event-pick-btn" ${used ? 'disabled' : ''} onclick="pickOrderItem('${item.id}')">${item.text}</button>`;
+        }).join('');
+      }
+
+      if (slotEl) {
+        slotEl.innerHTML = deck.items.map((correctItem, idx) => {
+          const pickedId = orderPickedIds[idx];
+          const pickedObj = pickedId ? deck.items.find((it) => it.id === pickedId) : null;
+          let cls = 'slot-item';
+          if (pickedObj) cls += ' filled';
+          if (orderChecked && pickedObj) {
+            cls += (pickedObj.id === correctItem.id) ? ' correct' : ' wrong';
+          }
+          const dateBadge = (orderChecked && pickedObj) ? `<span class="mono-num" style="font-size:0.75rem; font-weight:600; color:var(--secondary);">${pickedObj.date}</span>` : '';
+          return `<div class="${cls}"><div style="display:flex; align-items:center; gap:0.5rem;"><span class="slot-num">${idx + 1}.</span><span>${pickedObj ? pickedObj.text : '빈 슬롯 — 왼쪽에서 사건을 선택하세요'}</span></div>${dateBadge}</div>`;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // Lab 2: Constitutional Revision Explorer
+    // =========================================================================
+    function selectConst(idx) {
+      appState.activeConstIdx = idx;
+      for (let i = 0; i < CONST_DATA.length; i++) {
+        const b = document.getElementById(`const-btn-${i}`);
+        if (b) {
+          if (i === idx) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      }
+      renderConstExplorer();
+      persistState();
+    }
+
+    function renderConstExplorer() {
+      const idx = appState.activeConstIdx || 0;
+      const item = CONST_DATA[idx] || CONST_DATA[0];
+      const card = document.getElementById('const-detail-card');
+      const tbody = document.getElementById('const-table-body');
+
+      if (card) {
+        card.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem; border-bottom:1px solid var(--outline-variant); padding-bottom:0.5rem;">
+            <div>
+              <span class="dossier-pill">${item.year}</span>
+              <strong style="font-family:var(--font-headline); font-size:1.25rem; margin-left:0.5rem;">${item.step}</strong>
+            </div>
+            <span class="dossier-meta">${item.regime}</span>
+          </div>
+          <div class="card-grid-dense" style="margin-bottom:0.75rem;">
+            <div>
+              <div class="kpi-label">대통령 선출 방식 · 권력 구조</div>
+              <div style="font-weight:700; color:var(--secondary);">${item.method}</div>
+            </div>
+            <div>
+              <div class="kpi-label">임기 및 연임 규정</div>
+              <div style="font-weight:700;">${item.term}</div>
+            </div>
+          </div>
+          <p style="margin:0 0 0.65rem 0; font-size:0.9375rem;">${item.feature}</p>
+          <div style="background:var(--error-bg); color:var(--error); padding:0.5rem 0.75rem; border-radius:var(--rounded); font-size:0.875rem; font-weight:600;">오답 함정: ${item.trap}</div>
+        `;
+      }
+
+      if (tbody) {
+        tbody.innerHTML = CONST_DATA.map((row, rIdx) => `
+          <tr class="${rIdx === idx ? 'active-row' : ''}" style="cursor:pointer;" onclick="selectConst(${rIdx})">
+            <td><strong>${row.step}</strong> <span class="mono-num" style="color:var(--on-surface-variant); font-size:0.8rem;">(${row.year})</span></td>
+            <td>${row.regime}</td>
+            <td><strong>${row.method}</strong></td>
+            <td>${row.term}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // Lab 3: Policy Filter (Park ~ Roh)
+    // =========================================================================
+    function filterPolicy(cat) {
+      appState.policyFilter = cat;
+      const cats = ['all', 'econ', 'demo', 'dipl'];
+      for (let i = 0; i < cats.length; i++) {
+        const b = document.getElementById(`pol-cat-${cats[i]}`);
+        if (b) {
+          if (cats[i] === cat) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      }
+      renderPolicyGrid();
+      persistState();
+    }
+
+    function renderPolicyGrid() {
+      const grid = document.getElementById('policy-card-grid');
+      if (!grid) return;
+      const cat = appState.policyFilter || 'all';
+      const filtered = POLICY_DATA.filter((p) => cat === 'all' || p.cats.indexOf(cat) !== -1);
+
+      grid.innerHTML = filtered.map((p) => `
+        <div class="figure-card" style="background:var(--background); display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem; border-bottom:1px solid var(--outline-variant); padding-bottom:0.4rem;">
+              <strong style="font-family:var(--font-headline); font-size:1.1rem;">${p.pres}</strong>
+              <span class="mono-num" style="font-size:0.75rem; color:var(--secondary); font-weight:600;">${p.period}</span>
+            </div>
+            <ul style="margin:0; padding-left:1.15rem; font-size:0.9rem; line-height:1.55;">
+              ${p.items.map((it) => `<li style="margin-bottom:0.3rem;">${it}</li>`).join('')}
+            </ul>
+          </div>
+          <div style="background:var(--tertiary-bg); color:var(--tertiary); padding:0.45rem 0.65rem; border-radius:var(--rounded); font-size:0.8125rem; font-weight:600;">함정 체크: ${p.trap}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // Lab 4: South-North Agreement Comparator
+    // =========================================================================
+    function selectNk(idx) {
+      appState.activeNkIdx = idx;
+      for (let i = 0; i < NK_DATA.length; i++) {
+        const b = document.getElementById(`nk-btn-${i}`);
+        if (b) {
+          if (i === idx) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      }
+      renderNkComparator();
+      persistState();
+    }
+
+    function renderNkComparator() {
+      const idx = appState.activeNkIdx || 0;
+      const item = NK_DATA[idx] || NK_DATA[0];
+      const card = document.getElementById('nk-detail-card');
+      const tbody = document.getElementById('nk-table-body');
+
+      if (card) {
+        card.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+            <div>
+              <span class="dossier-pill">${item.date}</span>
+              <strong style="font-family:var(--font-headline); font-size:1.2rem; margin-left:0.5rem;">${item.name}</strong>
+            </div>
+            <span class="dossier-pill secondary-pill">${item.gov}</span>
+          </div>
+          <div style="font-weight:700; color:var(--secondary); margin-bottom:0.5rem;">사료 단서: ${item.keywords}</div>
+          <p style="margin:0 0 0.65rem 0; font-size:0.9375rem;">${item.detail}</p>
+          <div style="background:var(--error-bg); color:var(--error); padding:0.5rem 0.75rem; border-radius:var(--rounded); font-size:0.875rem; font-weight:600;">오답 함정: ${item.trap}</div>
+        `;
+      }
+
+      if (tbody) {
+        tbody.innerHTML = NK_DATA.map((row, rIdx) => `
+          <tr class="${rIdx === idx ? 'active-row' : ''}" style="cursor:pointer;" onclick="selectNk(${rIdx})">
+            <td><strong>${row.name}</strong></td>
+            <td><span class="mono-num">${row.date}</span><br><span style="font-size:0.8125rem; color:var(--secondary); font-weight:600;">${row.gov}</span></td>
+            <td>${row.keywords}</td>
+            <td style="color:var(--error); font-size:0.875rem;">${row.trap}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // Lab 5: Heritage & Region Filter
+    // =========================================================================
+    function filterHeritage(cat) {
+      appState.heritageFilter = cat;
+      const cats = ['all', 'region', 'palace', 'folk'];
+      for (let i = 0; i < cats.length; i++) {
+        const b = document.getElementById(`her-cat-${cats[i]}`);
+        if (b) {
+          if (cats[i] === cat) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      }
+      renderHeritageGrid();
+      persistState();
+    }
+
+    function renderHeritageGrid() {
+      const grid = document.getElementById('heritage-grid');
+      if (!grid) return;
+      const cat = appState.heritageFilter || 'all';
+      const filtered = HERITAGE_DATA.filter((h) => cat === 'all' || h.cat === cat);
+
+      grid.innerHTML = filtered.map((h) => `
+        <div class="figure-card" style="background:var(--background); display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
+          <div>
+            <div style="margin-bottom:0.4rem;">
+              <span class="dossier-pill secondary-pill">${h.tag}</span>
+            </div>
+            <h4 style="font-family:var(--font-headline); font-size:1.1rem; margin:0 0 0.45rem 0;">${h.title}</h4>
+            <p style="margin:0; font-size:0.9rem; line-height:1.55; white-space:pre-line;">${h.items}</p>
+          </div>
+          <div style="background:var(--error-bg); color:var(--error); padding:0.45rem 0.65rem; border-radius:var(--rounded); font-size:0.8125rem; font-weight:600;">오답 주의: ${h.trap}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // Practical Quiz (10 Trap Questions)
+    // =========================================================================
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[String(qIdx)] = optIdx;
+      renderQuiz();
+      updateKPIs();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById('quiz-list');
+      if (!list) return;
+
+      list.innerHTML = QUIZ_DATA.map((item, qIdx) => {
+        const chosen = appState.quizAnswers[String(qIdx)];
+        const hasAnswered = chosen !== undefined && chosen !== null;
+        const isCorrect = hasAnswered && chosen === item.ans;
+
+        const optsHtml = item.opts.map((optText, oIdx) => {
+          let cls = 'quiz-opt';
+          if (hasAnswered) {
+            if (oIdx === chosen && isCorrect) cls += ' selected-correct';
+            else if (oIdx === chosen && !isCorrect) cls += ' selected-wrong';
+            else if (oIdx === item.ans) cls += ' reveal-correct';
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})"><span class="mono-num" style="font-weight:700; color:var(--secondary);">${oIdx + 1}.</span><span>${optText}</span></button>`;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          feedbackHtml = `
+            <div class="feedback-box ${isCorrect ? 'ok' : 'err'}">
+              <div><strong>${isCorrect ? '정답입니다.' : `오답입니다. 정답은 ${item.ans + 1}번입니다.`}</strong></div>
+              <div style="margin-top:0.35rem;"><strong>사료 단서:</strong> ${item.clue}</div>
+              <div style="margin-top:0.25rem; color:var(--error);"><strong>오답 함정:</strong> ${item.trap}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="quiz-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span class="dossier-pill">문항 ${String(qIdx + 1).padStart(2, '0')}</span>
+              ${hasAnswered ? `<span class="dossier-meta" style="color:${isCorrect ? 'var(--positive)' : 'var(--error)'}; font-weight:700;">${isCorrect ? '정답' : '오답 체크'}</span>` : `<span class="dossier-meta">미응시</span>`}
+            </div>
+            <div style="font-weight:700; font-size:1.05rem; line-height:1.5;">${item.q}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Two-step inline confirmation for reset (no confirm() / alert())
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `정말 초기화할까요? (다시 클릭)`;
+        btn.classList.add('btn-gold');
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `학습 기록 초기화`;
+            btn.classList.remove('btn-gold');
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `학습 기록 초기화`;
+      btn.classList.remove('btn-gold');
+
+      appState = {
+        doneUnits: {},
+        quizAnswers: {},
+        activeOrderDeck: 0,
+        activeConstIdx: 0,
+        activeNkIdx: 0,
+        policyFilter: `all`,
+        heritageFilter: `all`
+      };
+      selectOrderDeck(0);
+      selectConst(0);
+      selectNk(0);
+      filterPolicy(`all`);
+      filterHeritage(`all`);
+      renderQuiz();
+      updateKPIs();
+      persistState();
+    }
+
+    // =========================================================================
+    // Initialization & NotebookLM State Restore
+    // =========================================================================
+    async function initApp() {
+      const badge = document.getElementById('save-status-badge');
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.doneUnits) appState.doneUnits = saved.doneUnits;
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.activeOrderDeck === 'number') appState.activeOrderDeck = saved.activeOrderDeck;
+            if (typeof saved.activeConstIdx === 'number') appState.activeConstIdx = saved.activeConstIdx;
+            if (typeof saved.activeNkIdx === 'number') appState.activeNkIdx = saved.activeNkIdx;
+            if (saved.policyFilter) appState.policyFilter = saved.policyFilter;
+            if (saved.heritageFilter) appState.heritageFilter = saved.heritageFilter;
+            if (badge) badge.textContent = `이전 학습 진도 복원됨`;
+          } else if (badge) {
+            badge.textContent = `새 학습 세션`;
+          }
+        } catch (err) {
+          if (badge) badge.textContent = `새 학습 세션`;
+        }
+      } else if (badge) {
+        badge.textContent = `독립 실행 모드`;
+      }
+
+      // Apply UI state
+      for (let i = 0; i < ORDER_DECKS.length; i++) {
+        const tab = document.getElementById(`ord-tab-${i}`);
+        if (tab) {
+          if (i === appState.activeOrderDeck) tab.classList.add('is-active');
+          else tab.classList.remove('is-active');
+        }
+      }
+      resetOrderDeck();
+      selectConst(appState.activeConstIdx || 0);
+      selectNk(appState.activeNkIdx || 0);
+      filterPolicy(appState.policyFilter || `all`);
+      filterHeritage(appState.heritageFilter || `all`);
+      renderQuiz();
+      updateKPIs();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

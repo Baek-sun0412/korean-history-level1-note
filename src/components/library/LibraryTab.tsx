@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import {
   Bookmark,
+  BookOpen,
   Check,
   ExternalLink,
   FileDown,
@@ -12,6 +13,7 @@ import {
 import {
   ERA_MAP,
   ERAS,
+  getBriefingUrl,
   MATERIAL_TYPES,
   NOTEBOOK_LM_HOME_URL,
 } from '../../constants/eras'
@@ -202,77 +204,99 @@ export function LibraryTab({
           })}
         </div>
 
-        {/* Era-specific NotebookLM bookmark bar */}
+        {/* Era-specific briefing site + NotebookLM bookmark bar */}
         {currentEraMeta && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3.5 py-2.5 text-xs">
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-              <Bookmark className="h-3.5 w-3.5 shrink-0 text-indigo-brand" />
-              <span className="font-semibold text-ink">
-                {currentEraMeta.name} 노트북LM 주소:
-              </span>
-              {editingLinkEra === currentEraMeta.id ? (
-                <div className="flex min-w-[220px] flex-1 flex-wrap items-center gap-1.5">
-                  <input
-                    id="input-era-notebook-url"
-                    type="url"
-                    value={linkDraft}
-                    onChange={(e) => setLinkDraft(e.target.value)}
-                    placeholder="https://notebooklm.google.com/notebook/..."
-                    className="min-w-[180px] flex-1 rounded-md border border-line-strong bg-surface px-2.5 py-1 text-xs text-ink"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleSaveEraLink}
-                    className="inline-flex items-center gap-1 rounded-md bg-indigo-brand px-2.5 py-1 text-xs font-semibold text-white hover:bg-indigo-dark"
-                  >
-                    <Check className="h-3 w-3" />
-                    저장
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEditingLinkEra(null)}
-                    className="rounded-md px-2 py-1 text-xs text-ink-muted hover:text-ink"
-                  >
-                    취소
-                  </button>
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#c9daf0] bg-indigo-soft/70 px-3.5 py-2.5 text-xs">
+              <div className="flex min-w-0 items-center gap-2">
+                <BookOpen className="h-4 w-4 shrink-0 text-indigo-brand" />
+                <div className="min-w-0">
+                  <span className="font-bold text-ink">{currentEraMeta.briefingTitle}</span>
+                  <span className="ml-2 hidden text-[11px] text-ink-muted sm:inline">
+                    로그인 없이 바로 여는 시대별 인터랙티브 학습 사이트
+                  </span>
                 </div>
-              ) : safeCurrentEraUrl ? (
-                <a
-                  href={safeCurrentEraUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex max-w-full items-center gap-1 truncate font-medium text-indigo-brand hover:underline"
-                >
-                  연결된 노트북 열기
-                  <ExternalLink className="h-3 w-3 shrink-0" />
-                </a>
-              ) : (
-                <span className="text-ink-subtle">아직 연결된 주소가 없습니다.</span>
+              </div>
+              <a
+                id={`library-briefing-${currentEraMeta.id}`}
+                href={getBriefingUrl(currentEraMeta)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-indigo-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-dark transition-colors"
+              >
+                브리핑 사이트 열기
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs">
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                <Bookmark className="h-3.5 w-3.5 shrink-0 text-indigo-brand" />
+                <span className="font-semibold text-ink">
+                  {currentEraMeta.name} 내 노트북LM 주소:
+                </span>
+                {editingLinkEra === currentEraMeta.id ? (
+                  <div className="flex min-w-[220px] flex-1 flex-wrap items-center gap-1.5">
+                    <input
+                      id="input-era-notebook-url"
+                      type="url"
+                      value={linkDraft}
+                      onChange={(e) => setLinkDraft(e.target.value)}
+                      placeholder="https://notebooklm.google.com/notebook/..."
+                      className="min-w-[180px] flex-1 rounded-md border border-line-strong bg-surface px-2.5 py-1 text-xs text-ink"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleSaveEraLink}
+                      className="inline-flex items-center gap-1 rounded-md bg-indigo-brand px-2.5 py-1 text-xs font-semibold text-white hover:bg-indigo-dark"
+                    >
+                      <Check className="h-3 w-3" />
+                      저장
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditingLinkEra(null)}
+                      className="rounded-md px-2 py-1 text-xs text-ink-muted hover:text-ink"
+                    >
+                      취소
+                    </button>
+                  </div>
+                ) : safeCurrentEraUrl ? (
+                  <a
+                    href={safeCurrentEraUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex max-w-full items-center gap-1 truncate font-medium text-indigo-brand hover:underline"
+                  >
+                    연결된 노트북 열기
+                    <ExternalLink className="h-3 w-3 shrink-0" />
+                  </a>
+                ) : (
+                  <span className="text-ink-subtle">아직 연결된 주소가 없습니다.</span>
+                )}
+              </div>
+              {editingLinkEra !== currentEraMeta.id && (
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLinkDraft(currentEraUrl)
+                      setEditingLinkEra(currentEraMeta.id)
+                    }}
+                    className="font-semibold text-ink-muted hover:text-ink hover:underline"
+                  >
+                    {safeCurrentEraUrl ? '주소 수정' : '주소 등록'}
+                  </button>
+                  <a
+                    href={safeCurrentEraUrl || NOTEBOOK_LM_HOME_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#c9daf0] bg-indigo-soft px-2 py-1 font-semibold text-indigo-brand hover:bg-[#dfe9f7]"
+                  >
+                    열기
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
               )}
             </div>
-            {editingLinkEra !== currentEraMeta.id && (
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLinkDraft(currentEraUrl)
-                    setEditingLinkEra(currentEraMeta.id)
-                  }}
-                  className="font-semibold text-ink-muted hover:text-ink hover:underline"
-                >
-                  {safeCurrentEraUrl ? '주소 수정' : '주소 등록'}
-                </button>
-                <a
-                  href={safeCurrentEraUrl || NOTEBOOK_LM_HOME_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border border-[#c9daf0] bg-indigo-soft px-2 py-1 font-semibold text-indigo-brand hover:bg-[#dfe9f7]"
-                >
-                  열기
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            )}
           </div>
         )}
 
