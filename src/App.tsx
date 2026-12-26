@@ -10,6 +10,7 @@ import { LibraryTab } from './components/library/LibraryTab'
 import { NotebookLmExportModal } from './components/library/NotebookLmExportModal'
 import { StudyCardModal } from './components/library/StudyCardModal'
 import { StudyDetailModal } from './components/library/StudyDetailModal'
+import { ExamTab } from './components/exam/ExamTab'
 import { ReviewTab } from './components/review/ReviewTab'
 import { useStudyStore, type CardDraft } from './hooks/useStudyStore'
 import type { EraId, StudyCard, TabId } from './types/study'
@@ -202,6 +203,17 @@ export function App() {
             cards={store.data.cards}
             onToggleCompleted={store.toggleCardCompleted}
             onToggleReview={store.toggleCardReview}
+          />
+        )}
+
+        {activeTab === 'exam' && (
+          <ExamTab
+            cards={store.data.cards}
+            examHistory={store.data.examHistory ?? []}
+            onSaveAttempt={store.addExamAttempt}
+            onDeleteAttempt={store.deleteExamAttempt}
+            onAddWrongCard={store.addCard}
+            onNotify={notify}
           />
         )}
       </main>

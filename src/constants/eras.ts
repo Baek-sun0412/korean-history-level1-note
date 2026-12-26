@@ -147,7 +147,8 @@ export const ERA_MAP: Record<EraId, EraMeta> = ERAS.reduce(
 
 export const DEFAULT_EXAM_DATE = '2027-02-13'
 export const EXAM_REGISTRATION_WINDOW = '2027-01-12 ~ 2027-01-19'
-export const EXAM_INFO_URL = 'http://www.historyexam.go.kr/pageLink.do?link=examSchedule'
+export const EXAM_INFO_URL = 'https://www.historyexam.go.kr/pageLink.do?link=examSchedule'
+export const EXAM_PAST_ARCHIVE_URL = 'https://www.historyexam.go.kr/pst/list.do?bbs=dat'
 export const ERA_WEIGHT_SOURCE_URL = 'https://finov.co.kr/hanneunggeom-era-weight/'
 export const NOTEBOOK_LM_HOME_URL = 'https://notebooklm.google.com'
 

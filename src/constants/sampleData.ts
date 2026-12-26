@@ -134,6 +134,7 @@ export function createInitialAppData(): AppData {
         contemporary: '',
       },
     },
+    examHistory: [],
     updatedAt: SEED_TIMESTAMP,
   }
 }

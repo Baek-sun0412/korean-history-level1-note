@@ -9,9 +9,37 @@ export type EraId =
 
 export type MaterialType = '노트북LM 슬라이드' | '마인드맵' | '핵심요약' | '기출오답'
 
-export type TabId = 'dashboard' | 'library' | 'review'
+export type TabId = 'dashboard' | 'library' | 'review' | 'exam'
 
 export type NotebookGroupId = 'premodern' | 'modern' | 'wrong'
+
+export type ExamGrade = '1급' | '2급' | '3급' | '불합격'
+
+export interface ExamAttemptRecord {
+  id: string
+  mode: 'omr' | 'mock'
+  title: string
+  score: number
+  maxScore: number
+  correctCount: number
+  totalQuestions: number
+  grade: ExamGrade
+  elapsedSeconds: number
+  wrongNumbers: number[]
+  createdAt: string
+}
+
+export interface MockQuestion {
+  number: number
+  eraId: EraId
+  points: 1 | 2 | 3
+  stem: string
+  sourceBox: string
+  choices: [string, string, string, string, string]
+  answer: 1 | 2 | 3 | 4 | 5
+  explanation: string
+  keywords: string[]
+}
 
 export interface EraMeta {
   id: EraId
@@ -74,6 +102,7 @@ export interface AppData {
   cards: StudyCard[]
   curriculum: CurriculumWeek[]
   notebookLmLinks: NotebookLmLinks
+  examHistory?: ExamAttemptRecord[]
   updatedAt: string
 }
 

@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createInitialAppData } from '../constants/sampleData'
 import { estimateStorageBytes, loadAppData, saveAppData } from '../services/storage'
-import type { AppData, EraId, NotebookGroupId, StudyCard } from '../types/study'
+import type {
+  AppData,
+  EraId,
+  ExamAttemptRecord,
+  NotebookGroupId,
+  StudyCard,
+} from '../types/study'
 import { mergeAppData } from '../utils/backup'
 
 export type CardDraft = Omit<
@@ -212,6 +218,30 @@ export function useStudyStore(onError?: (message: string) => void) {
     }))
   }, [])
 
+  const addExamAttempt = useCallback((record: Omit<ExamAttemptRecord, 'id' | 'createdAt'>) => {
+    const now = new Date().toISOString()
+    const created: ExamAttemptRecord = {
+      ...record,
+      id: crypto.randomUUID(),
+      createdAt: now,
+    }
+    setData((prev) => ({
+      ...prev,
+      examHistory: [created, ...(prev.examHistory ?? [])].slice(0, 50),
+      updatedAt: now,
+    }))
+    return created
+  }, [])
+
+  const deleteExamAttempt = useCallback((id: string) => {
+    const now = new Date().toISOString()
+    setData((prev) => ({
+      ...prev,
+      examHistory: (prev.examHistory ?? []).filter((item) => item.id !== id),
+      updatedAt: now,
+    }))
+  }, [])
+
   const restoreData = useCallback((incoming: AppData, mode: 'replace' | 'merge') => {
     setData((prev) =>
       mode === 'replace'
@@ -243,6 +273,8 @@ export function useStudyStore(onError?: (message: string) => void) {
     deleteCurriculumTask,
     setGroupNotebookLink,
     setEraNotebookLink,
+    addExamAttempt,
+    deleteExamAttempt,
     restoreData,
     resetToSampleData,
   }

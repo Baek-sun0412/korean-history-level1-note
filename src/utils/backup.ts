@@ -5,6 +5,8 @@ import type {
   ChecklistTask,
   CurriculumWeek,
   EraId,
+  ExamAttemptRecord,
+  ExamGrade,
   MaterialType,
   NotebookLmLinks,
   StudyCard,
@@ -128,6 +130,44 @@ function normalizeLinks(raw: unknown): NotebookLmLinks {
   return { groups, eras }
 }
 
+function normalizeExamHistory(raw: unknown): ExamAttemptRecord[] {
+  if (!Array.isArray(raw)) return []
+  const validGrades: ExamGrade[] = ['1급', '2급', '3급', '불합격']
+  const list: ExamAttemptRecord[] = []
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue
+    const r = item as Record<string, unknown>
+    if (r.mode !== 'omr' && r.mode !== 'mock') continue
+    if (typeof r.title !== 'string' || !r.title.trim()) continue
+    if (typeof r.score !== 'number' || typeof r.maxScore !== 'number') continue
+    const grade = validGrades.includes(r.grade as ExamGrade)
+      ? (r.grade as ExamGrade)
+      : r.score >= 80
+        ? '1급'
+        : r.score >= 70
+          ? '2급'
+          : r.score >= 60
+            ? '3급'
+            : '불합격'
+    list.push({
+      id: typeof r.id === 'string' && r.id ? r.id : crypto.randomUUID(),
+      mode: r.mode,
+      title: r.title.trim(),
+      score: Math.max(0, Math.round(r.score)),
+      maxScore: Math.max(1, Math.round(r.maxScore)),
+      correctCount: typeof r.correctCount === 'number' ? Math.max(0, Math.round(r.correctCount)) : 0,
+      totalQuestions: typeof r.totalQuestions === 'number' ? Math.max(1, Math.round(r.totalQuestions)) : 50,
+      grade,
+      elapsedSeconds: typeof r.elapsedSeconds === 'number' ? Math.max(0, Math.round(r.elapsedSeconds)) : 0,
+      wrongNumbers: Array.isArray(r.wrongNumbers)
+        ? r.wrongNumbers.filter((n): n is number => typeof n === 'number' && n >= 1 && n <= 50)
+        : [],
+      createdAt: typeof r.createdAt === 'string' ? r.createdAt : new Date().toISOString(),
+    })
+  }
+  return list.slice(0, 50)
+}
+
 export function validateBackupJson(jsonText: string): AppData {
   let parsed: unknown
   try {
@@ -159,6 +199,7 @@ export function validateBackupJson(jsonText: string): AppData {
     cards,
     curriculum: normalizeCurriculum(obj.curriculum),
     notebookLmLinks: normalizeLinks(obj.notebookLmLinks),
+    examHistory: normalizeExamHistory(obj.examHistory),
     updatedAt: typeof obj.updatedAt === 'string' ? obj.updatedAt : new Date().toISOString(),
   }
 }
@@ -174,6 +215,13 @@ export function mergeAppData(current: AppData, incoming: AppData): AppData {
       cardMap.set(card.id, card)
     }
   }
+
+  const historyMap = new Map<string, ExamAttemptRecord>()
+  for (const rec of current.examHistory ?? []) historyMap.set(rec.id, rec)
+  for (const rec of incoming.examHistory ?? []) historyMap.set(rec.id, rec)
+  const mergedHistory = Array.from(historyMap.values())
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, 50)
 
   return {
     schemaVersion: 1,
@@ -197,6 +245,7 @@ export function mergeAppData(current: AppData, incoming: AppData): AppData {
         contemporary: incoming.notebookLmLinks.eras.contemporary || current.notebookLmLinks.eras.contemporary,
       },
     },
+    examHistory: mergedHistory,
     updatedAt: new Date().toISOString(),
   }
 }
